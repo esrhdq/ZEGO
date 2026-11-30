@@ -935,11 +935,16 @@ TRS_DEPT_FIRST = ('총괄', '여객조업사', '램프조업사')   # 목록 노
 
 
 def _trs_sort_key(d):
-    """무전기 목록 정렬: 총괄 > 여객조업사 > 램프조업사 > 그 밖의 사용처(이름순) > 미지정, 같은 사용처 안에서는 무전번호순."""
+    """무전기 목록 정렬: 총괄 > 여객조업사 > 램프조업사(비고 BSA 먼저) > 그 밖의 사용처(이름순) > 미지정,
+    같은 묶음 안에서는 무전번호순."""
     dept = d.get('dept') or ''
     rank = TRS_DEPT_FIRST.index(dept) if dept in TRS_DEPT_FIRST else (len(TRS_DEPT_FIRST) if dept else 99)
     no = d.get('radio_no') or ''
-    return (rank, dept, int(no) if no.isdigit() else 99999, no)
+    # 램프조업사 안에서는 비고에 BSA 가 적힌 무전기를 먼저
+    sub = 0 if dept == '램프조업사' and 'BSA' in (d.get('memo') or '').upper() else 1
+    return (rank, dept, sub, int(no) if no.isdigit() else 99999, no)
+
+
 TRS_STATUSES = ['정상', '수리중', '고장', '분실', '예비', '반납']
 TRS_MODELS   = ['Radger +10', 'Radger +20']
 _TRS_FIELDS  = ('radio_no', 'model', 'activated_on', 'branch_id',
