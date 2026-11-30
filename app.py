@@ -931,6 +931,15 @@ def check_ip_and_session():
 # ── TRS(무전기) 테이블 — init_db()가 import 시점에 실행되므로 그보다 위에 정의 ──
 
 TRS_DEPTS    = ['총괄', '여객조업사', '램프조업사', '기타']
+TRS_DEPT_FIRST = ('총괄', '여객조업사', '램프조업사')   # 목록 노출 순서 고정: 이 셋이 항상 맨 앞
+
+
+def _trs_sort_key(d):
+    """무전기 목록 정렬: 총괄 > 여객조업사 > 램프조업사 > 그 밖의 사용처(이름순) > 미지정, 같은 사용처 안에서는 무전번호순."""
+    dept = d.get('dept') or ''
+    rank = TRS_DEPT_FIRST.index(dept) if dept in TRS_DEPT_FIRST else (len(TRS_DEPT_FIRST) if dept else 99)
+    no = d.get('radio_no') or ''
+    return (rank, dept, int(no) if no.isdigit() else 99999, no)
 TRS_STATUSES = ['정상', '수리중', '고장', '분실', '예비', '반납']
 TRS_MODELS   = ['Radger +10', 'Radger +20']
 _TRS_FIELDS  = ('radio_no', 'model', 'activated_on', 'branch_id',
@@ -8754,7 +8763,7 @@ def trs_page():
     except Exception as e:
         print(f'[trs_plan_analysis] {e}')
     conn.close()
-    radios.sort(key=lambda d: (int(d['radio_no']) if d['radio_no'].isdigit() else 99999, d['radio_no']))
+    radios.sort(key=_trs_sort_key)
     return render_template('trs.html', radios=radios, branches=branches, history=history,
                            is_admin=is_admin, can_edit=True, my_branch=session.get('branch_id'),
                            depts=TRS_DEPTS, statuses=TRS_STATUSES,
@@ -8904,7 +8913,7 @@ def trs_export():
         params = (session.get('branch_id') or -1,)
     rows = [dict(r) for r in conn.execute(sql, params).fetchall()]
     conn.close()
-    rows.sort(key=lambda d: (d['branch_name'] or '', int(d['radio_no']) if d['radio_no'].isdigit() else 99999))
+    rows.sort(key=lambda d: (d['branch_name'] or '', _trs_sort_key(d)))
 
     wb = Workbook()
     ws = wb.active
