@@ -1160,12 +1160,19 @@ TRS_PLAN_DEFAULTS = {
     'pax_per': 4,          # 여객 동시 1편당 — GATE AGT
     'ramp_fixed': 1,       # 램프 고정 — 관리자
     'ramp_per': 2,         # 램프 동시 1편당
-    'win_pax_dom': 60,     # 여객 처리 시간(분): 국내선 출발 전
-    'win_pax_intl': 120,   # 여객 처리 시간(분): 국제선 출발 전
-    'win_ramp': 60,        # 램프 처리 시간(분): 출발 전 (턴어라운드)
+    'win_pax_cntr_dom': 60,    # 여객 카운터 처리시간(분): 국내선 출발 전
+    'win_pax_cntr_intl': 120,  # 여객 카운터 처리시간(분): 국제선 출발 전
+    'win_pax_gate_dom': 60,    # 여객 게이트 처리시간(분): 국내선 출발 전
+    'win_pax_gate_intl': 120,  # 여객 게이트 처리시간(분): 국제선 출발 전
+    'win_ramp_dom': 60,        # 램프 게이트 처리시간(분): 국내선 출발 전
+    'win_ramp_intl': 60,       # 램프 게이트 처리시간(분): 국제선 출발 전
     'spare_pct': 0,        # 예비율(%)
     'ok_margin': 2,        # 필요 대비 N대 초과 보유 시 '여유'
 }
+# 예전 처리시간 3개 → 새 6개 (저장된 예전 값은 새 항목들의 값으로 해석)
+_TRS_WIN_LEGACY = {'win_pax_dom': ('win_pax_cntr_dom', 'win_pax_gate_dom'),
+                   'win_pax_intl': ('win_pax_cntr_intl', 'win_pax_gate_intl'),
+                   'win_ramp': ('win_ramp_dom', 'win_ramp_intl')}
 DOMESTIC_AIRPORTS = {'GMP', 'CJU', 'PUS', 'CJJ', 'TAE', 'ICN', 'KWJ', 'RSU', 'USN', 'KPO',
                      'MWX', 'YNY', 'WJU', 'HIN', 'KUV'}
 
@@ -8952,8 +8959,24 @@ def _trs_num(v):
 
 
 _TRS_SHORT = {'총괄': '총괄', '여객조업사': '여객', '램프조업사': '램프'}
-_TRS_SET_LABELS = {'win_pax_dom': ('여객 처리시간(국내선)', '분'), 'win_pax_intl': ('여객 처리시간(국제선)', '분'),
-                   'win_ramp': ('램프 처리시간', '분'), 'spare_pct': ('예비율', '%'), 'ok_margin': ('여유 판정 기준', '대')}
+_TRS_SET_LABELS = {'win_pax_cntr_dom': ('여객 카운터 처리시간(국내선)', '분'),
+                   'win_pax_cntr_intl': ('여객 카운터 처리시간(국제선)', '분'),
+                   'win_pax_gate_dom': ('여객 게이트 처리시간(국내선)', '분'),
+                   'win_pax_gate_intl': ('여객 게이트 처리시간(국제선)', '분'),
+                   'win_ramp_dom': ('램프 게이트 처리시간(국내선)', '분'),
+                   'win_ramp_intl': ('램프 게이트 처리시간(국제선)', '분'),
+                   'spare_pct': ('예비율', '%'), 'ok_margin': ('여유 판정 기준', '대')}
+
+
+def _trs_type_label(dept, per):
+    # 항목 유형 표시: 0=고정, 1=동시 1편당(여객은 게이트), 2=여객 카운터 동시 1편당
+    per = int(per or 0)
+    if not per:
+        return '고정'
+    if dept == '여객조업사':
+        return '카운터 동시 1편당' if per == 2 else '게이트 동시 1편당'
+    return '동시 1편당'
+
 
 
 def _trs_branch_criteria(conn, bid):
@@ -8977,7 +9000,7 @@ def _trs_branch_criteria(conn, bid):
 def _trs_criteria_diff(before, after):
     """기준 변경 전후 비교 → '추가: … / 삭제: … / 수정: … → …' 문자열."""
     def lbl(a, with_qty=True):
-        t = f"{_TRS_SHORT.get(a['dept'], a['dept'])} {'동시 1편당' if a['per_flight'] else '고정'} {a['memo']}"
+        t = f"{_TRS_SHORT.get(a['dept'], a['dept'])} {_trs_type_label(a['dept'], a['per_flight'])} {a['memo']}"
         if with_qty:
             t += f" {a['qty']}대"
         return t + (f" ({a['note']})" if a['note'] else '')
@@ -9017,6 +9040,7 @@ def _trs_plan_settings(conn):
     """(공통 기준, {지점id: {항목: 값}}). 지점 값은 키 'b<지점id>:<항목>'으로 저장된 덮어쓰기."""
     st, ovr = dict(TRS_PLAN_DEFAULTS), {}
     legacy = {}     # 예전 단일 항목 '여객 고정(pax_fixed)' 값: {None(공통) 또는 지점id: 값}
+    legacy_win = {}  # 예전 처리시간 3개 값: {(지점id|None, 예전키): 값}
     stored = set()  # 실제로 저장된 (지점id|None, 항목)
     try:
         for r in conn.execute('SELECT k, v FROM trs_plan_settings').fetchall():
@@ -9033,6 +9057,8 @@ def _trs_plan_settings(conn):
                 continue
             if key == 'pax_fixed':
                 legacy[bid] = val
+            elif key in _TRS_WIN_LEGACY:
+                legacy_win[(bid, key)] = val
             elif key in TRS_PLAN_DEFAULTS:
                 stored.add((bid, key))
                 if bid is None:
@@ -9049,6 +9075,12 @@ def _trs_plan_settings(conn):
         tgt = st if bid is None else ovr.setdefault(bid, {})
         base = st if bid is None else {**st, **tgt}
         tgt['pax_cntr_agt'] = max(legacy[bid] - base['pax_cntr_mgr'] - base['pax_gate_mgr'], 0)
+    # 예전 '여객 처리시간(국내/국제)·램프 처리시간' → 카운터·게이트 / 국내·국제 로 나눈 새 항목에 같은 값
+    for (bid, old), val in sorted(legacy_win.items(), key=lambda x: x[0][0] is not None):
+        tgt = st if bid is None else ovr.setdefault(bid, {})
+        for new in _TRS_WIN_LEGACY[old]:
+            if (bid, new) not in stored:
+                tgt[new] = val
     return st, ovr
 
 
@@ -9078,6 +9110,43 @@ def _trs_peak(flights, win_of):
             best_e = next((t2 for t2, _ in events[i + 1:] if t2 > t), t)
     active = [f"ZE{f['flight_no']}" for s, e, f in ivs if s <= best_s < e]
     return best, _hm(best_s), _hm(best_e), active
+
+
+def _trs_peak_multi(flights, comps):
+    """comps = [(가중치, 창 함수)]. 시각 t 의 필요 = Σ 가중치 × (t 에 그 창 안에 있는 편수).
+    이 값이 가장 큰 시각을 찾음(가중치가 모두 0이면 편수 합 기준).
+    반환: (최대 필요, 시작, 끝, [구성별 동시 편수], [처리 중 편명])"""
+    zero = (0, '', '', [0] * len(comps), [])
+    if not flights:
+        return zero
+    ws = [w for w, _ in comps]
+    pick = ws if any(ws) else [1] * len(comps)
+    ivs = []
+    for _, win in comps:
+        lst = []
+        for f in flights:
+            h, m = map(int, f['std'].split(':'))
+            e = h * 60 + m
+            lst.append((e - win(f), e, f))
+        ivs.append(lst)
+    starts = sorted({s for lst in ivs for s, e, _ in lst if s < e})
+    if not starts:
+        return zero
+    best = None
+    for t in starts:
+        cnt = [sum(1 for s, e, _ in lst if s <= t < e) for lst in ivs]
+        v = sum(w * c for w, c in zip(pick, cnt))
+        if best is None or v > best[0]:
+            best = (v, t, cnt)
+    _, t, cnt = best
+    later = sorted({x for lst in ivs for s, e, _ in lst if s < e for x in (s, e) if x > t})
+    active, seen = [], set()
+    for lst in ivs:
+        for s, e, f in lst:
+            if s <= t < e and f['flight_no'] not in seen:
+                seen.add(f['flight_no'])
+                active.append(f"ZE{f['flight_no']}")
+    return sum(w * c for w, c in zip(ws, cnt)), _hm(t), _hm(later[0] if later else t), cnt, active
 
 
 def _trs_plan_analysis(conn):
@@ -9128,8 +9197,20 @@ def _trs_plan_analysis(conn):
         if bid not in item_branches:
             items = [{'dept': dept, 'memo': name, 'qty': int(round(sb[key])), 'per_flight': per, 'note': ''}
                      for dept, name, per, key in TRS_DEFAULT_ITEMS] + items
-        it_fix = lambda d: [(a['memo'], a['qty']) for a in items if a['dept'] == d and not a['per_flight']]
-        it_per = lambda d: [(a['memo'], a['qty']) for a in items if a['dept'] == d and a['per_flight']]
+        it_fix = lambda d: [(a['memo'], a['qty']) for a in items if a['dept'] == d and not a['per_flight'] and a['qty']]
+        it_per = lambda d, kinds: [(a['memo'], a['qty']) for a in items
+                                   if a['dept'] == d and int(a['per_flight'] or 0) in kinds and a['qty']]
+        w_cntr = lambda f: sb['win_pax_cntr_intl'] if f['is_intl'] else sb['win_pax_cntr_dom']
+        w_gate = lambda f: sb['win_pax_gate_intl'] if f['is_intl'] else sb['win_pax_gate_dom']
+        w_ramp = lambda f: sb['win_ramp_intl'] if f['is_intl'] else sb['win_ramp_dom']
+        w_any = lambda f: max(w_cntr(f), w_gate(f), w_ramp(f))   # 총괄: 누구든 처리 중인 편
+        # 구분별 '동시 1편당' 구성: (표시 이름, 항목들, 창)
+        comps_of = {
+            '총괄': [('', it_per('총괄', (1, 2)), w_any)],
+            '여객조업사': [('카운터 ', it_per('여객조업사', (2,)), w_cntr),
+                         ('게이트 ', it_per('여객조업사', (1,)), w_gate)],
+            '램프조업사': [('', it_per('램프조업사', (1, 2)), w_ramp)],
+        }
         dates = sorted({d for g in groups.values() for d in g})
 
         def flights_on(d):
@@ -9144,25 +9225,26 @@ def _trs_plan_analysis(conn):
         days = []
         for d in dates:
             fl = flights_on(d)
-            pk_pax = _trs_peak(fl, lambda f: sb['win_pax_intl'] if f['is_intl'] else sb['win_pax_dom'])
-            pk_ramp = _trs_peak(fl, lambda f: sb['win_ramp'])
-            needs = {}
-            # 적용 피크 — 여객: 여객 피크, 램프: 램프 피크, 총괄: 둘 중 큰 값
-            peaks = {'총괄': max(pk_pax[0], pk_ramp[0]), '여객조업사': pk_pax[0], '램프조업사': pk_ramp[0]}
-            for dept, peak in peaks.items():
-                fixed = [x for x in it_fix(dept) if x[1]]
-                per_items = [x for x in it_per(dept) if x[1]]
-                fix_sum = sum(q for _, q in fixed)
-                per_sum = sum(q for _, q in per_items)
-                fmt = lambda xs: ' + '.join(f'{n} {q}' for n, q in xs)
+            needs, pks = {}, {}
+            fmt = lambda xs: ' + '.join(f'{n} {q}' for n, q in xs)
+            for dept, comps in comps_of.items():
+                # 필요(t) = 고정 합 + Σ 구성별(항목 수량 합 × 그 시각 동시 편수) 가 가장 큰 시각 기준
+                pk = _trs_peak_multi(fl, [(sum(q for _, q in its), win) for _, its, win in comps])
+                pks[dept] = pk
+                fixed = it_fix(dept)
                 parts = [fmt(fixed)] if fixed else []
-                if per_items:
-                    p_txt = fmt(per_items)
-                    parts.append(f'({p_txt}) × 동시 {peak}편' if len(per_items) > 1 else f'{p_txt} × 동시 {peak}편')
+                for (label, its, _), n in zip(comps, pk[3]):
+                    if its:
+                        p_txt = fmt(its)
+                        parts.append(f'({p_txt}) × {label}동시 {n}편' if len(its) > 1 else f'{p_txt} × {label}동시 {n}편')
                 formula = ' + '.join(parts) or '항목 없음'
                 if sb['spare_pct']:
                     formula += f' × 예비 {sb["spare_pct"]}%'
-                needs[dept] = (max(math.ceil((fix_sum + per_sum * peak) * spare - 1e-9), 0), formula)
+                total = sum(q for _, q in fixed) + pk[0]
+                needs[dept] = (max(math.ceil(total * spare - 1e-9), 0), formula)
+            pp, pr = pks['여객조업사'], pks['램프조업사']
+            pk_pax = (f'카운터 {pp[3][0]}편·게이트 {pp[3][1]}편', pp[1], pp[2], pp[4])
+            pk_ramp = (f'{pr[3][0]}편', pr[1], pr[2], pr[4])
             try:
                 wday = wd[datetime.strptime(d, '%Y-%m-%d').weekday()]
             except ValueError:
@@ -9280,7 +9362,10 @@ def trs_plan_settings_save():
                 dept = a.get('dept')
                 memo = str(a.get('memo') or '').strip()[:100]
                 note = str(a.get('note') or '').strip()[:200]
-                per_flight = 1 if a.get('per_flight') in (True, 1, '1', 'true') else 0
+                pf = a.get('per_flight')
+                per_flight = 2 if pf in (2, '2') else (1 if pf in (True, 1, '1', 'true') else 0)
+                if per_flight == 2 and dept != '여객조업사':
+                    per_flight = 1   # 카운터/게이트 구분은 여객만
                 try:
                     qty = int(a.get('qty'))
                 except (TypeError, ValueError):
@@ -9298,6 +9383,9 @@ def trs_plan_settings_save():
             conn.execute('INSERT INTO trs_plan_settings (k, v) VALUES (%s,%s)', (f'b{bid}:{TRS_ITEMS_MARKER}', '1'))
         # 예전 단일 항목(여객 고정 합계)은 이 탭을 저장하면 새 항목 값으로 대체되므로 삭제
         conn.execute('DELETE FROM trs_plan_settings WHERE k=%s', (f'b{bid}:pax_fixed' if bid else 'pax_fixed',))
+        if clean:  # 예전 처리시간 3개는 새 6개로 저장되므로 삭제
+            for old in _TRS_WIN_LEGACY:
+                conn.execute('DELETE FROM trs_plan_settings WHERE k=%s', (f'b{bid}:{old}' if bid else old,))
         for k, v in clean.items():
             key = f'b{bid}:{k}' if bid else k
             conn.execute('DELETE FROM trs_plan_settings WHERE k=%s', (key,))
