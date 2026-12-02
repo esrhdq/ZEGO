@@ -1476,6 +1476,6 @@
   "catreqdet.item_status_approved": "已批准",
   "catreqdet.item_status_rejected": "已拒絕",
   "catreqdet.item_status_pending": "待處理",
-  "pw.validate_same_id": "密碼不能包含與帳號連續4個以上相同的字元。",
-  "chpw.rules": "至少8位，包含大寫字母、小寫字母、數字、特殊字元中的3種以上。不能包含與帳號連續4個以上相同的字元。"
+  "chpw.rules": "至少8位，包含大寫字母、小寫字母、數字、特殊字元中的3種以上。不能包含與目前密碼連續4個以上相同的字元。",
+  "pw.validate_same_old": "新密碼不能包含與目前密碼連續4個以上相同的字元。"
 }

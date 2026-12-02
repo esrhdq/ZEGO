@@ -1476,6 +1476,6 @@
   "catreqdet.item_status_approved": "Approved",
   "catreqdet.item_status_rejected": "Rejected",
   "catreqdet.item_status_pending": "Pending",
-  "pw.validate_same_id": "The password cannot contain 4 or more consecutive characters of your ID.",
-  "chpw.rules": "At least 8 characters with 3 of: uppercase, lowercase, number, symbol. Must not contain 4 or more consecutive characters of your ID."
+  "chpw.rules": "At least 8 characters with 3 of: uppercase, lowercase, number, symbol. Must not contain 4 or more consecutive characters of your current password.",
+  "pw.validate_same_old": "The new password cannot contain 4 or more consecutive characters of your current password."
 }
