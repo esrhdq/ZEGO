@@ -885,7 +885,7 @@ def check_ip_and_session():
         if not session.get('_pwd_changed_at'):
             if _wants_json():
                 return _session_expired_response()
-            flash('초기 비밀번호를 변경해 주세요.', 'warning')
+            flash(_get_T()('srv.change_init_pw'), 'warning')
             return redirect(url_for('change_password'))
 
     # 비밀번호 만료: 당일(<=0)만 강제 리디렉트, 7일 이하는 배너 경고만
@@ -908,7 +908,10 @@ def check_ip_and_session():
         if now_ts - last > 1800:
             uid = session.get('user_id')
             uname = session.get('username')
+            _lang = session.get('lang')
             session.clear()
+            if _lang:
+                session['lang'] = _lang   # 자동 로그아웃 후에도 쓰던 언어 유지
             try:
                 conn = get_db()
                 conn.execute(
@@ -922,7 +925,7 @@ def check_ip_and_session():
                 pass
             if _wants_json():
                 return _session_expired_response()
-            flash('30분간 활동이 없어 자동 로그아웃 되었습니다.', 'warning')
+            flash(_get_T()('srv.idle_logout'), 'warning')
             return redirect(url_for('login'))
         session['_last_activity'] = now_ts
         session.permanent = True
@@ -3782,7 +3785,7 @@ def transaction_edit(tx_id):
         return jsonify({'ok': False, 'msg': T('flash.outbound_only_editable')}), 400
     if tx.get('is_cancelled'):
         conn.close()
-        return jsonify({'ok': False, 'msg': '취소된 출고 기록은 수정할 수 없습니다.'}), 400
+        return jsonify({'ok': False, 'msg': _get_T()('srv.tx_cancelled_no_edit')}), 400
     if role != 'admin' and tx['from_branch_id'] != bid:
         conn.close()
         return jsonify({'ok': False, 'msg': T('flash.no_permission')}), 403
@@ -3840,16 +3843,16 @@ def transaction_cancel(tx_id):
     tx = conn.execute(f'SELECT * FROM transactions WHERE id={ph}', (tx_id,)).fetchone()
     if not tx:
         conn.close()
-        return jsonify({'ok': False, 'msg': '기록을 찾을 수 없습니다.'}), 404
+        return jsonify({'ok': False, 'msg': _get_T()('srv.tx_not_found')}), 404
     if tx['type'] != 'OUT':
         conn.close()
-        return jsonify({'ok': False, 'msg': '출고 기록만 취소할 수 있습니다.'}), 400
+        return jsonify({'ok': False, 'msg': _get_T()('srv.tx_only_out')}), 400
     if tx.get('is_cancelled'):
         conn.close()
-        return jsonify({'ok': False, 'msg': '이미 취소된 기록입니다.'}), 400
+        return jsonify({'ok': False, 'msg': _get_T()('srv.tx_already')}), 400
     if role != 'admin' and tx['from_branch_id'] != bid:
         conn.close()
-        return jsonify({'ok': False, 'msg': '권한이 없습니다.'}), 403
+        return jsonify({'ok': False, 'msg': _get_T()('flash.no_permission')}), 403
 
     conn.execute(
         f'UPDATE inventory SET quantity=quantity+{ph}, last_updated=NOW() '
@@ -5076,11 +5079,11 @@ def catalog_cart_update():
 
     # 신청 기간 외 장바구니 추가 차단 (remove/clear는 허용, admin 제외)
     if action in ('add', 'set_qty', 'set_reason') and role != 'admin' and not _get_active_catalog_period(target_bid):
-        return jsonify({'ok': False, 'msg': '현재 운송아이템 신청 기간이 아니거나 신청 대상 지점이 아닙니다.'}), 403
+        return jsonify({'ok': False, 'msg': _get_T()('srv.cat_not_period')}), 403
 
     # 모든 아이템은 요청사유 필수
     if action == 'add' and qty > 0 and not request_reason:
-        return jsonify({'ok': False, 'msg': '요청사유를 입력해주세요.'}), 400
+        return jsonify({'ok': False, 'msg': _get_T()('catreq.reason_prompt')}), 400
 
     conn = get_db()
     ph   = '%s' if not USE_SQLITE else '?'
@@ -5089,7 +5092,7 @@ def catalog_cart_update():
     if action in ('set_qty', 'set_reason'):
         if action == 'set_reason' and not request_reason:
             conn.close()
-            return jsonify({'ok': False, 'msg': '요청사유를 입력해주세요.'}), 400
+            return jsonify({'ok': False, 'msg': _get_T()('catreq.reason_prompt')}), 400
         req_row = conn.execute(
             f'SELECT id FROM catalog_requests WHERE branch_id={ph} AND status={ph}',
             (target_bid, 'draft')
@@ -5119,7 +5122,7 @@ def catalog_cart_update():
             _need_lang = _get_item_req_options(conn, item_code, _cat_row['cat'] if _cat_row else item_cat)['lang']
         if _need_lang:
             conn.close()
-            return jsonify({'ok': False, 'msg': '요청언어를 선택해주세요.'}), 400
+            return jsonify({'ok': False, 'msg': _get_T()('srv.cat_lang_req')}), 400
 
     # 아이템에 등록된 커스텀 요청 필드는 전부 필수 — 서버에서도 재검증
     if action not in ('remove', 'clear') and qty > 0 and item_code:
@@ -5139,7 +5142,7 @@ def catalog_cart_update():
                 label = fld.get('label', '')
                 if label and not custom_fields_answer.get(label):
                     conn.close()
-                    return jsonify({'ok': False, 'msg': f'"{label}" 항목을 입력(선택)해주세요.'}), 400
+                    return jsonify({'ok': False, 'msg': _get_T()('srv.cat_field_req').format(label=label)}), 400
 
     if action == 'clear':
         req_row = conn.execute(
@@ -5292,7 +5295,7 @@ def catalog_request_submit():
 
     # 신청 기간 체크 (admin 제외)
     if role != 'admin' and not _get_active_catalog_period(target_bid):
-        return jsonify({'ok': False, 'msg': '현재 운송아이템 신청 기간이 아니거나 신청 대상 지점이 아닙니다.'}), 403
+        return jsonify({'ok': False, 'msg': _get_T()('srv.cat_not_period')}), 403
 
     conn = get_db()
     ph   = '%s' if not USE_SQLITE else '?'
@@ -5330,7 +5333,7 @@ def catalog_request_submit():
     if missing:
         conn.close()
         names = ', '.join(r['nm'] for r in missing[:5]) + (' 외' if len(missing) > 5 else '')
-        return jsonify({'ok': False, 'msg': f'요청사유가 입력되지 않은 항목이 있습니다: {names}'}), 400
+        return jsonify({'ok': False, 'msg': _get_T()('srv.cat_reason_missing').format(names=names)}), 400
 
     now_sql = 'NOW()' if not USE_SQLITE else "datetime('now')"
 
@@ -5576,7 +5579,7 @@ def catalog_request_partial_action(req_id):
     items_data     = data.get('items', [])
     approve_reason = data.get('approve_reason', '').strip()
     if not items_data:
-        return jsonify({'ok': False, 'msg': '항목 데이터가 없습니다.'}), 400
+        return jsonify({'ok': False, 'msg': _get_T()('srv.no_items')}), 400
 
     conn    = get_db()
     ph      = '%s' if not USE_SQLITE else '?'
@@ -5592,7 +5595,7 @@ def catalog_request_partial_action(req_id):
         return jsonify({'ok': False, 'msg': T('flash.application_not_found')}), 404
     if req['status'] not in ('pending', 'partial'):
         conn.close()
-        return jsonify({'ok': False, 'msg': '이미 처리된 신청입니다.'}), 400
+        return jsonify({'ok': False, 'msg': _get_T()('srv.already_processed')}), 400
 
     for it in items_data:
         iid     = it.get('id')
@@ -6242,7 +6245,7 @@ def catalog_update():
         conn.rollback()
         conn.close()
         app.logger.error(f'[catalog_update] {_e}')
-        return jsonify({'ok': False, 'msg': f'저장 중 오류가 발생했습니다: {_e}'}), 500
+        return jsonify({'ok': False, 'msg': _get_T()('srv.save_error').format(e=_e)}), 500
     _set_item_custom_fields(conn, new_code, custom_fields)
     _set_item_req_options(conn, new_code, request.form.get('req_options'))
     import json as _json
@@ -7228,7 +7231,7 @@ def form_supply_settings():
                 (period_title, period_start, period_end, is_enabled, session['username'], eligible_branch_ids)
             )
             log_action('운송아이템_신청기간_설정', f'[{period_title}] {period_start}~{period_end} (활성:{is_enabled}, 대상지점:{eligible_branch_ids or "전체"})')
-            flash('신청 기간이 저장되었습니다.', 'success')
+            flash(_get_T()('srv.period_saved'), 'success')
         else:
             conn.execute(
                 f"INSERT INTO form_supply_settings (title, period_start, period_end, is_enabled, created_by, updated_at, eligible_branch_ids) "
@@ -7245,9 +7248,9 @@ def form_supply_settings():
     # 지점 목록 (신청가능지점 선택용 — 매트릭스와 동일한 3그룹)
     branches_gimpo, branches_city, branches_incheon = _matrix_branch_groups(conn)
     branch_groups = [
-        ('gimpo', '김포공항', branches_gimpo),
-        ('city', '도심공항', branches_city),
-        ('incheon', '인천공항', branches_incheon),
+        ('gimpo', _get_T()('matrix.gimpo'), branches_gimpo),
+        ('city', _get_T()('matrix.city'), branches_city),
+        ('incheon', _get_T()('matrix.incheon'), branches_incheon),
     ]
     branch_code_map = {b['id']: b['code'] for grp in (branches_gimpo, branches_city, branches_incheon) for b in grp}
 
@@ -7455,9 +7458,9 @@ def _matrix_branch_groups(conn):
 def _matrix_excel_group_defs(branches_gimpo, branches_city, branches_incheon):
     """매트릭스 엑셀 내보내기용 3그룹(김포공항/도심공항/인천공항) 정의: (라벨, 지점목록, 헤더색, 코드색)."""
     return [
-        ('김포공항', branches_gimpo,   '1D4ED8', '2563EB'),
-        ('도심공항', branches_city,    '15803D', '16A34A'),
-        ('인천공항', branches_incheon, '6D28D9', '7C3AED'),
+        (_get_T()('matrix.gimpo'), branches_gimpo,   '1D4ED8', '2563EB'),
+        (_get_T()('matrix.city'), branches_city,    '15803D', '16A34A'),
+        (_get_T()('matrix.incheon'), branches_incheon, '6D28D9', '7C3AED'),
     ]
 
 
@@ -8711,7 +8714,7 @@ def _trs_can_view():
 
 def _trs_admin_only():
     if session.get('role') != 'admin':
-        return jsonify(ok=False, error='관리자만 수정할 수 있습니다.'), 403
+        return jsonify(ok=False, error=_get_T()('trs.e_admin_only')), 403
     return None
 
 
@@ -8722,7 +8725,7 @@ def _trs_editor():
         return None, None
     bid = session.get('branch_id')
     if not bid or not _trs_can_view():
-        return None, (jsonify(ok=False, error='수정 권한이 없습니다.'), 403)
+        return None, (jsonify(ok=False, error=_get_T()('trs.e_no_perm')), 403)
     return int(bid), None
 
 
@@ -8730,7 +8733,7 @@ def _trs_editor():
 @login_required
 def trs_page():
     if not _trs_can_view():
-        flash('우리 지점에 등록된 TRS 무전기가 없습니다.', 'warning')
+        flash(_get_T()('trs.flash_no_radios'), 'warning')
         return redirect(url_for('dashboard'))
     is_admin = session.get('role') == 'admin'
     conn = get_db()
@@ -8795,21 +8798,22 @@ def trs_save():
         data['branch_id'] = scope  # 지점 계정은 자기 지점으로만 등록·수정
     vals = _trs_clean(data)
     if not vals.get('radio_no'):
-        return jsonify(ok=False, error='무전번호를 입력해 주세요.'), 400
+        return jsonify(ok=False, error=_get_T()('trs.e_radio_no')), 400
     if 'branch_id' in vals and not vals['branch_id']:
-        return jsonify(ok=False, error='지점을 선택해 주세요.'), 400
+        return jsonify(ok=False, error=_get_T()('trs.need_branch')), 400
     user = session.get('username', '')
     conn = get_db()
     try:
         bnames = {r['id']: r['name'] for r in conn.execute('SELECT id, name FROM branches').fetchall()}
         dup = conn.execute('SELECT id FROM trs_radios WHERE radio_no=%s', (vals['radio_no'],)).fetchone()
         if dup and (not rid or int(dup['id']) != int(rid)):
-            return jsonify(ok=False, error=f"무전번호 {vals['radio_no']}은(는) 이미 등록되어 있습니다."
-                                           + (' (다른 지점 소속이면 본사에 이관을 요청해 주세요.)' if scope else '')), 400
+            T = _get_T()
+            return jsonify(ok=False, error=T('trs.e_dup').format(no=vals['radio_no'])
+                                           + (T('trs.e_dup_branch') if scope else '')), 400
         if rid:
             old = conn.execute('SELECT * FROM trs_radios WHERE id=%s', (int(rid),)).fetchone()
             if not old or (scope and old['branch_id'] != scope):
-                return jsonify(ok=False, error='대상을 찾을 수 없습니다.'), 404
+                return jsonify(ok=False, error=_get_T()('trs.e_not_found')), 404
             detail = _trs_diff(dict(old), vals, bnames)
             if not detail:
                 return jsonify(ok=True, unchanged=True)
@@ -8832,7 +8836,7 @@ def trs_save():
         conn.commit()
     except Exception as e:
         conn.rollback()
-        return jsonify(ok=False, error=f'저장 중 오류: {e}'), 500
+        return jsonify(ok=False, error=_get_T()('trs.e_save').format(e=e)), 500
     finally:
         conn.close()
     log_action(f'TRS_{action}', vals['radio_no'])
@@ -8854,7 +8858,7 @@ def trs_bulk():
     if 'branch_id' in sets and not sets['branch_id']:
         sets.pop('branch_id')
     if not ids or not sets:
-        return jsonify(ok=False, error='변경할 무전기와 항목을 선택해 주세요.'), 400
+        return jsonify(ok=False, error=_get_T()('trs.e_bulk_empty')), 400
     user = session.get('username', '')
     conn = get_db()
     changed = 0
@@ -8878,7 +8882,7 @@ def trs_bulk():
         conn.commit()
     except Exception as e:
         conn.rollback()
-        return jsonify(ok=False, error=f'저장 중 오류: {e}'), 500
+        return jsonify(ok=False, error=_get_T()('trs.e_save').format(e=e)), 500
     finally:
         conn.close()
     log_action('TRS_일괄수정', f'{changed}대')
@@ -8896,7 +8900,7 @@ def trs_delete(rid):
     try:
         old = conn.execute('SELECT radio_no, model, branch_id FROM trs_radios WHERE id=%s', (rid,)).fetchone()
         if not old or (scope and old['branch_id'] != scope):
-            return jsonify(ok=False, error='대상을 찾을 수 없습니다.'), 404
+            return jsonify(ok=False, error=_get_T()('trs.e_not_found')), 404
         conn.execute('DELETE FROM trs_radios WHERE id=%s', (rid,))
         conn.execute('INSERT INTO trs_history (radio_id, radio_no, action, detail, changed_by, branch_id) '
                      'VALUES (%s,%s,%s,%s,%s,%s)',
@@ -8927,17 +8931,18 @@ def trs_export():
     conn.close()
     rows.sort(key=lambda d: (d['branch_name'] or '', _trs_sort_key(d)))
 
+    T = _get_T()
     wb = Workbook()
     ws = wb.active
-    ws.title = 'TRS 무전기'
-    headers = ['순서', '지점', '무전번호', '단말기종', '개통일자', '사용처',
-               '사용업체/담당', '통화가능', '상태', '비고']
+    ws.title = T('trs.sheet_title')
+    headers = [T(k) for k in ('trs.col_no', 'trs.col_branch', 'trs.col_radio_no', 'trs.col_model', 'trs.col_date',
+                              'trs.col_dept', 'trs.col_holder', 'trs.callable', 'trs.col_status', 'trs.col_memo')]
     _apply_header(ws, headers, [6, 10, 10, 13, 12, 12, 22, 9, 9, 36])
     center = Alignment(horizontal='center', vertical='center')
     for i, d in enumerate(rows, 1):
         vals = [i, d['branch_name'] or '-', d['radio_no'], d['model'],
-                d['activated_on'], d['dept'] or '미지정', d['holder'],
-                'O' if d['can_call'] else 'X', d['status'], d['memo']]
+                d['activated_on'], T('trs.dept.' + (d['dept'] or '미지정')), d['holder'],
+                'O' if d['can_call'] else 'X', T('trs.st.' + d['status']) if d['status'] else '', d['memo']]
         for c, v in enumerate(vals, 1):
             cell = ws.cell(row=i + 1, column=c, value=v)
             cell.border = _border()
@@ -8948,7 +8953,7 @@ def trs_export():
     wb.save(buf)
     buf.seek(0)
     today = datetime.now(_KST).strftime('%Y%m%d')
-    return send_file(buf, as_attachment=True, download_name=f'TRS_무전기_관리대장_{today}.xlsx',
+    return send_file(buf, as_attachment=True, download_name=f"{T('trs.file_name')}_{today}.xlsx",
                      mimetype='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
 
 
@@ -9183,6 +9188,7 @@ def _trs_plan_analysis(conn):
         if r['k'][1:].split(':', 1)[0].isdigit()}
 
     wd = '월화수목금토일'
+    T = _get_T()   # 계산 근거·피크 문구를 화면 언어로
     out = []
     order = ['GMP', 'TAE', 'PUS', 'ICN', 'CJU', 'CJJ']
     for bid in sorted(sched, key=lambda b: (order.index(bnames[b][1]) if bnames.get(b, ('', ''))[1] in order else 99)):
@@ -9207,8 +9213,8 @@ def _trs_plan_analysis(conn):
         # 구분별 '동시 1편당' 구성: (표시 이름, 항목들, 창)
         comps_of = {
             '총괄': [('', it_per('총괄', (1, 2)), w_any)],
-            '여객조업사': [('카운터 ', it_per('여객조업사', (2,)), w_cntr),
-                         ('게이트 ', it_per('여객조업사', (1,)), w_gate)],
+            '여객조업사': [(T('trs.cntr') + ' ', it_per('여객조업사', (2,)), w_cntr),
+                         (T('trs.gate') + ' ', it_per('여객조업사', (1,)), w_gate)],
             '램프조업사': [('', it_per('램프조업사', (1, 2)), w_ramp)],
         }
         dates = sorted({d for g in groups.values() for d in g})
@@ -9236,17 +9242,18 @@ def _trs_plan_analysis(conn):
                 for (label, its, _), n in zip(comps, pk[3]):
                     if its:
                         p_txt = fmt(its)
-                        parts.append(f'({p_txt}) × {label}동시 {n}편' if len(its) > 1 else f'{p_txt} × {label}동시 {n}편')
-                formula = ' + '.join(parts) or '항목 없음'
+                        conc = label + T('trs.calc_conc').format(n=n)
+                        parts.append(f'({p_txt}) × {conc}' if len(its) > 1 else f'{p_txt} × {conc}')
+                formula = ' + '.join(parts) or T('trs.calc_none')
                 if sb['spare_pct']:
-                    formula += f' × 예비 {sb["spare_pct"]}%'
+                    formula += ' × ' + T('trs.calc_spare').format(p=_trs_num_str(sb['spare_pct']))
                 total = sum(q for _, q in fixed) + pk[0]
                 needs[dept] = (max(math.ceil(total * spare - 1e-9), 0), formula)
             pp, pr = pks['여객조업사'], pks['램프조업사']
-            pk_pax = (f'카운터 {pp[3][0]}편·게이트 {pp[3][1]}편', pp[1], pp[2], pp[4])
-            pk_ramp = (f'{pr[3][0]}편', pr[1], pr[2], pr[4])
+            pk_pax = (T('trs.pk_pax').format(a=pp[3][0], b=pp[3][1]), pp[1], pp[2], pp[4])
+            pk_ramp = (T('trs.n_flights').format(n=pr[3][0]), pr[1], pr[2], pr[4])
             try:
-                wday = wd[datetime.strptime(d, '%Y-%m-%d').weekday()]
+                wday = T('trs.wd.' + wd[datetime.strptime(d, '%Y-%m-%d').weekday()])
             except ValueError:
                 wday = ''
             days.append({'date': d, 'wday': wday, 'flights': fl,
@@ -9322,9 +9329,9 @@ def trs_plan_settings_save():
     bid = int(bid) if str(bid or '').isdigit() else None
     values = data.get('values') or {}
     if not bid:
-        return jsonify(ok=False, error='지점을 선택해 주세요.'), 400
+        return jsonify(ok=False, error=_get_T()('trs.need_branch')), 400
     if scope and bid != scope:  # 지점 계정은 자기 지점 기준만
-        return jsonify(ok=False, error='우리 지점 기준만 수정할 수 있습니다.'), 403
+        return jsonify(ok=False, error=_get_T()('trs.e_own_branch')), 403
     conn = get_db()
     try:
         # 같은 지점 기준 저장이 동시에 두 번 들어오면(더블클릭·재전송) '삭제 후 다시 넣기'가 겹쳐 목록이 두 배가 됨
@@ -9349,9 +9356,9 @@ def trs_plan_settings_save():
             try:
                 v = float(values[k])
             except (TypeError, ValueError):
-                return jsonify(ok=False, error='숫자를 입력해 주세요.'), 400
+                return jsonify(ok=False, error=_get_T()('trs.e_number')), 400
             if v < 0 or v > 1000:
-                return jsonify(ok=False, error='0~1000 사이 값으로 입력해 주세요.'), 400
+                return jsonify(ok=False, error=_get_T()('trs.e_range')), 400
             clean[k] = int(v) if v == int(v) else v
         # 기준 항목 전체 (구분 + 유형 고정/동시 1편당 + 이름(필수) + 수량 + 비고) — 보낸 목록·순서로 통째로 교체
         items = None
@@ -9369,9 +9376,10 @@ def trs_plan_settings_save():
                 try:
                     qty = int(a.get('qty'))
                 except (TypeError, ValueError):
-                    return jsonify(ok=False, error=f"'{memo or '이름 없음'}' 항목의 수량을 정수로 입력해 주세요."), 400
+                    T = _get_T()
+                    return jsonify(ok=False, error=T('trs.e_item_qty').format(memo=memo or T('trs.e_noname'))), 400
                 if dept not in ('총괄', '여객조업사', '램프조업사') or not memo or abs(qty) > 999:
-                    return jsonify(ok=False, error='항목의 구분·이름(필수)·수량을 확인해 주세요.'), 400
+                    return jsonify(ok=False, error=_get_T()('trs.e_item_bad')), 400
                 items.append((dept, qty, memo, per_flight, note))
         if items is not None:
             conn.execute('DELETE FROM trs_adjust WHERE branch_id=%s', (bid,))
@@ -9407,9 +9415,9 @@ def _read_sheet_rows(filename, data):
     """.xlsx/.xlsm/.csv → 시트별 행(셀 값 리스트)의 리스트."""
     ext = filename.rsplit('.', 1)[-1].lower() if '.' in filename else ''
     if len(data) > 5 * 1024 * 1024:
-        raise ValueError('파일이 너무 큽니다 (5MB 이하).')
+        raise ValueError('trs.e_file_big')
     if ext == 'xls':
-        raise ValueError('예전 엑셀 형식(.xls)은 읽을 수 없습니다. 엑셀에서 "다른 이름으로 저장 → .xlsx"로 저장해 주세요.')
+        raise ValueError('trs.e_xls')
     if ext == 'csv':
         import csv
         for enc in ('utf-8-sig', 'cp949'):
@@ -9417,9 +9425,9 @@ def _read_sheet_rows(filename, data):
                 return [list(csv.reader(data.decode(enc).splitlines()))]
             except UnicodeDecodeError:
                 continue
-        raise ValueError('CSV 파일 인코딩을 읽지 못했습니다.')
+        raise ValueError('trs.e_csv_enc')
     if ext not in ('xlsx', 'xlsm'):
-        raise ValueError('엑셀(.xlsx) 또는 CSV 파일만 올릴 수 있습니다.')
+        raise ValueError('trs.e_file_type')
     from openpyxl import load_workbook
     wb = load_workbook(BytesIO(data), read_only=True, data_only=True)
     # 양식의 '작성 예시' 시트는 읽지 않음 (그대로 올려도 예시 편이 반영되지 않도록)
@@ -9756,13 +9764,14 @@ def trs_plan_schedule_save():
             get_db().rollback()
         except Exception:
             pass
-        return jsonify(ok=False, error=f'처리 중 오류가 발생했습니다: {type(e).__name__}: {e}'), 500
+        return jsonify(ok=False, error=_get_T()('trs.e_process').format(e=f'{type(e).__name__}: {e}')), 500
 
 
 def _trs_plan_schedule_save_inner():
+    T = _get_T()
     f = request.files.get('file')
     if not f or not f.filename:
-        return jsonify(ok=False, error='엑셀 파일을 선택해 주세요.'), 400
+        return jsonify(ok=False, error=T('trs.e_pick_file')), 400
     today = datetime.now(_KST).date()
     try:
         d_from = datetime.strptime(request.form.get('date_from', ''), '%Y-%m-%d').date()
@@ -9773,20 +9782,19 @@ def _trs_plan_schedule_save_inner():
     except ValueError:
         d_to = d_from
     if d_to < d_from:
-        return jsonify(ok=False, error='종료일이 시작일보다 빠릅니다.'), 400
+        return jsonify(ok=False, error=T('trs.e_bad_range')), 400
     n_days = (d_to - d_from).days + 1
     if n_days > 93:
-        return jsonify(ok=False, error='기간은 최대 93일(약 3개월)까지 지정할 수 있습니다.'), 400
+        return jsonify(ok=False, error=T('trs.e_93')), 400
     try:
         rows = _read_sheet_rows(f.filename, f.read())
     except ValueError as e:
-        return jsonify(ok=False, error=str(e)), 400
+        return jsonify(ok=False, error=T(str(e))), 400
     except Exception:
-        return jsonify(ok=False, error='파일을 읽지 못했습니다. 엑셀(.xlsx) 파일인지 확인해 주세요.'), 400
+        return jsonify(ok=False, error=T('trs.e_read')), 400
     entries, skipped = _extract_schedule(rows)
     if not entries:
-        return jsonify(ok=False, error='파일에서 운항편을 찾지 못했습니다. 편명(ZE…)·운항구간·출발시각(또는 착/발 시각표)이 '
-                                       '들어 있는 시간표인지 확인해 주세요.'), 400
+        return jsonify(ok=False, error=T('trs.e_no_flights')), 400
 
     # 날짜별 운항편: {(출발공항, 국내0/국제1): {날짜: [편...]}}
     per_day = {}
@@ -9819,13 +9827,13 @@ def _trs_plan_schedule_save_inner():
                              tuple(v for row in chunk for v in row))
             counts = [len(g) for g in by_date.values()]
             lo, hi = min(counts), max(counts)
-            saved[f"{bname} {'국제' if intl else '국내'}"] = f'{lo}편' if lo == hi else f'{lo}~{hi}편'
+            saved[f"{bname} {T('trs.intl') if intl else T('trs.dom')}"] = \
+                T('trs.n_flights').format(n=lo if lo == hi else f'{lo}~{hi}')
         conn.commit()
     finally:
         conn.close()
     if not saved:
-        return jsonify(ok=False, error=f'시간표는 읽었지만 {d_from}~{d_to} 기간에 ZEGO 지점에서 출발하는 편이 없습니다. '
-                                       '기간이 시간표 기간 안에 있는지 확인해 주세요.'), 400
+        return jsonify(ok=False, error=T('trs.e_no_dep').format(f=d_from, t=d_to)), 400
     log_action('TRS_스케줄반영', f'{d_from}~{d_to} ' + ', '.join(f'{k} {v}' for k, v in saved.items()))
     return jsonify(ok=True, saved=saved, skipped=skipped, unknown=unknown, timetable=True,
                    date_from=d_from.strftime('%Y-%m-%d'), date_to=d_to.strftime('%Y-%m-%d'))

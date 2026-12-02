@@ -42,7 +42,7 @@
      style="background:var(--success-bg);border:1px solid #86efac;border-radius:12px">
   <i class="fa-solid fa-circle-check" style="color:var(--success);font-size:1.1rem"></i>
   <div>
-    <strong>운송아이템 신청 기간입니다.</strong>
+    <strong>{{ T('cat.period_active') }}</strong>
     <span class="text-muted ms-2 small">{{ period.period_start }} ~ {{ period.period_end }}</span>
   </div>
 </div>
@@ -51,11 +51,11 @@
      style="background:var(--warning-bg);border:1px solid #fcd34d;border-radius:12px">
   <i class="fa-solid fa-triangle-exclamation" style="color:var(--warning);font-size:1.1rem"></i>
   <div>
-    <strong>현재 운송아이템 신청 기간이 아닙니다.</strong>
+    <strong>{{ T('cat.period_inactive') }}</strong>
     {% if period and period.period_start and period.period_end %}
-    <div class="small text-muted mt-1">예정 기간: {{ period.period_start }} ~ {{ period.period_end }}</div>
+    <div class="small text-muted mt-1">{{ T('fsreq.scheduled_period') }} {{ period.period_start }} ~ {{ period.period_end }}</div>
     {% else %}
-    <div class="small text-muted mt-1">관리자가 신청 기간을 설정하지 않았습니다.</div>
+    <div class="small text-muted mt-1">{{ T('cat.no_period') }}</div>
     {% endif %}
   </div>
 </div>
@@ -116,10 +116,10 @@
             </div>
             {% else %}
             <div style="font-size:.72rem;color:#dc2626;margin-top:2px;font-weight:600">
-              <i class="fa-solid fa-triangle-exclamation me-1"></i>요청사유 미입력
+              <i class="fa-solid fa-triangle-exclamation me-1"></i>{{ T('catreq.reason_missing') }}
               {% if _can_edit %}
               <button type="button" class="btn btn-sm btn-outline-danger ms-1" style="font-size:.68rem;padding:1px 6px"
-                      data-code="{{ it.item_code }}" data-reason="" onclick="editReason(this)">입력</button>
+                      data-code="{{ it.item_code }}" data-reason="" onclick="editReason(this)">{{ T('catreq.input') }}</button>
               {% endif %}
             </div>
             {% endif %}
@@ -213,8 +213,8 @@
   <button class="btn btn-outline-secondary btn-sm" disabled style="opacity:.5">
     <i class="fa-solid fa-trash me-1"></i>{{ T('catreq.clear_cart') }}
   </button>
-  <button class="btn btn-secondary btn-sm px-4" disabled title="신청 기간이 아닙니다">
-    <i class="fa-solid fa-ban me-1"></i>신청 기간 아님
+  <button class="btn btn-secondary btn-sm px-4" disabled title="{{ T('cat.not_period_title') }}">
+    <i class="fa-solid fa-ban me-1"></i>{{ T('catreq.not_period_btn') }}
   </button>
   {% endif %}
 </div>
@@ -269,10 +269,10 @@ async function updateQty(code, val) {
 
 async function editReason(el) {
   const code = el.dataset.code;
-  const input = prompt('요청사유를 입력해주세요.', el.dataset.reason || '');
+  const input = prompt({{ T('catreq.reason_prompt')|tojson }}, el.dataset.reason || '');
   if (input === null) return;
   const reason = input.trim();
-  if (!reason) { alert('요청사유를 입력해주세요.'); return; }
+  if (!reason) { alert({{ T('catreq.reason_prompt')|tojson }}); return; }
   const json = await cartApi({item_code: code, action: 'set_reason', request_reason: reason});
   if (json.ok) location.reload();
   else alert(json.msg || T_ERR_GENERIC);

@@ -490,7 +490,7 @@
     </a>
     <a href="{{ url_for('form_supply_settings') }}"
        class="nav-link {% if endpoint in ('form_supply_settings','catalog_item_settings') %}active{% endif %}">
-      <i class="fa-solid fa-calendar-days"></i>신청 기간 설정
+      <i class="fa-solid fa-calendar-days"></i>{{ T('nav.form_period_settings') }}
     </a>
     <a href="{{ url_for('admin_branch_emails') }}"
        class="nav-link {% if endpoint=='admin_branch_emails' %}active{% endif %}">

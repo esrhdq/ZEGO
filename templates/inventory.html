@@ -74,7 +74,7 @@
   {% if session.role == 'admin' %}
   <li class="nav-item">
     <button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tabBranch">
-      <i class="fa-solid fa-building me-1"></i>지점별 보기
+      <i class="fa-solid fa-building me-1"></i>{{ T('inv.by_branch') }}
       <span class="badge bg-info ms-1">{{ branches_rows|length }}</span>
     </button>
   </li>
@@ -190,21 +190,21 @@
                       data-bs-target="#bsec_{{ bid }}"
                       aria-expanded="{{ 'true' if loop.first else 'false' }}">
                 <span class="d-flex align-items-center gap-2 w-100">
-                  {% if bg.type == 'DOM' %}<span class="badge badge-dom">국내</span>
-                  {% elif bg.type == 'INTL' %}<span class="badge badge-intl">국제</span>
-                  {% else %}<span class="badge badge-cargo">화물</span>{% endif %}
+                  {% if bg.type == 'DOM' %}<span class="badge badge-dom">{{ T('common.domestic') }}</span>
+                  {% elif bg.type == 'INTL' %}<span class="badge badge-intl">{{ T('common.international') }}</span>
+                  {% else %}<span class="badge badge-cargo">{{ T('common.cargo') }}</span>{% endif %}
                   <strong>{{ bg.code }}</strong>
                   <span class="text-muted small">{{ bg.name }}</span>
                   <span class="ms-auto d-flex gap-2 align-items-center me-3 small">
-                    <span class="text-muted">총 {{ bg.forms|length }}종</span>
+                    <span class="text-muted">{{ T('inv.total_types').format(n=bg.forms|length) }}</span>
                     {% if bg.empty_cnt > 0 %}
-                    <span class="badge bg-danger">소진 {{ bg.empty_cnt }}</span>
+                    <span class="badge bg-danger">{{ T('common.exhausted') }} {{ bg.empty_cnt }}</span>
                     {% endif %}
                     {% if bg.low_cnt > 0 %}
-                    <span class="badge bg-warning text-dark">부족 {{ bg.low_cnt }}</span>
+                    <span class="badge bg-warning text-dark">{{ T('common.low') }} {{ bg.low_cnt }}</span>
                     {% endif %}
                     {% if bg.empty_cnt == 0 and bg.low_cnt == 0 %}
-                    <span class="badge bg-success">정상</span>
+                    <span class="badge bg-success">{{ T('common.normal') }}</span>
                     {% endif %}
                   </span>
                 </span>
@@ -268,7 +268,7 @@
           </div>
           {% endfor %}
         </div>
-        <div class="px-3 py-2 text-muted small border-top">총 {{ branches_rows|length }}개 지점</div>
+        <div class="px-3 py-2 text-muted small border-top">{{ T('inv.total_branches').format(n=branches_rows|length) }}</div>
         {% else %}
         <div class="empty-state">
           <div class="empty-icon"><i class="fa-solid fa-warehouse"></i></div>

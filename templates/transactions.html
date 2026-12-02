@@ -114,7 +114,7 @@
                 <span class="badge badge-tx-transfer rounded-pill">{{ T('common.transfer') }}</span>
               {% endif %}
               {% if t.is_cancelled %}
-                <div><span class="badge bg-secondary rounded-pill" style="font-size:.65rem">취소됨</span></div>
+                <div><span class="badge bg-secondary rounded-pill" style="font-size:.65rem">{{ T('tx.cancelled') }}</span></div>
               {% endif %}
             </td>
             <td class="small" {% if t.is_cancelled %}style="text-decoration:line-through"{% endif %}>{{ t.form_name }}</td>
@@ -133,7 +133,7 @@
             <td class="small text-muted">
               {{ t.created_by }}
               {% if t.is_cancelled and t.cancelled_by %}
-                <div style="font-size:.7rem;color:#dc3545">취소: {{ t.cancelled_by }}</div>
+                <div style="font-size:.7rem;color:#dc3545">{{ T('tx.cancelled_by').format(name=t.cancelled_by) }}</div>
               {% endif %}
             </td>
             <td class="text-center">
@@ -145,7 +145,7 @@
                   <i class="fa-solid fa-pen"></i>
                 </button>
                 <button class="btn btn-sm btn-outline-danger" style="font-size:.7rem;padding:3px 7px"
-                        title="출고 취소"
+                        title="{{ T('tx.cancel_out') }}"
                         onclick="confirmCancel({{ t.id }}, '{{ t.form_name|e }}', {{ t.quantity }})">
                   <i class="fa-solid fa-rotate-left"></i>
                 </button>
@@ -218,19 +218,19 @@
     <div class="modal-content">
       <div class="modal-header" style="background:#dc3545;color:#fff;padding:10px 16px">
         <h6 class="modal-title" style="font-size:.92rem;font-weight:700">
-          <i class="fa-solid fa-rotate-left me-2"></i>출고 취소
+          <i class="fa-solid fa-rotate-left me-2"></i>{{ T('tx.cancel_out') }}
         </h6>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
-        <p class="mb-1">아래 출고 기록을 취소하시겠습니까?</p>
+        <p class="mb-1">{{ T('tx.cancel_q') }}</p>
         <div class="p-2 rounded" style="background:#fff5f5;border:1px solid #fecaca;font-size:.88rem" id="cancelInfo"></div>
-        <p class="mt-2 mb-0 text-muted small">취소하면 해당 수량이 재고에 복구됩니다.</p>
+        <p class="mt-2 mb-0 text-muted small">{{ T('tx.cancel_note') }}</p>
       </div>
       <div class="modal-footer pt-2">
-        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">닫기</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{{ T('common.close') }}</button>
         <button type="button" class="btn btn-danger btn-sm" id="txCancelConfirmBtn">
-          <i class="fa-solid fa-rotate-left me-1"></i>취소 확정
+          <i class="fa-solid fa-rotate-left me-1"></i>{{ T('tx.cancel_confirm') }}
         </button>
       </div>
     </div>
@@ -280,17 +280,17 @@ let _cancelId = null;
 function confirmCancel(id, formName, qty) {
   _cancelId = id;
   document.getElementById('cancelInfo').innerHTML =
-    `<strong>${formName}</strong> &nbsp;·&nbsp; ${qty}매`;
+    `<strong>${formName}</strong> &nbsp;·&nbsp; ${ {{ T('tx.sheets')|tojson }}.replace('{n}', qty) }`;
   const btn = document.getElementById('txCancelConfirmBtn');
   btn.disabled = false;
-  btn.innerHTML = '<i class="fa-solid fa-rotate-left me-1"></i>취소 확정';
+  btn.innerHTML = '<i class="fa-solid fa-rotate-left me-1"></i>' + {{ T('tx.cancel_confirm')|tojson }};
   bootstrap.Modal.getOrCreateInstance(document.getElementById('txCancelModal')).show();
 }
 
 document.getElementById('txCancelConfirmBtn')?.addEventListener('click', async function() {
   if (!_cancelId) return;
   this.disabled = true;
-  this.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>처리 중...';
+  this.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>' + {{ T('common.processing')|tojson }};
   try {
     const res  = await fetch(`/transactions/${_cancelId}/cancel`, {method: 'POST'});
     const json = await res.json();
@@ -301,7 +301,7 @@ document.getElementById('txCancelConfirmBtn')?.addEventListener('click', async f
         row.style.opacity = '0.45';
         // 취소됨 배지 추가
         const typeTd = row.querySelector('td:nth-child(2)');
-        typeTd.innerHTML += '<div><span class="badge bg-secondary rounded-pill" style="font-size:.65rem">취소됨</span></div>';
+        typeTd.innerHTML += '<div><span class="badge bg-secondary rounded-pill" style="font-size:.65rem">' + {{ T('tx.cancelled')|tojson }} + '</span></div>';
         // 날짜·양식명·수량 취소선
         ['.tx-date', 'td:nth-child(3)', '.tx-qty'].forEach(sel => {
           const el = row.querySelector(sel);
@@ -310,21 +310,21 @@ document.getElementById('txCancelConfirmBtn')?.addEventListener('click', async f
         // 취소자 표시
         const processorTd = row.querySelector('td:nth-child(8)');
         if (processorTd && json.cancelled_by) {
-          processorTd.innerHTML += `<div style="font-size:.7rem;color:#dc3545">취소: ${json.cancelled_by}</div>`;
+          processorTd.innerHTML += `<div style="font-size:.7rem;color:#dc3545">${ {{ T('tx.cancelled_by')|tojson }}.replace('{name}', json.cancelled_by) }</div>`;
         }
         // 버튼 제거
         const btnTd = row.querySelector('td:last-child');
         if (btnTd) btnTd.innerHTML = '';
       }
     } else {
-      alert(json.msg || '취소 중 오류가 발생했습니다.');
+      alert(json.msg || {{ T('tx.cancel_err')|tojson }});
       this.disabled = false;
-      this.innerHTML = '<i class="fa-solid fa-rotate-left me-1"></i>취소 확정';
+      this.innerHTML = '<i class="fa-solid fa-rotate-left me-1"></i>' + {{ T('tx.cancel_confirm')|tojson }};
     }
   } catch(e) {
-    alert('오류: ' + e.message);
+    alert({{ T('tx.err')|tojson }} + e.message);
     this.disabled = false;
-    this.innerHTML = '<i class="fa-solid fa-rotate-left me-1"></i>취소 확정';
+    this.innerHTML = '<i class="fa-solid fa-rotate-left me-1"></i>' + {{ T('tx.cancel_confirm')|tojson }};
   }
 });
 

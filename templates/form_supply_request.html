@@ -116,7 +116,7 @@
               <th>{{ T('fsreq.col_form') }}</th>
               <th class="text-center" style="width:90px">{{ T('fsreq.col_unit') }}</th>
               <th class="text-center" style="width:120px">{{ T('fsreq.col_unit_detail') }}</th>
-              <th class="text-center" style="width:90px;white-space:nowrap">현재 재고</th>
+              <th class="text-center" style="width:90px;white-space:nowrap">{{ T('common.current_stock') }}</th>
               <th class="text-center" style="width:160px;white-space:nowrap">{{ T('fsreq.col_qty') }}</th>
             </tr>
           </thead>
@@ -145,7 +145,7 @@
                 {% if sq < 0 %}
                   <span style="color:#aaa;font-size:.78rem">—</span>
                 {% elif sq == 0 %}
-                  <span style="background:#fee2e2;color:#b91c1c;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:12px">0 소진</span>
+                  <span style="background:#fee2e2;color:#b91c1c;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:12px">0 {{ T('common.exhausted') }}</span>
                 {% else %}
                   <span style="background:#dcfce7;color:#15803d;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:12px">{{ sq }}</span>
                 {% endif %}

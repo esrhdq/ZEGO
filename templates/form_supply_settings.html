@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
-{% block title %}신청 기간 설정{% endblock %}
+{% block title %}{{ T('fssettings.card_title') }}{% endblock %}
 {% block title_icon %}<i class="fa-solid fa-calendar-days"></i>{% endblock %}
-{% block page_title %}신청 기간 설정{% endblock %}
+{% block page_title %}{{ T('fssettings.card_title') }}{% endblock %}
 
 {% block content %}
 {# ── 신청가능지점 선택 UI (양식/카탈로그 생성폼 + 공용 수정모달에서 재사용) ── #}
@@ -10,7 +10,7 @@
   <div class="form-check form-switch mb-2">
     <input type="checkbox" class="form-check-input branch-picker-all" id="{{ id_prefix }}_all"
            name="all_branches" value="1" {% if not selected_ids %}checked{% endif %}>
-    <label class="form-check-label fw-semibold" for="{{ id_prefix }}_all">전체 지점</label>
+    <label class="form-check-label fw-semibold" for="{{ id_prefix }}_all">{{ T('common.branch_all') }}</label>
   </div>
   <div class="branch-picker-list border rounded p-2" id="{{ id_prefix }}_list"
        style="max-height:160px;overflow-y:auto;{% if not selected_ids %}opacity:.5;pointer-events:none{% endif %}">
@@ -30,7 +30,7 @@
     {% endif %}
     {% endfor %}
   </div>
-  <div class="form-text">선택한 지점에만 이번 기간 신청이 열립니다. 전체 지점을 켜면 제한 없이 모든 지점이 신청할 수 있습니다.</div>
+  <div class="form-text">{{ T('fsset.eligible_hint') }}</div>
 </div>
 {% endmacro %}
 
@@ -39,13 +39,13 @@
   <li class="nav-item">
     <button class="nav-link {% if active_tab != 'catalog' %}active{% endif %} fw-semibold"
             data-bs-toggle="tab" data-bs-target="#tabForm">
-      <i class="fa-solid fa-file-lines me-1"></i>운송양식
+      <i class="fa-solid fa-file-lines me-1"></i>{{ T('fsset.tab_forms') }}
     </button>
   </li>
   <li class="nav-item">
     <button class="nav-link {% if active_tab == 'catalog' %}active{% endif %} fw-semibold"
             data-bs-toggle="tab" data-bs-target="#tabCatalog">
-      <i class="fa-solid fa-box-open me-1"></i>운송아이템
+      <i class="fa-solid fa-box-open me-1"></i>{{ T('nav.catalog_section') }}
     </button>
   </li>
 </ul>
@@ -109,7 +109,7 @@
               </div>
               <div class="mb-4">
                 <label class="form-label fw-semibold">
-                  <i class="fa-solid fa-building-flag me-1 text-primary"></i>신청가능지점
+                  <i class="fa-solid fa-building-flag me-1 text-primary"></i>{{ T('fsset.eligible') }}
                 </label>
                 {{ branch_picker('form_create', current_eligible.ids) }}
               </div>
@@ -141,7 +141,7 @@
                     <th>{{ T('fssettings.col_title') }}</th>
                     <th>{{ T('fssettings.col_period') }}</th>
                     <th class="text-center">{{ T('common.status') }}</th>
-                    <th>신청대상</th>
+                    <th>{{ T('fsset.col_target') }}</th>
                     <th>{{ T('fssettings.col_setter') }}</th>
                     <th style="width:80px" class="text-center">{{ T('common.manage') }}</th>
                   </tr>
@@ -160,9 +160,9 @@
                     </td>
                     <td class="small">
                       {% if s.eligible.is_all %}
-                        <span class="text-muted">전체</span>
+                        <span class="text-muted">{{ T('fsset.all') }}</span>
                       {% else %}
-                        <span title="{{ s.eligible.codes|join(', ') }}">{{ s.eligible.codes|length }}개 지점</span>
+                        <span title="{{ s.eligible.codes|join(', ') }}">{{ T('fsset.n_branches').format(n=s.eligible.codes|length) }}</span>
                       {% endif %}
                     </td>
                     <td class="small text-muted">{{ s.created_by or '—' }}</td>
@@ -271,29 +271,28 @@
         <div class="card h-100">
           <div class="card-header bg-white d-flex align-items-center gap-2">
             <i class="fa-solid fa-calendar-plus text-primary"></i>
-            <strong>신청 기간 등록</strong>
+            <strong>{{ T('fsset.cat_register') }}</strong>
           </div>
           <div class="card-body">
             <p class="text-muted small mb-3">
-              운송아이템(카탈로그) 신청이 가능한 기간을 설정합니다.
-              활성화된 기간 외에는 지점에서 신청이 불가합니다.
+              {{ T('fsset.cat_desc') }}
             </p>
             <form method="post" action="{{ url_for('form_supply_settings') }}">
               <input type="hidden" name="supply_type" value="catalog">
               <div class="mb-3">
                 <label class="form-label fw-semibold">
                   <i class="fa-solid fa-tag me-1 text-warning"></i>
-                  기간명 <span class="text-muted fw-normal">(예: 2026년 Q3 신청)</span>
+                  {{ T('fsset.title_label') }} <span class="text-muted fw-normal">{{ T('fsset.title_eg') }}</span>
                 </label>
                 <input type="text" name="period_title" class="form-control"
-                       placeholder="기간을 구분할 이름 (선택)"
+                       placeholder="{{ T('fsset.title_ph') }}"
                        value="{{ catalog_current.title if catalog_current and catalog_current.title else '' }}">
-                <div class="form-text">빈칸으로 두어도 됩니다.</div>
+                <div class="form-text">{{ T('fsset.blank_ok') }}</div>
               </div>
               <div class="mb-3">
                 <label class="form-label fw-semibold">
                   <i class="fa-solid fa-calendar-day me-1 text-primary"></i>
-                  시작일 <span class="text-danger">*</span>
+                  {{ T('hist.start_date') }} <span class="text-danger">*</span>
                 </label>
                 <input type="date" name="period_start" class="form-control" required
                        value="{{ catalog_current.period_start if catalog_current and catalog_current.period_start else '' }}">
@@ -301,32 +300,32 @@
               <div class="mb-3">
                 <label class="form-label fw-semibold">
                   <i class="fa-solid fa-calendar-xmark me-1 text-primary"></i>
-                  종료일 <span class="text-danger">*</span>
+                  {{ T('hist.end_date') }} <span class="text-danger">*</span>
                 </label>
                 <input type="date" name="period_end" class="form-control" required
                        value="{{ catalog_current.period_end if catalog_current and catalog_current.period_end else '' }}">
-                <div class="form-text">종료일 당일까지 신청 가능합니다.</div>
+                <div class="form-text">{{ T('fsset.cat_end_hint') }}</div>
               </div>
               <div class="mb-4">
                 <div class="form-check form-switch">
                   <input type="checkbox" name="is_enabled" id="catalogEnabledSwitch"
                          class="form-check-input" role="switch" value="1"
                          {% if catalog_current and catalog_current.is_enabled %}checked{% endif %}>
-                  <label class="form-check-label fw-semibold" for="catalogEnabledSwitch">즉시 활성화</label>
+                  <label class="form-check-label fw-semibold" for="catalogEnabledSwitch">{{ T('fsset.enable_now') }}</label>
                 </div>
-                <div class="form-text">체크 해제 시 기간 내여도 신청이 비활성화됩니다.</div>
+                <div class="form-text">{{ T('fsset.cat_enable_hint') }}</div>
               </div>
               <div class="mb-4">
                 <label class="form-label fw-semibold">
-                  <i class="fa-solid fa-building-flag me-1 text-primary"></i>신청가능지점
+                  <i class="fa-solid fa-building-flag me-1 text-primary"></i>{{ T('fsset.eligible') }}
                 </label>
                 {{ branch_picker('catalog_create', catalog_current_eligible.ids) }}
               </div>
               <div class="d-flex gap-2">
                 <button type="submit" class="btn btn-primary px-4" data-loading>
-                  <i class="fa-solid fa-floppy-disk me-1"></i>저장
+                  <i class="fa-solid fa-floppy-disk me-1"></i>{{ T('common.save') }}
                 </button>
-                <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">취소</a>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">{{ T('common.cancel') }}</a>
               </div>
             </form>
           </div>
@@ -338,8 +337,8 @@
         <div class="card h-100">
           <div class="card-header bg-white d-flex align-items-center gap-2">
             <i class="fa-solid fa-clock-rotate-left text-secondary"></i>
-            <strong>설정 이력</strong>
-            <span class="badge bg-secondary ms-1">{{ catalog_history|length if catalog_history else 0 }}건</span>
+            <strong>{{ T('fssettings.history_title') }}</strong>
+            <span class="badge bg-secondary ms-1">{{ catalog_history|length if catalog_history else 0 }}{{ T('common.count_suffix') }}</span>
           </div>
           <div class="card-body p-0">
             {% if catalog_history %}
@@ -347,12 +346,12 @@
               <table class="table table-hover mb-0">
                 <thead>
                   <tr>
-                    <th>기간명</th>
-                    <th>기간</th>
-                    <th class="text-center">상태</th>
-                    <th>신청대상</th>
-                    <th>설정자</th>
-                    <th style="width:80px" class="text-center">관리</th>
+                    <th>{{ T('fsset.title_label') }}</th>
+                    <th>{{ T('fsset.period') }}</th>
+                    <th class="text-center">{{ T('common.status') }}</th>
+                    <th>{{ T('fsset.col_target') }}</th>
+                    <th>{{ T('fssettings.col_setter') }}</th>
+                    <th style="width:80px" class="text-center">{{ T('common.manage') }}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -362,16 +361,16 @@
                     <td class="small text-muted" style="white-space:nowrap">{{ s.period_start }} ~ {{ s.period_end }}</td>
                     <td class="text-center">
                       {% if s.is_enabled %}
-                        <span class="badge badge-confirmed rounded-pill">활성</span>
+                        <span class="badge badge-confirmed rounded-pill">{{ T('fssettings.status_active') }}</span>
                       {% else %}
-                        <span class="badge badge-pending rounded-pill">비활성</span>
+                        <span class="badge badge-pending rounded-pill">{{ T('fssettings.status_inactive') }}</span>
                       {% endif %}
                     </td>
                     <td class="small">
                       {% if s.eligible.is_all %}
-                        <span class="text-muted">전체</span>
+                        <span class="text-muted">{{ T('fsset.all') }}</span>
                       {% else %}
-                        <span title="{{ s.eligible.codes|join(', ') }}">{{ s.eligible.codes|length }}개 지점</span>
+                        <span title="{{ s.eligible.codes|join(', ') }}">{{ T('fsset.n_branches').format(n=s.eligible.codes|length) }}</span>
                       {% endif %}
                     </td>
                     <td class="small text-muted">{{ s.created_by or '—' }}</td>
@@ -402,8 +401,8 @@
             {% else %}
             <div class="empty-state">
               <div class="empty-icon"><i class="fa-solid fa-calendar-days"></i></div>
-              <h6>설정 이력 없음</h6>
-              <p>아직 등록된 신청 기간이 없습니다.</p>
+              <h6>{{ T('fsset.no_history') }}</h6>
+              <p>{{ T('fsset.no_period_yet') }}</p>
             </div>
             {% endif %}
           </div>
@@ -440,7 +439,7 @@
           <label class="form-check-label fw-semibold" for="editEnabled">{{ T('fssettings.enable_label') }}</label>
         </div>
         <label class="form-label fw-semibold">
-          <i class="fa-solid fa-building-flag me-1 text-primary"></i>신청가능지점
+          <i class="fa-solid fa-building-flag me-1 text-primary"></i>{{ T('fsset.eligible') }}
         </label>
         {{ branch_picker('edit', []) }}
       </div>

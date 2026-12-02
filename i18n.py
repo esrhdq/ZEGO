@@ -26,5 +26,7 @@ def make_T(lang):
     trans = _load(lang)
     ko    = _load('ko')
     def T(key):
-        return trans.get(key) or ko.get(key, key)
+        # 빈 문자열("")도 번역값으로 인정 — 영어처럼 단위(건·명·개)를 일부러 비워 둔 경우 한국어로 떨어지지 않게
+        v = trans.get(key)
+        return v if v is not None else ko.get(key, key)
     return T

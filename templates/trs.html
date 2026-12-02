@@ -1,7 +1,11 @@
 {% extends 'base.html' %}
-{% block title %}TRS 무전기 관리{% endblock %}
+{% block title %}{{ T('trs.title') }}{% endblock %}
 {% block title_icon %}<i class="fa-solid fa-walkie-talkie"></i>{% endblock %}
-{% block page_title %}TRS 무전기 관리{% endblock %}
+{% block page_title %}{{ T('trs.title') }}{% endblock %}
+
+{# DB 값(사용처·상태 등)은 한국어 그대로 두고 화면에 보일 때만 번역 #}
+{% macro dept_t(d) %}{{ T('trs.dept.' ~ d) if d else T('trs.dept.미지정') }}{% endmacro %}
+{% macro st_t(s) %}{{ T('trs.st.' ~ s) }}{% endmacro %}
 
 {% block content %}
 <style>
@@ -24,66 +28,65 @@
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
   <p class="text-muted mb-0" style="font-size:.85rem">
-    {% if is_admin %}지점별 TRS 무전기 보유현황 · 사용처 · 통화가능 여부를 관리합니다. 목록에서 여러 대를 선택해 한 번에 수정할 수 있습니다.
-    {% else %}우리 지점 TRS 무전기 현황입니다. 등록 · 수정 · 삭제를 직접 할 수 있습니다. (다른 지점으로 이관은 본사에 요청해 주세요.){% endif %}
+    {% if is_admin %}{{ T('trs.desc_admin') }}{% else %}{{ T('trs.desc_branch') }}{% endif %}
   </p>
   <div class="d-flex gap-2">
-    <a href="{{ url_for('trs_export') }}" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-file-excel me-1"></i>엑셀 다운로드</a>
-    {% if can_edit %}<button class="btn btn-primary btn-sm" onclick="openEdit(null)"><i class="fa-solid fa-plus me-1"></i>무전기 등록</button>{% endif %}
+    <a href="{{ url_for('trs_export') }}" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-file-excel me-1"></i>{{ T('trs.btn_export') }}</a>
+    {% if can_edit %}<button class="btn btn-primary btn-sm" onclick="openEdit(null)"><i class="fa-solid fa-plus me-1"></i>{{ T('trs.btn_add') }}</button>{% endif %}
   </div>
 </div>
 
 <div class="row g-3 mb-3" id="trsStats"></div>
 
 <ul class="nav nav-tabs mb-0" role="tablist">
-  <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabSummary">지점별 현황</button></li>
-  <li class="nav-item"><button class="nav-link" id="listTabBtn" data-bs-toggle="tab" data-bs-target="#tabList">무전기 목록</button></li>
-  <li class="nav-item"><button class="nav-link" id="planTabBtn" data-bs-toggle="tab" data-bs-target="#tabPlan">적정 수량 분석</button></li>
-  {% if can_edit %}<li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabHistory">변경이력</button></li>{% endif %}
+  <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabSummary">{{ T('trs.tab_summary') }}</button></li>
+  <li class="nav-item"><button class="nav-link" id="listTabBtn" data-bs-toggle="tab" data-bs-target="#tabList">{{ T('trs.tab_list') }}</button></li>
+  <li class="nav-item"><button class="nav-link" id="planTabBtn" data-bs-toggle="tab" data-bs-target="#tabPlan">{{ T('trs.tab_plan') }}</button></li>
+  {% if can_edit %}<li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabHistory">{{ T('trs.tab_history') }}</button></li>{% endif %}
 </ul>
 
 <div class="tab-content card" style="border-top-left-radius:0">
   <!-- 지점별 현황 -->
   <div class="tab-pane fade show active card-body" id="tabSummary">
-    <p class="text-muted mb-2" style="font-size:.8rem">숫자를 누르면 해당 무전기 목록으로 이동합니다. '통화가능'은 통화 기능이 있는 무전기 대수입니다.</p>
+    <p class="text-muted mb-2" style="font-size:.8rem">{{ T('trs.summary_help') }}</p>
     <div class="table-responsive"><table class="table table-sm table-bordered text-center mb-0" id="summaryTable" style="table-layout:fixed;min-width:640px"></table></div>
   </div>
 
   <!-- 목록 -->
   <div class="tab-pane fade card-body" id="tabList">
     <div class="row g-2 mb-3">
-      <div class="col-6 col-md-2"><select class="form-select form-select-sm" id="fBranch"><option value="">전체 지점</option></select></div>
-      <div class="col-6 col-md-2"><select class="form-select form-select-sm" id="fDept"><option value="">전체 사용처</option>{% for d in depts %}<option>{{ d }}</option>{% endfor %}<option value="__none">미지정</option></select></div>
-      <div class="col-6 col-md-2"><select class="form-select form-select-sm" id="fStatus"><option value="">전체 상태</option>{% for s in statuses %}<option>{{ s }}</option>{% endfor %}<option value="__bad">점검필요 (수리중·고장·분실)</option></select></div>
-      <div class="col-6 col-md-2"><select class="form-select form-select-sm" id="fCall"><option value="">통화가능 전체</option><option value="1">통화가능</option><option value="0">통화불가</option></select></div>
-      <div class="col-12 col-md-4"><input class="form-control form-control-sm" id="fText" placeholder="무전번호 · 업체 · 비고 검색"></div>
+      <div class="col-6 col-md-2"><select class="form-select form-select-sm" id="fBranch"><option value="">{{ T('trs.f_all_branch') }}</option></select></div>
+      <div class="col-6 col-md-2"><select class="form-select form-select-sm" id="fDept"><option value="">{{ T('trs.f_all_dept') }}</option>{% for d in depts %}<option value="{{ d }}">{{ dept_t(d) }}</option>{% endfor %}<option value="__none">{{ T('trs.dept.미지정') }}</option></select></div>
+      <div class="col-6 col-md-2"><select class="form-select form-select-sm" id="fStatus"><option value="">{{ T('trs.f_all_status') }}</option>{% for s in statuses %}<option value="{{ s }}">{{ st_t(s) }}</option>{% endfor %}<option value="__bad">{{ T('trs.f_bad') }}</option></select></div>
+      <div class="col-6 col-md-2"><select class="form-select form-select-sm" id="fCall"><option value="">{{ T('trs.f_call_all') }}</option><option value="1">{{ T('trs.callable') }}</option><option value="0">{{ T('trs.not_callable') }}</option></select></div>
+      <div class="col-12 col-md-4"><input class="form-control form-control-sm" id="fText" placeholder="{{ T('trs.f_search') }}"></div>
     </div>
 
     {% if can_edit %}
     <div id="trsBulk" class="alert alert-info py-2 px-3 mb-2">
       <div class="d-flex flex-wrap align-items-center gap-2">
-        <strong><span id="bulkCnt">0</span>대 선택</strong>
-        {% if is_admin %}<select class="form-select form-select-sm w-auto" id="bBranch"><option value="">지점 (변경 안 함)</option></select>{% endif %}
-        <select class="form-select form-select-sm w-auto" id="bDept"><option value="__keep">사용처 (변경 안 함)</option>{% for d in depts %}<option>{{ d }}</option>{% endfor %}<option value="">미지정으로</option></select>
-        <select class="form-select form-select-sm w-auto" id="bStatus"><option value="">상태 (변경 안 함)</option>{% for s in statuses %}<option>{{ s }}</option>{% endfor %}</select>
-        <select class="form-select form-select-sm w-auto" id="bCall"><option value="">통화가능 (변경 안 함)</option><option value="1">통화가능</option><option value="0">통화불가</option></select>
-        <input class="form-control form-control-sm w-auto" id="bHolder" placeholder="사용업체/담당 (빈칸=유지)" style="min-width:150px">
-        <button class="btn btn-primary btn-sm" onclick="applyBulk()">일괄 적용</button>
-        <button class="btn btn-link btn-sm" onclick="clearSel()">선택 해제</button>
+        <strong>{{ T('trs.bulk_selected').format(n='<span id="bulkCnt">0</span>')|safe }}</strong>
+        {% if is_admin %}<select class="form-select form-select-sm w-auto" id="bBranch"><option value="">{{ T('trs.bulk_branch_keep') }}</option></select>{% endif %}
+        <select class="form-select form-select-sm w-auto" id="bDept"><option value="__keep">{{ T('trs.bulk_dept_keep') }}</option>{% for d in depts %}<option value="{{ d }}">{{ dept_t(d) }}</option>{% endfor %}<option value="">{{ T('trs.bulk_to_unassigned') }}</option></select>
+        <select class="form-select form-select-sm w-auto" id="bStatus"><option value="">{{ T('trs.bulk_status_keep') }}</option>{% for s in statuses %}<option value="{{ s }}">{{ st_t(s) }}</option>{% endfor %}</select>
+        <select class="form-select form-select-sm w-auto" id="bCall"><option value="">{{ T('trs.bulk_call_keep') }}</option><option value="1">{{ T('trs.callable') }}</option><option value="0">{{ T('trs.not_callable') }}</option></select>
+        <input class="form-control form-control-sm w-auto" id="bHolder" placeholder="{{ T('trs.bulk_holder_ph') }}" style="min-width:150px">
+        <button class="btn btn-primary btn-sm" onclick="applyBulk()">{{ T('trs.bulk_apply') }}</button>
+        <button class="btn btn-link btn-sm" onclick="clearSel()">{{ T('trs.bulk_clear') }}</button>
       </div>
     </div>
     {% endif %}
 
     <div class="d-flex justify-content-between mb-1" style="font-size:.8rem">
-      <span class="text-muted"><span id="listCnt">0</span>대 표시</span>
+      <span class="text-muted">{{ T('trs.list_count').format(n='<span id="listCnt">0</span>')|safe }}</span>
     </div>
     <div class="table-responsive" style="max-height:70vh">
       <table class="table table-hover table-sm mb-0" id="trsTable">
         <thead class="table-light" style="position:sticky;top:0;z-index:2">
           <tr>
             {% if can_edit %}<th style="width:28px"><input type="checkbox" class="form-check-input" id="chkAll"></th>{% endif %}
-            <th>무전번호</th><th>지점</th><th>사용처</th><th>사용업체/담당</th><th>통화가능</th>
-            <th>상태</th><th>단말기종</th><th>개통일자</th><th>비고</th>
+            <th>{{ T('trs.col_radio_no') }}</th><th>{{ T('trs.col_branch') }}</th><th>{{ T('trs.col_dept') }}</th><th>{{ T('trs.col_holder') }}</th><th>{{ T('trs.callable') }}</th>
+            <th>{{ T('trs.col_status') }}</th><th>{{ T('trs.col_model') }}</th><th>{{ T('trs.col_date') }}</th><th>{{ T('trs.col_memo') }}</th>
             {% if can_edit %}<th></th>{% endif %}
           </tr>
         </thead>
@@ -92,7 +95,7 @@
     </div>
   </div>
 
-  <!-- 적정 수량 분석 (지점 계정은 우리 지점만, 읽기 전용) -->
+  <!-- 적정 수량 분석 -->
   <div class="tab-pane fade card-body" id="tabPlan">
     {% include '_trs_plan.html' %}
   </div>
@@ -101,18 +104,20 @@
   <!-- 변경이력 -->
   <div class="tab-pane fade card-body" id="tabHistory">
     {% if history %}
+    {% if cur_lang != 'ko' %}<p class="text-muted mb-2" style="font-size:.75rem">{{ T('trs.h_note') }}</p>{% endif %}
     <div class="table-responsive" style="max-height:70vh">
       <table class="table table-sm mb-0" style="font-size:.82rem">
-        <thead class="table-light"><tr><th>일시</th><th>대상</th><th>구분</th><th>변경내용</th><th>처리자</th></tr></thead>
+        <thead class="table-light"><tr><th>{{ T('trs.h_time') }}</th><th>{{ T('trs.h_target') }}</th><th>{{ T('trs.h_action') }}</th><th>{{ T('trs.h_detail') }}</th><th>{{ T('trs.h_by') }}</th></tr></thead>
         <tbody>
           {% for h in history %}
+          {% set act_key = 'trs.act.' ~ h.action %}
           <tr><td class="text-nowrap">{{ h.changed_at }}</td><td class="fw-semibold">{{ h.radio_no }}</td>
-              <td class="text-nowrap">{{ h.action }}</td><td>{{ h.detail }}</td><td>{{ h.changed_by }}</td></tr>
+              <td class="text-nowrap">{{ T(act_key) if T(act_key) != act_key else h.action }}</td><td>{{ h.detail }}</td><td>{{ h.changed_by }}</td></tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
-    {% else %}<div class="empty-state">아직 변경 이력이 없습니다.</div>{% endif %}
+    {% else %}<div class="empty-state">{{ T('trs.h_empty') }}</div>{% endif %}
   </div>
   {% endif %}
 </div>
@@ -122,31 +127,31 @@
 <div class="modal fade" id="editModal" tabindex="-1">
   <div class="modal-dialog modal-lg modal-dialog-centered">
     <div class="modal-content">
-      <div class="modal-header"><h6 class="modal-title fw-bold" id="editTitle">무전기 등록</h6>
+      <div class="modal-header"><h6 class="modal-title fw-bold" id="editTitle">{{ T('trs.btn_add') }}</h6>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
       <div class="modal-body">
         <input type="hidden" id="eId">
         <div class="row g-3">
-          <div class="col-md-4"><label class="form-label small fw-semibold">무전번호 *</label><input class="form-control form-control-sm" id="eRadioNo"></div>
-          <div class="col-md-4"><label class="form-label small fw-semibold">단말기종</label><input class="form-control form-control-sm" id="eModel" list="modelList"></div>
-          <div class="col-md-4"><label class="form-label small fw-semibold">개통일자</label><input type="date" class="form-control form-control-sm" id="eDate"></div>
-          <div class="col-md-3"><label class="form-label small fw-semibold">지점</label><select class="form-select form-select-sm" id="eBranch" {% if not is_admin %}disabled{% endif %}><option value="">선택</option></select></div>
-          <div class="col-md-3"><label class="form-label small fw-semibold">사용처</label><select class="form-select form-select-sm" id="eDept"><option value="">미지정</option>{% for d in depts %}<option>{{ d }}</option>{% endfor %}</select></div>
-          <div class="col-md-3"><label class="form-label small fw-semibold">사용업체/담당</label><input class="form-control form-control-sm" id="eHolder" placeholder="예: 조업사명, 담당자"></div>
-          <div class="col-md-3"><label class="form-label small fw-semibold">상태</label><select class="form-select form-select-sm" id="eStatus">{% for s in statuses %}<option>{{ s }}</option>{% endfor %}</select></div>
+          <div class="col-md-4"><label class="form-label small fw-semibold">{{ T('trs.col_radio_no') }} *</label><input class="form-control form-control-sm" id="eRadioNo"></div>
+          <div class="col-md-4"><label class="form-label small fw-semibold">{{ T('trs.col_model') }}</label><input class="form-control form-control-sm" id="eModel" list="modelList"></div>
+          <div class="col-md-4"><label class="form-label small fw-semibold">{{ T('trs.col_date') }}</label><input type="date" class="form-control form-control-sm" id="eDate"></div>
+          <div class="col-md-3"><label class="form-label small fw-semibold">{{ T('trs.col_branch') }}</label><select class="form-select form-select-sm" id="eBranch" {% if not is_admin %}disabled{% endif %}><option value="">{{ T('trs.select') }}</option></select></div>
+          <div class="col-md-3"><label class="form-label small fw-semibold">{{ T('trs.col_dept') }}</label><select class="form-select form-select-sm" id="eDept"><option value="">{{ T('trs.dept.미지정') }}</option>{% for d in depts %}<option value="{{ d }}">{{ dept_t(d) }}</option>{% endfor %}</select></div>
+          <div class="col-md-3"><label class="form-label small fw-semibold">{{ T('trs.col_holder') }}</label><input class="form-control form-control-sm" id="eHolder" placeholder="{{ T('trs.holder_ph') }}"></div>
+          <div class="col-md-3"><label class="form-label small fw-semibold">{{ T('trs.col_status') }}</label><select class="form-select form-select-sm" id="eStatus">{% for s in statuses %}<option value="{{ s }}">{{ st_t(s) }}</option>{% endfor %}</select></div>
           <div class="col-12">
             <div class="form-check form-switch">
               <input class="form-check-input" type="checkbox" id="eCall">
-              <label class="form-check-label small fw-semibold" for="eCall">통화가능 (통화 기능이 있는 무전기)</label>
+              <label class="form-check-label small fw-semibold" for="eCall">{{ T('trs.call_switch') }}</label>
             </div>
           </div>
-          <div class="col-12"><label class="form-label small fw-semibold">비고</label><input class="form-control form-control-sm" id="eMemo"></div>
+          <div class="col-12"><label class="form-label small fw-semibold">{{ T('trs.col_memo') }}</label><input class="form-control form-control-sm" id="eMemo"></div>
         </div>
       </div>
       <div class="modal-footer d-flex justify-content-between">
-        <button class="btn btn-outline-danger btn-sm" id="eDelete" onclick="deleteRadio()"><i class="fa-solid fa-trash me-1"></i>삭제</button>
-        <div><button class="btn btn-light btn-sm" data-bs-dismiss="modal">취소</button>
-             <button class="btn btn-primary btn-sm" onclick="saveRadio()">저장</button></div>
+        <button class="btn btn-outline-danger btn-sm" id="eDelete" onclick="deleteRadio()"><i class="fa-solid fa-trash me-1"></i>{{ T('trs.btn_delete') }}</button>
+        <div><button class="btn btn-light btn-sm" data-bs-dismiss="modal">{{ T('trs.btn_cancel') }}</button>
+             <button class="btn btn-primary btn-sm" onclick="saveRadio()">{{ T('trs.btn_save') }}</button></div>
       </div>
     </div>
   </div>
@@ -156,6 +161,10 @@
 {% endblock %}
 
 {% block scripts %}
+{% set js_keys = ['trs.callable', 'trs.total', 'trs.col_branch', 'trs.stat_total', 'trs.f_bad', 'trs.stat_nodept',
+                  'trs.none', 'trs.empty_radios', 'trs.no_match', 'trs.err_server', 'trs.err_failed', 'trs.err_network',
+                  'trs.bulk_none', 'trs.bulk_confirm', 'trs.need_branch', 'trs.del_confirm', 'trs.btn_add', 'trs.modal_edit',
+                  'trs.dept.미지정'] %}
 <script>
 const IS_ADMIN = {{ is_admin|tojson }};
 const CAN_EDIT = {{ can_edit|tojson }};
@@ -163,6 +172,13 @@ const MY_BRANCH = {{ my_branch|tojson }};
 const RADIOS   = {{ radios|tojson }};
 const BRANCHES = {{ branches|tojson }};
 const DEPTS    = {{ depts|tojson }};
+// 번역: tt('키', {n: 3}) → '{n}' 자리에 값. DB 값(사용처·상태)은 화면 표시용으로만 번역
+const TT = { {% for k in js_keys %}{{ k|tojson }}: {{ T(k)|tojson }}, {% endfor %} };
+const DEPT_L = { {% for d in depts %}{{ d|tojson }}: {{ T('trs.dept.' ~ d)|tojson }}, {% endfor %} };
+const ST_L = { {% for s in statuses %}{{ s|tojson }}: {{ T('trs.st.' ~ s)|tojson }}, {% endfor %} };
+const tt = (k, p) => (TT[k] ?? k).replace(/\{(\w+)\}/g, (m, x) => (p && x in p) ? p[x] : m);
+const deptL = d => DEPT_L[d] ?? d;
+const stL = s => ST_L[s] ?? s;
 const BAD      = ['수리중', '고장', '분실'];
 const bName    = Object.fromEntries(BRANCHES.map(b => [b.id, b.name]));
 const locOf    = r => bName[r.branch_id] || '-';
@@ -182,22 +198,22 @@ function renderStats() {
     RADIOS.filter(pred).forEach(r => { cnt[r.branch_id] = (cnt[r.branch_id] || 0) + 1; });
     const items = Object.keys(cnt).map(Number).sort((a, b) => (bOrder[a] ?? 999) - (bOrder[b] ?? 999))
       .map(b => `<span class="trs-cnt" style="font-weight:600" onclick='event.stopPropagation();goList(${JSON.stringify({...f, branch: String(b)})})'>${esc(bName[b] || '-')} ${cnt[b]}</span>`);
-    return `<div class="trs-bd">${items.length ? items.join(' · ') : '<span class="text-muted">해당 없음</span>'}</div>`;
+    return `<div class="trs-bd">${items.length ? items.join(' · ') : `<span class="text-muted">${esc(tt('trs.none'))}</span>`}</div>`;
   };
   const card = (n, label, icon, color, f, pred) => `
     <div class="col-6 col-lg-3"><div class="card stat-card h-100" style="cursor:pointer" onclick='goList(${JSON.stringify(f)})'>
       <div class="card-body">
         <div class="d-flex align-items-center gap-3">
           <div class="stat-icon" style="background:var(--${color}-bg);color:var(--${color})"><i class="fa-solid ${icon}"></i></div>
-          <div><div class="stat-num" style="color:var(--${color})">${n}</div><div class="stat-label">${label}</div></div>
+          <div><div class="stat-num" style="color:var(--${color})">${n}</div><div class="stat-label">${esc(label)}</div></div>
         </div>
         ${breakdown(pred, f)}
       </div></div></div>`;
   document.getElementById('trsStats').innerHTML =
-    card(tot, '총 보유', 'fa-walkie-talkie', 'info', {}, () => true) +
-    card(ok, '통화가능', 'fa-phone-volume', 'success', {call: '1'}, r => r.can_call) +
-    card(bad, '점검필요 (수리중·고장·분실)', 'fa-screwdriver-wrench', 'danger', {status: '__bad'}, r => BAD.includes(r.status)) +
-    card(nodept, '사용처 미지정', 'fa-circle-question', 'warning', {dept: '__none'}, r => !r.dept);
+    card(tot, tt('trs.stat_total'), 'fa-walkie-talkie', 'info', {}, () => true) +
+    card(ok, tt('trs.callable'), 'fa-phone-volume', 'success', {call: '1'}, r => r.can_call) +
+    card(bad, tt('trs.f_bad'), 'fa-screwdriver-wrench', 'danger', {status: '__bad'}, r => BAD.includes(r.status)) +
+    card(nodept, tt('trs.stat_nodept'), 'fa-circle-question', 'warning', {dept: '__none'}, r => !r.dept);
 }
 
 // ── 지점별 현황 매트릭스 ──
@@ -205,24 +221,26 @@ function renderSummary() {
   const locs = {};
   RADIOS.forEach(r => { const k = r.branch_id || 0; (locs[k] = locs[k] || []).push(r); });
   const keys = Object.keys(locs).map(Number).sort((a, b) => (bOrder[a] ?? 999) - (bOrder[b] ?? 999));
-  const cols = [...DEPTS, '미지정'];
+  const NONE = '__none';
+  const cols = [...DEPTS, NONE];
+  const colL = c => esc(c === NONE ? tt('trs.dept.미지정') : deptL(c));
   const cell = (n, f) => n ? `<span class="trs-cnt" onclick='goList(${JSON.stringify(f)})'>${n}</span>` : '<span class="trs-cnt zero">0</span>';
-  let h = '<thead class="table-light"><tr><th class="text-start" style="width:16%">지점</th>' + cols.map(c => `<th>${c}</th>`).join('') +
-          '<th>합계</th><th style="color:var(--success)">통화가능</th></tr></thead><tbody>';
+  let h = `<thead class="table-light"><tr><th class="text-start" style="width:16%">${esc(tt('trs.col_branch'))}</th>` + cols.map(c => `<th>${colL(c)}</th>`).join('') +
+          `<th>${esc(tt('trs.total'))}</th><th style="color:var(--success)">${esc(tt('trs.callable'))}</th></tr></thead><tbody>`;
   const tot = Object.fromEntries(cols.map(c => [c, 0]));
   keys.forEach(k => {
     const rs = locs[k], br = String(k);
     h += `<tr><td class="text-start fw-semibold"><span class="trs-cnt" onclick='goList(${JSON.stringify({branch: br})})'>${esc(bName[k] || '-')}</span></td>`;
     cols.forEach(c => {
-      const n = rs.filter(r => c === '미지정' ? !r.dept : r.dept === c).length; tot[c] += n;
-      h += `<td>${cell(n, {branch: br, dept: c === '미지정' ? '__none' : c})}</td>`;
+      const n = rs.filter(r => c === NONE ? !r.dept : r.dept === c).length; tot[c] += n;
+      h += `<td>${cell(n, {branch: br, dept: c})}</td>`;
     });
     const nc = rs.filter(r => r.can_call).length;
     h += `<td class="fw-bold">${cell(rs.length, {branch: br})}</td><td>${nc ? `<span class="trs-cnt" style="color:var(--success)" onclick='goList(${JSON.stringify({branch: br, call: '1'})})'>${nc}</span>` : '<span class="trs-cnt zero">0</span>'}</td></tr>`;
   });
-  h += '<tr class="table-light fw-bold"><td class="text-start">합계</td>' + cols.map(c => `<td>${tot[c]}</td>`).join('') +
+  h += `<tr class="table-light fw-bold"><td class="text-start">${esc(tt('trs.total'))}</td>` + cols.map(c => `<td>${tot[c]}</td>`).join('') +
        `<td>${RADIOS.length}</td><td style="color:var(--success)">${RADIOS.filter(r => r.can_call).length}</td></tr></tbody>`;
-  document.getElementById('summaryTable').innerHTML = RADIOS.length ? h : '<tbody><tr><td class="empty-state">등록된 무전기가 없습니다.</td></tr></tbody>';
+  document.getElementById('summaryTable').innerHTML = RADIOS.length ? h : `<tbody><tr><td class="empty-state">${esc(tt('trs.empty_radios'))}</td></tr></tbody>`;
 }
 
 // ── 목록 ──
@@ -256,15 +274,15 @@ function renderList() {
       ${CAN_EDIT ? `<td><input type="checkbox" class="form-check-input rowchk" data-id="${r.id}" ${selected.has(r.id) ? 'checked' : ''}></td>` : ''}
       <td class="fw-bold">${esc(r.radio_no)}</td>
       <td>${esc(locOf(r))}</td>
-      <td>${r.dept ? esc(r.dept) : '<span class="trs-dept-empty">미지정</span>'}</td>
+      <td>${r.dept ? esc(deptL(r.dept)) : `<span class="trs-dept-empty">${esc(tt('trs.dept.미지정'))}</span>`}</td>
       <td>${esc(r.holder)}</td>
-      <td>${r.can_call ? '<span class="trs-call">통화가능</span>' : '<span class="text-muted">-</span>'}</td>
-      <td><span class="trs-st trs-st-${esc(r.status)}">${esc(r.status)}</span></td>
+      <td>${r.can_call ? `<span class="trs-call">${esc(tt('trs.callable'))}</span>` : '<span class="text-muted">-</span>'}</td>
+      <td><span class="trs-st trs-st-${esc(r.status)}">${esc(stL(r.status))}</span></td>
       <td>${esc(r.model)}</td>
       <td class="text-muted">${esc(r.activated_on)}</td>
       <td style="white-space:normal;min-width:120px">${esc(r.memo)}</td>
       ${CAN_EDIT ? `<td><button class="btn btn-sm btn-light py-0" onclick="openEdit(${r.id})"><i class="fa-solid fa-pen"></i></button></td>` : ''}
-    </tr>`).join('') || `<tr><td colspan="11" class="empty-state">조건에 맞는 무전기가 없습니다.</td></tr>`;
+    </tr>`).join('') || `<tr><td colspan="11" class="empty-state">${esc(tt('trs.no_match'))}</td></tr>`;
   if (CAN_EDIT) {
     document.querySelectorAll('.rowchk').forEach(c => c.onchange = () => {
       const id = +c.dataset.id; c.checked ? selected.add(id) : selected.delete(id); updateBulk();
@@ -287,14 +305,14 @@ function goList(f) {
 ['fBranch', 'fDept', 'fStatus', 'fCall'].forEach(id => document.getElementById(id).addEventListener('change', renderList));
 document.getElementById('fText').addEventListener('input', renderList);
 
-// ── 관리자 기능 ──
+// ── 수정 기능 ──
 async function post(url, body) {
   try {
     const res = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body || {})});
-    const j = await res.json().catch(() => ({ok: false, error: `서버 오류 (${res.status})`}));
-    if (!j.ok) { alert(j.error || '처리에 실패했습니다.'); return null; }
+    const j = await res.json().catch(() => ({ok: false, error: tt('trs.err_server', {s: res.status})}));
+    if (!j.ok) { alert(j.error || tt('trs.err_failed')); return null; }
     return j;
-  } catch (e) { alert('네트워크 오류: ' + e.message); return null; }
+  } catch (e) { alert(tt('trs.err_network') + e.message); return null; }
 }
 function reloadToList() { sessionStorage.setItem('trsTab', 'list'); location.reload(); }
 
@@ -319,8 +337,8 @@ async function applyBulk() {
   if (v('bStatus')) set.status = v('bStatus');
   if (v('bCall')) set.can_call = v('bCall');
   if (v('bHolder').trim()) set.holder = v('bHolder').trim();
-  if (!Object.keys(set).length) { alert('변경할 항목을 하나 이상 선택해 주세요.'); return; }
-  if (!confirm(`선택한 ${selected.size}대에 적용할까요?`)) return;
+  if (!Object.keys(set).length) { alert(tt('trs.bulk_none')); return; }
+  if (!confirm(tt('trs.bulk_confirm', {n: selected.size}))) return;
   const j = await post('{{ url_for("trs_bulk") }}', {ids: [...selected], set});
   if (j) reloadToList();
 }
@@ -332,7 +350,7 @@ function openEdit(id) {
   set('eDate', r.activated_on); set('eBranch', r.branch_id || ''); set('eDept', r.dept);
   set('eHolder', r.holder); set('eStatus', r.status || '정상'); set('eMemo', r.memo);
   document.getElementById('eCall').checked = !!r.can_call;
-  document.getElementById('editTitle').textContent = id ? `무전기 ${r.radio_no} 수정` : '무전기 등록';
+  document.getElementById('editTitle').textContent = id ? tt('trs.modal_edit', {no: r.radio_no}) : tt('trs.btn_add');
   document.getElementById('eDelete').style.visibility = id ? 'visible' : 'hidden';
   bootstrap.Modal.getOrCreateInstance(document.getElementById('editModal')).show();
 }
@@ -341,13 +359,13 @@ async function saveRadio() {
   const body = {id: v('eId') ? +v('eId') : null, radio_no: v('eRadioNo'), model: v('eModel'),
     activated_on: v('eDate'), branch_id: v('eBranch'), dept: v('eDept'), holder: v('eHolder'),
     status: v('eStatus'), memo: v('eMemo'), can_call: document.getElementById('eCall').checked};
-  if (!body.branch_id) { alert('지점을 선택해 주세요.'); return; }
+  if (!body.branch_id) { alert(tt('trs.need_branch')); return; }
   const j = await post('{{ url_for("trs_save") }}', body);
   if (j) reloadToList();
 }
 async function deleteRadio() {
   const id = +document.getElementById('eId').value, r = RADIOS.find(x => x.id === id);
-  if (!r || !confirm(`무전기 ${r.radio_no}을(를) 삭제할까요? 되돌릴 수 없습니다.`)) return;
+  if (!r || !confirm(tt('trs.del_confirm', {no: r.radio_no}))) return;
   const j = await post(`/trs/${id}/delete`);
   if (j) reloadToList();
 }

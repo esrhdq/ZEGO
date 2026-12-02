@@ -92,7 +92,7 @@
 
           <div class="mb-3">
             <div class="alert alert-info py-2 mb-0 small">
-              <i class="fa-solid fa-key me-1"></i>초기 비밀번호 <strong>$eastar12</strong> 로 생성됩니다. 첫 로그인 시 변경 안내가 표시됩니다.
+              <i class="fa-solid fa-key me-1"></i>{{ T('usr.init_pw_create').format(pw='$eastar12')|safe }}
             </div>
           </div>
 
@@ -196,10 +196,10 @@
       <form method="post" id="resetForm">
         <div class="modal-body">
           <p class="small text-muted mb-2">
-            <strong id="resetUsername"></strong> 계정의 비밀번호를 초기화합니다.
+            <strong id="resetUsername"></strong> {{ T('usr.pw_reset_desc') }}
           </p>
           <div class="alert alert-warning py-2 small mb-0">
-            <i class="fa-solid fa-key me-1"></i>초기 비밀번호 <strong>$eastar12</strong> 로 변경됩니다. 해당 사용자는 다음 로그인 시 비밀번호 변경 안내가 표시됩니다.
+            <i class="fa-solid fa-key me-1"></i>{{ T('usr.init_pw_reset').format(pw='$eastar12')|safe }}
           </div>
         </div>
         <div class="modal-footer">

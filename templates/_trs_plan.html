@@ -37,70 +37,66 @@
   .plan-days tr.rep td { background:#FEF2F2 !important; font-weight:700; }
 </style>
 
-<p class="text-muted mb-3" style="font-size:.8rem">
-  기간 안의 날짜마다 <b>가장 바쁜 시간대에 동시에 처리하는 편수</b>를 구하고,
-  <b>필요 대수 = 고정 항목 합 + 동시 1편당 항목 합 × 피크 편수</b>를 계산합니다.
-  편수가 날마다 달라지므로 <b>기간 중 가장 많이 필요한 날</b>을 기준으로 보유 대수와 비교합니다.
-  사용처가 정해진 정상·예비 무전기만 보유로 셉니다. 행을 누르면 날짜별 내역과 계산 근거가 펼쳐집니다.
-</p>
+<p class="text-muted mb-3" style="font-size:.8rem">{{ T('plan.intro')|safe }}</p>
 
 {% if plan %}
 <div class="table-responsive mb-4">
   <table class="table table-sm table-bordered text-center mb-0" id="planTable">
     <thead class="table-light">
       <tr>
-        <th rowspan="2" class="text-start">지점</th><th rowspan="2">기간 · 일 편수</th><th rowspan="2">가장 바쁜 날</th>
-        <th colspan="2">총괄</th><th colspan="2">여객조업사</th><th colspan="2">램프조업사</th><th rowspan="2">종합</th>
+        <th rowspan="2" class="text-start">{{ T('trs.col_branch') }}</th><th rowspan="2">{{ T('plan.th_period') }}</th><th rowspan="2">{{ T('plan.th_busiest') }}</th>
+        <th colspan="2">{{ T('trs.dept.총괄') }}</th><th colspan="2">{{ T('trs.dept.여객조업사') }}</th><th colspan="2">{{ T('trs.dept.램프조업사') }}</th><th rowspan="2">{{ T('plan.th_overall') }}</th>
       </tr>
-      <tr><th>보유/필요</th><th>판정</th><th>보유/필요</th><th>판정</th><th>보유/필요</th><th>판정</th></tr>
+      <tr>{% for _ in range(3) %}<th>{{ T('plan.th_have_need') }}</th><th>{{ T('plan.th_verdict') }}</th>{% endfor %}</tr>
     </thead>
     <tbody>
     {% for p in plan %}
       {% set rep = p.rep %}
+      {% set rep_day = rep.date[5:] ~ '(' ~ rep.wday ~ ')' %}
       <tr class="plan-row" data-bs-toggle="collapse" data-bs-target="#pd{{ p.branch_id }}">
         <td class="text-start fw-semibold"><i class="fa-solid fa-chevron-down me-1" style="font-size:.65rem;color:var(--text-muted)"></i>{{ p.name }}</td>
-        <td><div>{% if p.n_min == p.n_max %}{{ p.n_max }}{% else %}{{ p.n_min }}~{{ p.n_max }}{% endif %}편/일</div>
-            <div class="plan-sub">{{ p.period }}{% if p.n_days > 1 %} ({{ p.n_days }}일){% endif %}</div></td>
-        <td><div>{{ rep.date[5:] }}({{ rep.wday }}) · {{ rep.flights|length }}편</div>
-            <div class="plan-sub">여객 {{ rep.peak_pax[0] }} · 램프 {{ rep.peak_ramp[0] }}</div></td>
+        <td><div>{{ T('plan.per_day').format(n=(p.n_max if p.n_min == p.n_max else p.n_min ~ '~' ~ p.n_max)) }}</div>
+            <div class="plan-sub">{{ p.period }}{% if p.n_days > 1 %} {{ T('plan.n_days').format(n=p.n_days) }}{% endif %}</div></td>
+        <td><div>{{ rep_day }} · {{ T('trs.n_flights').format(n=rep.flights|length) }}</div>
+            <div class="plan-sub">{{ T('plan.sub_peak').format(pax=rep.peak_pax[0], ramp=rep.peak_ramp[0]) }}</div></td>
         {% for r in p.rows %}
         <td><span class="plan-num">{{ r.have }}</span> / {{ r.need }}</td>
-        <td><span class="pv pv-{{ r.verdict }}">{{ r.verdict }}{% if r.diff < 0 %} {{ -r.diff }}{% elif r.verdict == '여유' %} +{{ r.diff }}{% endif %}</span></td>
+        <td><span class="pv pv-{{ r.verdict }}">{{ T('trs.v.' ~ r.verdict) }}{% if r.diff < 0 %} {{ -r.diff }}{% elif r.verdict == '여유' %} +{{ r.diff }}{% endif %}</span></td>
         {% endfor %}
-        <td>{% if p.short %}<span class="pv pv-부족">{{ p.short }}대 부족</span>
-            {% else %}<span class="pv pv-적정">충족</span>{% endif %}
+        <td>{% if p.short %}<span class="pv pv-부족">{{ T('plan.short_n').format(n=p.short) }}</span>
+            {% else %}<span class="pv pv-적정">{{ T('plan.met') }}</span>{% endif %}
             <div class="plan-sub">{{ p.tot_have }} / {{ p.tot_need }}</div></td>
       </tr>
       <tr class="collapse plan-detail" id="pd{{ p.branch_id }}">
         <td colspan="10" class="text-start p-3">
           <div class="row g-3">
             <div class="col-lg-5">
-              <div class="fw-semibold mb-1">계산 근거 <span class="text-muted fw-normal">(기간 중 가장 많이 필요한 날 기준)</span></div>
+              <div class="fw-semibold mb-1">{{ T('plan.basis') }} <span class="text-muted fw-normal">{{ T('plan.basis_note') }}</span></div>
               {% for r in p.rows %}
-              <div>· {{ r.dept }}: {{ r.formula }} = <b>{{ r.need }}</b>대 (보유 {{ r.have }}){% if p.n_days > 1 and r.dept != '총괄' %} <span class="text-muted">— {{ r.date[5:] }}({{ r.wday }})</span>{% endif %}</div>
+              <div>· {{ T('plan.basis_line').format(dept=T('trs.dept.' ~ r.dept)|e, formula=r.formula|e, need=r.need, have=r.have)|safe }}{% if p.n_days > 1 and r.dept != '총괄' %} <span class="text-muted">— {{ r.date[5:] }}({{ r.wday }})</span>{% endif %}</div>
               {% endfor %}
               <div class="text-muted mt-1">
-                {{ rep.date[5:] }}({{ rep.wday }}) 여객 피크 {{ rep.peak_pax[1] }}~{{ rep.peak_pax[2] }} ({{ rep.peak_pax[0] }}): {{ rep.peak_pax[3]|join(', ') }}<br>
-                {{ rep.date[5:] }}({{ rep.wday }}) 램프 피크 {{ rep.peak_ramp[1] }}~{{ rep.peak_ramp[2] }} ({{ rep.peak_ramp[0] }}): {{ rep.peak_ramp[3]|join(', ') }}
+                {{ T('plan.peak_pax_line').format(date=rep_day, s=rep.peak_pax[1], e=rep.peak_pax[2], txt=rep.peak_pax[0], fl=rep.peak_pax[3]|join(', ')) }}<br>
+                {{ T('plan.peak_ramp_line').format(date=rep_day, s=rep.peak_ramp[1], e=rep.peak_ramp[2], txt=rep.peak_ramp[0], fl=rep.peak_ramp[3]|join(', ')) }}
               </div>
               {% if p.unassigned or p.other or p.unusable %}
               <div class="mt-1" style="color:var(--warning)">
-                계산 제외 — {% if p.unassigned %}사용처 미지정 {{ p.unassigned }}대 {% endif %}{% if p.other %}기타 {{ p.other }}대 {% endif %}{% if p.unusable %}수리·고장·분실·반납 {{ p.unusable }}대{% endif %}
+                {{ T('plan.excluded') }} {% if p.unassigned %}{{ T('plan.ex_unassigned').format(n=p.unassigned) }} {% endif %}{% if p.other %}{{ T('plan.ex_other').format(n=p.other) }} {% endif %}{% if p.unusable %}{{ T('plan.ex_unusable').format(n=p.unusable) }}{% endif %}
               </div>
               {% endif %}
             </div>
             <div class="col-lg-7">
-              <div class="fw-semibold mb-1">항목 비고 <span class="text-muted fw-normal">(아래 기준 설정에서 수정)</span></div>
+              <div class="fw-semibold mb-1">{{ T('plan.notes') }} <span class="text-muted fw-normal">{{ T('plan.notes_hint') }}</span></div>
               {% for a in p['items'] if a.note %}
-              <div>· {{ {'총괄': '총괄', '여객조업사': '여객', '램프조업사': '램프'}[a.dept] or a.dept }} {{ a.memo }} — {{ a.note }}</div>
-              {% else %}<div class="text-muted">없음</div>{% endfor %}
+              <div>· {{ T('trs.short.' ~ a.dept) }} {{ a.memo }} — {{ a.note }}</div>
+              {% else %}<div class="text-muted">{{ T('plan.none') }}</div>{% endfor %}
             </div>
             {% if p.n_days > 1 %}
             <div class="col-12">
-              <div class="fw-semibold mb-1">날짜별 내역 <span class="text-muted fw-normal">빨간 줄 = 가장 바쁜 날</span></div>
+              <div class="fw-semibold mb-1">{{ T('plan.by_day') }} <span class="text-muted fw-normal">{{ T('plan.by_day_hint') }}</span></div>
               <div class="table-responsive" style="max-height:260px">
                 <table class="table table-sm table-bordered text-center mb-0 plan-days">
-                  <thead class="table-light" style="position:sticky;top:0"><tr><th>날짜</th><th>편수 (국내/국제)</th><th>여객 동시</th><th>램프 동시</th><th>필요 합계</th></tr></thead>
+                  <thead class="table-light" style="position:sticky;top:0"><tr><th>{{ T('plan.d_date') }}</th><th>{{ T('plan.d_flights') }}</th><th>{{ T('plan.d_pax') }}</th><th>{{ T('plan.d_ramp') }}</th><th>{{ T('plan.d_need') }}</th></tr></thead>
                   <tbody>
                   {% for d in p.days %}
                     <tr class="{% if d.date == rep.date %}rep{% endif %}">
@@ -116,7 +112,7 @@
             </div>
             {% endif %}
             <div class="col-12">
-              <div class="fw-semibold mb-1">{{ rep.date[5:] }}({{ rep.wday }}) 출발편 <span class="text-muted fw-normal">빨간 테두리 = 여객 피크 시각에 처리 중인 편, 파란 글씨 = 국제선</span></div>
+              <div class="fw-semibold mb-1">{{ T('plan.departures').format(date=rep_day) }} <span class="text-muted fw-normal">{{ T('plan.departures_hint') }}</span></div>
               {% for f in rep.flights %}<span class="plan-flt {% if f.is_intl %}intl{% endif %} {% if ('ZE' ~ f.flight_no) in rep.peak_pax[3] %}peak{% endif %}">{{ f.std }} ZE{{ f.flight_no }} {{ f.dest }}</span>{% endfor %}
             </div>
           </div>
@@ -127,47 +123,44 @@
   </table>
 </div>
 {% else %}
-<div class="empty-state mb-4">아직 분석할 운항 스케줄이 없습니다. {% if is_admin %}아래에서 운항 시간표 엑셀을 올려주세요.{% else %}본사에서 운항 스케줄을 반영하면 표시되고, 그때부터 우리 지점 기준을 수정할 수 있습니다.{% endif %}</div>
+<div class="empty-state mb-4">{{ T('plan.empty') }} {% if is_admin %}{{ T('plan.empty_admin') }}{% else %}{{ T('plan.empty_branch') }}{% endif %}</div>
 {% endif %}
 
-{% macro type_label(dept, per) %}{% if not per %}고정{% elif dept == '여객조업사' %}{{ '카운터' if per == 2 else '게이트' }} 동시 1편당{% else %}동시 1편당{% endif %}{% endmacro %}
-{% macro per_options(dept, per) %}<option value="0" {% if not per %}selected{% endif %}>고정 ×1</option>{% if dept == '여객조업사' %}<option value="2" {% if per == 2 %}selected{% endif %}>카운터 동시 1편당 ×편수</option><option value="1" {% if per == 1 %}selected{% endif %}>게이트 동시 1편당 ×편수</option>{% else %}<option value="1" {% if per %}selected{% endif %}>동시 1편당 ×편수</option>{% endif %}{% endmacro %}
+{# 항목 유형: 0=고정, 1=동시 1편당(여객은 게이트), 2=여객 카운터 동시 1편당 #}
+{% macro type_label(dept, per) %}{% if not per %}{{ T('plan.t_fixed') }}{% elif dept == '여객조업사' %}{{ T('plan.t_cntr') if per == 2 else T('plan.t_gate') }}{% else %}{{ T('plan.t_per') }}{% endif %}{% endmacro %}
+{% macro per_options(dept, per) %}<option value="0" {% if not per %}selected{% endif %}>{{ T('plan.o_fixed') }}</option>{% if dept == '여객조업사' %}<option value="2" {% if per == 2 %}selected{% endif %}>{{ T('plan.o_cntr') }}</option><option value="1" {% if per == 1 %}selected{% endif %}>{{ T('plan.o_gate') }}</option>{% else %}<option value="1" {% if per %}selected{% endif %}>{{ T('plan.o_per') }}</option>{% endif %}{% endmacro %}
 {% macro item_row(a, short) %}
 <div class="it-row mb-1">
   <div class="it-view d-flex align-items-center justify-content-between gap-2">
     <label class="it-text"><span class="it-label">{{ short }} — {{ type_label(a.dept, a.per_flight) }} {{ a.memo }}</span>
       <span class="it-note-view">{{ a.note }}</span></label>
     <div class="d-flex align-items-center gap-1 flex-shrink-0">
-      <input type="number" step="1" class="form-control form-control-sm text-end it-qty" value="{{ a.qty }}" title="수량"><span class="text-muted" style="width:16px">대</span>
-      <button class="btn btn-sm btn-outline-secondary it-btn" type="button" title="수정" onclick="editItem(this)"><i class="fa-solid fa-pen-to-square"></i></button>
-      <button class="btn btn-sm btn-outline-danger it-btn" type="button" title="삭제" onclick="delItem(this)"><i class="fa-solid fa-trash"></i></button>
+      <input type="number" step="1" class="form-control form-control-sm text-end it-qty" value="{{ a.qty }}" title="{{ T('plan.qty') }}"><span class="text-muted" style="width:16px">{{ T('plan.unit') }}</span>
+      <button class="btn btn-sm btn-outline-secondary it-btn" type="button" title="{{ T('plan.edit') }}" onclick="editItem(this)"><i class="fa-solid fa-pen-to-square"></i></button>
+      <button class="btn btn-sm btn-outline-danger it-btn" type="button" title="{{ T('trs.btn_delete') }}" onclick="delItem(this)"><i class="fa-solid fa-trash"></i></button>
     </div>
   </div>
   <div class="it-edit gap-1 mt-1">
-    <select class="form-select form-select-sm it-per" title="유형">{{ per_options(a.dept, a.per_flight) }}</select>
-    <input class="form-control form-control-sm it-memo" value="{{ a.memo }}" placeholder="이름 (필수)" maxlength="100">
-    <input class="form-control form-control-sm it-note" value="{{ a.note }}" placeholder="비고" maxlength="200">
-    <button class="btn btn-sm btn-primary it-btn" type="button" title="수정 완료" onclick="doneItem(this)"><i class="fa-solid fa-check"></i></button>
+    <select class="form-select form-select-sm it-per" title="{{ T('plan.type') }}">{{ per_options(a.dept, a.per_flight) }}</select>
+    <input class="form-control form-control-sm it-memo" value="{{ a.memo }}" placeholder="{{ T('plan.name_req') }}" maxlength="100">
+    <input class="form-control form-control-sm it-note" value="{{ a.note }}" placeholder="{{ T('trs.col_memo') }}" maxlength="200">
+    <button class="btn btn-sm btn-primary it-btn" type="button" title="{{ T('plan.done') }}" onclick="doneItem(this)"><i class="fa-solid fa-check"></i></button>
   </div>
 </div>
 {% endmacro %}
 <div class="row g-3">
   <div class="{% if is_admin %}col-lg-7{% else %}col-12{% endif %}">
-    <div class="card h-100"><div class="card-header fw-semibold">기준 설정 <span class="text-muted fw-normal" style="font-size:.78rem">지점마다 항목 이름·유형·수량·비고를 따로 정할 수 있습니다</span></div>
+    <div class="card h-100"><div class="card-header fw-semibold">{{ T('plan.settings') }} <span class="text-muted fw-normal" style="font-size:.78rem">{{ T('plan.settings_hint') }}</span></div>
       <div class="card-body" style="font-size:.83rem">
-        {% set depts = [('총괄', '총괄'), ('여객조업사', '여객'), ('램프조업사', '램프')] %}
+        {% set depts = ['총괄', '여객조업사', '램프조업사'] %}
         {% set fields = [
-          ('win_pax_cntr_dom', '여객 카운터 처리시간 — 국내선 출발 전', '분'),
-          ('win_pax_cntr_intl', '여객 카운터 처리시간 — 국제선 출발 전', '분'),
-          ('win_pax_gate_dom', '여객 게이트 처리시간 — 국내선 출발 전', '분'),
-          ('win_pax_gate_intl', '여객 게이트 처리시간 — 국제선 출발 전', '분'),
-          ('win_ramp_dom', '램프 게이트 처리시간 — 국내선 출발 전', '분'),
-          ('win_ramp_intl', '램프 게이트 처리시간 — 국제선 출발 전', '분'),
-          ('spare_pct', '예비율', '%'),
-          ('ok_margin', "필요보다 몇 대 넘게 많으면 '여유'", '대'),
+          ('win_pax_cntr_dom', 'plan.u_min'), ('win_pax_cntr_intl', 'plan.u_min'),
+          ('win_pax_gate_dom', 'plan.u_min'), ('win_pax_gate_intl', 'plan.u_min'),
+          ('win_ramp_dom', 'plan.u_min'), ('win_ramp_intl', 'plan.u_min'),
+          ('spare_pct', None), ('ok_margin', 'plan.unit'),
         ] %}
         {% if not plan %}
-        <div class="text-muted">운항 스케줄을 먼저 올리면 지점별 탭이 나타납니다.</div>
+        <div class="text-muted">{{ T('plan.no_sched_tabs') }}</div>
         {% endif %}
         <ul class="nav nav-pills mb-3 flex-wrap gap-1" id="psetTabs" style="font-size:.8rem">
           {% for p in plan %}
@@ -177,10 +170,9 @@
         <div class="tab-content">
           {% for p in plan %}
           <div class="tab-pane fade {% if loop.first %}show active{% endif %} plan-set" id="pset-{{ p.branch_id }}">
-            <p class="text-muted mb-2" style="font-size:.75rem"><b>{{ p.name }}</b> 기준입니다. 저장하면 {{ p.name }}에만 적용됩니다.
-              <b>고정</b> = 수량 × 1, <b>동시 1편당</b> = 수량 × 그 시간대 동시 처리 편수.
-              여객은 <b>카운터</b>(카운터 처리시간)·<b>게이트</b>(게이트 처리시간)로 나눠 셉니다. 비고는 계산에 영향 없음.</p>
-            {% for dept, short in depts %}
+            <p class="text-muted mb-2" style="font-size:.75rem">{{ T('plan.pane_help').format(b=p.name|e)|safe }}</p>
+            {% for dept in depts %}
+            {% set short = T('trs.short.' ~ dept) %}
             <div class="pset-grp" data-dept="{{ dept }}" data-short="{{ short }}">
               <div class="pset-grp-title">{{ short }}</div>
               <div class="it-rows">
@@ -189,30 +181,30 @@
             </div>
             {% endfor %}
             <div class="mt-3 pt-2 pset-new" style="border-top:1px dashed var(--border)">
-              <div class="fw-semibold mb-1">항목 추가 <span class="text-muted fw-normal" style="font-size:.75rem">위에 없는 수요 (예: RAMP BUS, CLEANING TEAM). 빼야 하면 수량을 음수(-1)로.</span></div>
+              <div class="fw-semibold mb-1">{{ T('plan.add_title') }} <span class="text-muted fw-normal" style="font-size:.75rem">{{ T('plan.add_hint') }}</span></div>
               <div class="d-flex flex-wrap gap-1">
-                <select class="form-select form-select-sm new-dept" style="width:76px" title="구분" onchange="fillPerOptions(this.closest('.pset-new').querySelector('.new-per'), this.value, '0')">
-                  <option value="총괄">총괄</option><option value="여객조업사" selected>여객</option><option value="램프조업사">램프</option>
+                <select class="form-select form-select-sm new-dept" style="width:auto;min-width:76px" title="{{ T('plan.dept') }}" onchange="fillPerOptions(this.closest('.pset-new').querySelector('.new-per'), this.value, '0')">
+                  {% for dept in depts %}<option value="{{ dept }}" {% if dept == '여객조업사' %}selected{% endif %}>{{ T('trs.short.' ~ dept) }}</option>{% endfor %}
                 </select>
-                <select class="form-select form-select-sm new-per" style="width:190px" title="유형">{{ per_options('여객조업사', 0) }}</select>
-                <input class="form-control form-control-sm new-memo" style="flex:1;min-width:110px" placeholder="내용 (필수)" maxlength="100">
-                <input class="form-control form-control-sm new-note" style="flex:1;min-width:100px" placeholder="비고" maxlength="200">
-                <input type="number" step="1" class="form-control form-control-sm text-end new-qty" style="width:64px" placeholder="수량">
-                <button class="btn btn-outline-primary btn-sm" type="button" onclick="addItem(this)"><i class="fa-solid fa-plus me-1"></i>추가</button>
+                <select class="form-select form-select-sm new-per" style="width:190px" title="{{ T('plan.type') }}">{{ per_options('여객조업사', 0) }}</select>
+                <input class="form-control form-control-sm new-memo" style="flex:1;min-width:110px" placeholder="{{ T('plan.content_req') }}" maxlength="100">
+                <input class="form-control form-control-sm new-note" style="flex:1;min-width:100px" placeholder="{{ T('trs.col_memo') }}" maxlength="200">
+                <input type="number" step="1" class="form-control form-control-sm text-end new-qty" style="width:64px" placeholder="{{ T('plan.qty') }}">
+                <button class="btn btn-outline-primary btn-sm" type="button" onclick="addItem(this)"><i class="fa-solid fa-plus me-1"></i>{{ T('plan.add') }}</button>
               </div>
             </div>
             <div class="mt-3 pt-2" style="border-top:1px dashed var(--border)">
-            {% for k, label, unit in fields %}
+            {% for k, unit in fields %}
             <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-              <label>{{ label }}</label>
-              <div class="d-flex align-items-center gap-1"><input type="number" step="any" min="0" class="form-control form-control-sm text-end" style="max-width:90px" data-k="{{ k }}" value="{{ p.st[k] }}"><span class="text-muted" style="width:16px">{{ unit }}</span></div>
+              <label>{{ T('plan.f_' ~ k) }}</label>
+              <div class="d-flex align-items-center gap-1"><input type="number" step="any" min="0" class="form-control form-control-sm text-end" style="max-width:90px" data-k="{{ k }}" value="{{ p.st[k] }}"><span class="text-muted" style="min-width:16px">{{ T(unit) if unit else '%' }}</span></div>
             </div>
             {% endfor %}
             </div>
-            <div class="pset-dirty text-danger mt-2" style="font-size:.75rem;display:none">바꾼 내용은 아래 '{{ p.name }} 기준 저장'을 눌러야 반영됩니다.</div>
+            <div class="pset-dirty text-danger mt-2" style="font-size:.75rem;display:none">{{ T('plan.dirty').format(b=p.name) }}</div>
             <div class="d-flex justify-content-between mt-2">
-              <button class="btn btn-link btn-sm p-0 text-muted" {% if not p.custom %}disabled{% endif %} onclick="resetPlanSettings({{ p.branch_id }}, '{{ p.name }}')" title="대구 TRS 배포(안) 기준 초기값">초기값으로 되돌리기</button>
-              <button class="btn btn-primary btn-sm" onclick="savePlanSettings({{ p.branch_id }}, this)">{{ p.name }} 기준 저장</button>
+              <button class="btn btn-link btn-sm p-0 text-muted" {% if not p.custom %}disabled{% endif %} onclick='resetPlanSettings({{ p.branch_id }}, {{ p.name|tojson }})' title="{{ T('plan.reset_title') }}">{{ T('plan.reset') }}</button>
+              <button class="btn btn-primary btn-sm" onclick="savePlanSettings({{ p.branch_id }}, this)">{{ T('plan.save').format(b=p.name) }}</button>
             </div>
           </div>
           {% endfor %}
@@ -221,31 +213,34 @@
   </div>
   {% if is_admin %}
   <div class="col-lg-5">
-    <div class="card h-100"><div class="card-header fw-semibold">운항 스케줄 반영</div>
+    <div class="card h-100"><div class="card-header fw-semibold">{{ T('plan.up_title') }}</div>
       <div class="card-body" style="font-size:.83rem">
-        <p class="text-muted mb-2">사용 중인 <b>운항 시간표 엑셀</b>(.xlsx, .csv)을 양식 그대로 올리고 <b>분석할 기간</b>을 정하세요.
-          열 이름이 아니라 <b>내용을 보고</b> 편명·운항구간·운항기간·운항요일·출발시각(또는 착/발 시각표)을 찾아내며,
-          왕복 편명(ZE601/ZE602)·다구간(ICN/NRT/ICN)·병합 셀·여러 시트(정기/전세기)도 읽습니다.
-          기간 안 <b>날짜마다 실제 운항하는 편</b>을 골라 국내 지점 출발편만 반영합니다.
-          출발 공항별로 <b>국내선·국제선을 따로</b> 교체하므로 국내선 시간표만 올려도 국제선 스케줄은 유지됩니다.
-          국내선·국제선 시간표는 <b>같은 기간</b>으로 올려야 날짜별 합계가 정확합니다.</p>
+        <p class="text-muted mb-2">{{ T('plan.up_help')|safe }}</p>
         <input type="file" class="form-control form-control-sm mb-2" id="schedFile" accept=".xlsx,.xlsm,.csv">
         <div class="d-flex flex-wrap align-items-center gap-2">
           <div class="input-group input-group-sm" style="width:auto">
-            <span class="input-group-text">기간</span>
+            <span class="input-group-text">{{ T('plan.period') }}</span>
             <input type="date" class="form-control" id="schedFrom" value="{{ now_dt.strftime('%Y-%m-%d') }}">
             <span class="input-group-text">~</span>
             <input type="date" class="form-control" id="schedTo" value="{{ plan_default_to }}">
           </div>
-          <span class="text-muted" style="font-size:.75rem">최대 93일</span>
-          <button class="btn btn-primary btn-sm ms-auto" id="schedBtn" onclick="saveSchedule()">업로드 · 반영</button>
+          <span class="text-muted" style="font-size:.75rem">{{ T('plan.max93') }}</span>
+          <button class="btn btn-primary btn-sm ms-auto" id="schedBtn" onclick="saveSchedule()">{{ T('plan.up_btn') }}</button>
         </div>
       </div></div>
   </div>
   {% endif %}
 </div>
 
+{% set plan_js_keys = ['plan.t_fixed', 'plan.t_per', 'plan.t_cntr', 'plan.t_gate', 'plan.o_fixed', 'plan.o_per', 'plan.o_cntr',
+                       'plan.o_gate', 'plan.qty', 'plan.unit', 'plan.edit', 'trs.btn_delete', 'plan.type', 'plan.name_req',
+                       'trs.col_memo', 'plan.done', 'plan.js_name_req', 'plan.js_del_confirm', 'plan.js_content_req',
+                       'plan.js_qty_int', 'plan.js_item_name_req', 'plan.js_item_qty', 'plan.js_saving', 'plan.js_reset_confirm',
+                       'trs.e_pick_file', 'plan.js_period_req', 'trs.e_bad_range', 'plan.js_upload_fail', 'plan.js_done_range',
+                       'plan.js_done', 'plan.js_skipped', 'plan.js_unknown', 'trs.err_server', 'trs.err_network'] %}
 <script>
+const PT = { {% for k in plan_js_keys %}{{ k|tojson }}: {{ T(k)|tojson }}, {% endfor %} };
+const pt = (k, p) => (PT[k] ?? k).replace(/\{(\w+)\}/g, (m, x) => (p && x in p) ? p[x] : m);
 function reloadToPlan() { try { sessionStorage.setItem('trsTab', 'plan'); } catch (e) {} location.reload(); }
 function rememberPset(key) { try { sessionStorage.setItem('trsPset', key); } catch (e) {} }
 const _escAttr = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -256,16 +251,16 @@ document.addEventListener('input', e => {
 });
 function typeLabel(dept, v) {
   v = String(v);
-  if (v === '0') return '고정';
-  if (dept === '여객조업사') return v === '2' ? '카운터 동시 1편당' : '게이트 동시 1편당';
-  return '동시 1편당';
+  if (v === '0') return pt('plan.t_fixed');
+  if (dept === '여객조업사') return v === '2' ? pt('plan.t_cntr') : pt('plan.t_gate');
+  return pt('plan.t_per');
 }
 function perOptionsHtml(dept, v) {
   v = String(v);
-  const o = (val, t) => `<option value="${val}" ${v === val ? 'selected' : ''}>${t}</option>`;
-  return o('0', '고정 ×1') + (dept === '여객조업사'
-    ? o('2', '카운터 동시 1편당 ×편수') + o('1', '게이트 동시 1편당 ×편수')
-    : o('1', '동시 1편당 ×편수'));
+  const o = (val, t) => `<option value="${val}" ${v === val ? 'selected' : ''}>${_escAttr(pt(t))}</option>`;
+  return o('0', 'plan.o_fixed') + (dept === '여객조업사'
+    ? o('2', 'plan.o_cntr') + o('1', 'plan.o_gate')
+    : o('1', 'plan.o_per'));
 }
 function fillPerOptions(sel, dept, v) { sel.innerHTML = perOptionsHtml(dept, v); }
 function rowLabel(row) {
@@ -279,7 +274,7 @@ function editItem(btn) {
 }
 function doneItem(btn) {
   const row = btn.closest('.it-row'), memoEl = row.querySelector('.it-memo');
-  if (!memoEl.value.trim()) { alert('이름을 입력해 주세요 (필수).'); memoEl.focus(); return false; }
+  if (!memoEl.value.trim()) { alert(pt('plan.js_name_req')); memoEl.focus(); return false; }
   row.querySelector('.it-label').textContent = rowLabel(row);
   row.querySelector('.it-note-view').textContent = row.querySelector('.it-note').value.trim();
   row.classList.remove('editing');
@@ -288,25 +283,26 @@ function doneItem(btn) {
 }
 function delItem(btn) {
   const row = btn.closest('.it-row'), pane = row.closest('.plan-set');
-  if (!confirm(`'${rowLabel(row)}' 항목을 삭제할까요?`)) return;
+  if (!confirm(pt('plan.js_del_confirm', {label: rowLabel(row)}))) return;
   row.remove(); markDirty(pane);
 }
 function itemRowHtml(dept, short, per, memo, qty, note) {
-  const label = `${_escAttr(short)} — ${typeLabel(dept, per)} ${_escAttr(memo)}`;
+  const label = `${_escAttr(short)} — ${_escAttr(typeLabel(dept, per))} ${_escAttr(memo)}`;
+  const a = k => _escAttr(pt(k));
   return `<div class="it-row it-new mb-1">
     <div class="it-view d-flex align-items-center justify-content-between gap-2">
       <label class="it-text"><span class="it-label">${label}</span><span class="it-note-view">${_escAttr(note)}</span></label>
       <div class="d-flex align-items-center gap-1 flex-shrink-0">
-        <input type="number" step="1" class="form-control form-control-sm text-end it-qty" value="${_escAttr(qty)}" title="수량"><span class="text-muted" style="width:16px">대</span>
-        <button class="btn btn-sm btn-outline-secondary it-btn" type="button" title="수정" onclick="editItem(this)"><i class="fa-solid fa-pen-to-square"></i></button>
-        <button class="btn btn-sm btn-outline-danger it-btn" type="button" title="삭제" onclick="delItem(this)"><i class="fa-solid fa-trash"></i></button>
+        <input type="number" step="1" class="form-control form-control-sm text-end it-qty" value="${_escAttr(qty)}" title="${a('plan.qty')}"><span class="text-muted" style="width:16px">${a('plan.unit')}</span>
+        <button class="btn btn-sm btn-outline-secondary it-btn" type="button" title="${a('plan.edit')}" onclick="editItem(this)"><i class="fa-solid fa-pen-to-square"></i></button>
+        <button class="btn btn-sm btn-outline-danger it-btn" type="button" title="${a('trs.btn_delete')}" onclick="delItem(this)"><i class="fa-solid fa-trash"></i></button>
       </div>
     </div>
     <div class="it-edit gap-1 mt-1">
-      <select class="form-select form-select-sm it-per" title="유형">${perOptionsHtml(dept, per)}</select>
-      <input class="form-control form-control-sm it-memo" value="${_escAttr(memo)}" placeholder="이름 (필수)" maxlength="100">
-      <input class="form-control form-control-sm it-note" value="${_escAttr(note)}" placeholder="비고" maxlength="200">
-      <button class="btn btn-sm btn-primary it-btn" type="button" title="수정 완료" onclick="doneItem(this)"><i class="fa-solid fa-check"></i></button>
+      <select class="form-select form-select-sm it-per" title="${a('plan.type')}">${perOptionsHtml(dept, per)}</select>
+      <input class="form-control form-control-sm it-memo" value="${_escAttr(memo)}" placeholder="${a('plan.name_req')}" maxlength="100">
+      <input class="form-control form-control-sm it-note" value="${_escAttr(note)}" placeholder="${a('trs.col_memo')}" maxlength="200">
+      <button class="btn btn-sm btn-primary it-btn" type="button" title="${a('plan.done')}" onclick="doneItem(this)"><i class="fa-solid fa-check"></i></button>
     </div>
   </div>`;
 }
@@ -315,8 +311,8 @@ function addItem(btn) {
   const pane = btn.closest('.plan-set'), box = pane.querySelector('.pset-new');
   const g = c => box.querySelector(c);
   const memo = g('.new-memo').value.trim(), qty = g('.new-qty').value.trim(), note = g('.new-note').value.trim();
-  if (!memo) { alert('내용을 입력해 주세요 (필수).'); g('.new-memo').focus(); return false; }
-  if (!qty || !Number.isInteger(+qty)) { alert('수량을 정수로 입력해 주세요 (빼려면 음수).'); g('.new-qty').focus(); return false; }
+  if (!memo) { alert(pt('plan.js_content_req')); g('.new-memo').focus(); return false; }
+  if (!qty || !Number.isInteger(+qty)) { alert(pt('plan.js_qty_int')); g('.new-qty').focus(); return false; }
   const grp = pane.querySelector(`.pset-grp[data-dept="${g('.new-dept').value}"]`);
   grp.querySelector('.it-rows').insertAdjacentHTML('beforeend', itemRowHtml(grp.dataset.dept, grp.dataset.short, g('.new-per').value, memo, +qty, note));
   g('.new-memo').value = ''; g('.new-qty').value = ''; g('.new-note').value = '';
@@ -336,8 +332,8 @@ async function savePlanSettings(bid, btn) {
   for (const row of pane.querySelectorAll('.it-row')) {
     const memoEl = row.querySelector('.it-memo'), qEl = row.querySelector('.it-qty');
     const memo = memoEl.value.trim(), qty = qEl.value.trim();
-    if (!memo) { row.classList.add('editing'); alert('항목 이름을 입력해 주세요 (필수). 필요 없는 항목은 삭제 버튼으로 지우세요.'); memoEl.focus(); return; }
-    if (qty === '' || !Number.isInteger(+qty)) { alert(`'${memo}' 수량을 정수로 입력해 주세요.`); qEl.focus(); return; }
+    if (!memo) { row.classList.add('editing'); alert(pt('plan.js_item_name_req')); memoEl.focus(); return; }
+    if (qty === '' || !Number.isInteger(+qty)) { alert(pt('plan.js_item_qty', {memo})); qEl.focus(); return; }
     items.push({dept: row.closest('.pset-grp').dataset.dept, per_flight: +row.querySelector('.it-per').value,
                 memo, qty: +qty, note: row.querySelector('.it-note').value.trim()});
   }
@@ -345,12 +341,12 @@ async function savePlanSettings(bid, btn) {
   rememberPset(bid);
   btn.disabled = true;
   const label = btn.textContent;
-  btn.textContent = '저장 중…';
+  btn.textContent = pt('plan.js_saving');
   if (await post('{{ url_for("trs_plan_settings_save") }}', body)) { reloadToPlan(); return; }
   btn.disabled = false; btn.textContent = label;   // 실패 시 다시 누를 수 있게
 }
 async function resetPlanSettings(bid, name) {
-  if (!confirm(`${name}의 기준(항목·처리시간 등) 전체를 초기값(대구 TRS 배포안)으로 되돌릴까요? 직접 추가한 항목도 지워집니다.`)) return;
+  if (!confirm(pt('plan.js_reset_confirm', {name}))) return;
   rememberPset(bid);
   if (await post('{{ url_for("trs_plan_settings_save") }}', {branch_id: bid, reset: true})) reloadToPlan();
 }
@@ -365,24 +361,24 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 async function saveSchedule() {
   const file = document.getElementById('schedFile').files[0];
-  if (!file) { alert('엑셀 파일을 선택해 주세요.'); return; }
+  if (!file) { alert(pt('trs.e_pick_file')); return; }
   const from = document.getElementById('schedFrom').value, to = document.getElementById('schedTo').value;
-  if (!from || !to) { alert('기간을 입력해 주세요.'); return; }
-  if (to < from) { alert('종료일이 시작일보다 빠릅니다.'); return; }
+  if (!from || !to) { alert(pt('plan.js_period_req')); return; }
+  if (to < from) { alert(pt('trs.e_bad_range')); return; }
   const btn = document.getElementById('schedBtn'), fd = new FormData();
   fd.append('file', file); fd.append('date_from', from); fd.append('date_to', to);
   btn.disabled = true;
   let j;
   try {
     const res = await fetch('{{ url_for("trs_plan_schedule_save") }}', {method: 'POST', body: fd});
-    j = await res.json().catch(() => ({ok: false, error: `서버 오류 (${res.status})`}));
-  } catch (e) { j = {ok: false, error: '네트워크 오류: ' + e.message}; }
+    j = await res.json().catch(() => ({ok: false, error: pt('trs.err_server', {s: res.status})}));
+  } catch (e) { j = {ok: false, error: pt('trs.err_network') + e.message}; }
   btn.disabled = false;
-  if (!j.ok) { alert(j.error || '반영에 실패했습니다.'); return; }
-  let msg = (j.timetable ? `반영 완료 (${j.date_from} ~ ${j.date_to}, 하루 편수)\n` : '반영 완료\n') +
+  if (!j.ok) { alert(j.error || pt('plan.js_upload_fail')); return; }
+  let msg = (j.timetable ? pt('plan.js_done_range', {f: j.date_from, t: j.date_to}) : pt('plan.js_done')) + '\n' +
             Object.entries(j.saved).map(([k, v]) => `· ${k}: ${v}`).join('\n');
-  if (j.skipped) msg += `\n(결항 표시 편 제외)`;
-  if (j.unknown.length) msg += `\n(ZEGO에 없는 출발공항 무시: ${j.unknown.join(', ')})`;
+  if (j.skipped) msg += '\n' + pt('plan.js_skipped');
+  if (j.unknown.length) msg += '\n' + pt('plan.js_unknown', {list: j.unknown.join(', ')});
   alert(msg); reloadToPlan();
 }
 </script>

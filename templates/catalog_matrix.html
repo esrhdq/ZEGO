@@ -154,9 +154,9 @@
 
 {# ── 지점 그룹 정의 (김포공항 / 도심공항 / 인천공항) ── #}
 {% set branch_groups = [
-  ('gimpo',   '김포공항', branches_gimpo),
-  ('city',    '도심공항', branches_city),
-  ('incheon', '인천공항', branches_incheon),
+  ('gimpo',   T('matrix.gimpo'), branches_gimpo),
+  ('city',    T('matrix.city'), branches_city),
+  ('incheon', T('matrix.incheon'), branches_incheon),
 ] %}
 
 {# ── 컬럼 수 계산 (분기 구분 행 colspan용) ── #}

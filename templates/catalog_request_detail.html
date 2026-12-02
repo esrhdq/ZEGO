@@ -116,7 +116,7 @@
   <div class="px-4 pb-3">
     <div style="background:#ede9fe;border-radius:8px;padding:10px 14px">
       <div style="font-size:.78rem;color:#6d28d9;font-weight:700;margin-bottom:4px">
-        <i class="fa-solid fa-sliders me-1"></i>전달사항
+        <i class="fa-solid fa-sliders me-1"></i>{{ T('catreqdet.message') }}
       </div>
       <div style="font-size:.85rem">{{ req.reject_reason }}</div>
     </div>
@@ -156,7 +156,7 @@
             {% endif %}
             {% if it.request_lang %}
             <div style="font-size:.78rem;color:#0f766e;margin-bottom:4px;background:#ecfdf5;border-radius:6px;padding:6px 10px;max-width:300px">
-              <strong>요청언어:</strong> {{ it.request_lang }}
+              <strong>{{ T('catreqdet.req_lang') }}</strong> {{ it.request_lang }}
             </div>
             {% endif %}
             {% for fkey, fval in (it.custom_fields_answer_parsed or {}).items() %}
@@ -340,21 +340,21 @@ function openPartial() {
     div.dataset.itemId = it.id;
     div.innerHTML =
       '<div class="partial-item-name">' + escHtml(it.name) +
-        '<span class="partial-item-qty ms-2">' + it.qty + '개</span>' +
+        '<span class="partial-item-qty ms-2">' + it.qty + {{ T('catreqdet.qty_unit')|tojson }} + '</span>' +
       '</div>' +
       '<div>' +
         '<div class="partial-toggle">' +
           '<label>' +
             '<input type="radio" name="pi_' + it.id + '" value="approved" ' + (initStatus==='approved'?'checked':'') + ' onchange="onPartialChange(this)">' +
-            '<span class="tog-btn">✔ 승인</span>' +
+            '<span class="tog-btn">✔ ' + {{ T('catreqdet.item_status_approved')|tojson }} + '</span>' +
           '</label>' +
           '<label class="ms-1">' +
             '<input type="radio" name="pi_' + it.id + '" value="rejected" ' + (initStatus==='rejected'?'checked':'') + ' onchange="onPartialChange(this)">' +
-            '<span class="tog-btn">✘ 반려</span>' +
+            '<span class="tog-btn">✘ ' + {{ T('catreqdet.item_status_rejected')|tojson }} + '</span>' +
           '</label>' +
         '</div>' +
         '<input class="partial-reason-input ' + showReason + '" data-item-id="' + it.id + '"' +
-               ' placeholder="반려 사유 (선택)" value="' + escHtml(initReason) + '">' +
+               ' placeholder="{{ T('catreqdet.reject_reason_opt')|e }}" value="' + escHtml(initReason) + '">' +
       '</div>';
     list.appendChild(div);
   });
@@ -401,10 +401,10 @@ async function submitPartial() {
       bootstrap.Modal.getInstance(document.getElementById('partialModal')).hide();
       location.reload();
     } else {
-      alert(json.msg || '오류가 발생했습니다.');
+      alert(json.msg || {{ T('catreq.err_generic')|tojson }});
     }
   } catch(e) {
-    alert('요청 실패: ' + e);
+    alert({{ T('catreqdet.req_failed')|tojson }} + e);
   }
 }
 {% endif %}
