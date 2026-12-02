@@ -32,6 +32,7 @@
   .badge-low{background:#FEF3C7;color:#92400E}
   .badge-empty{background:#FEE2E2;color:#B91C1C}
   .badge-admin{background:#059669;color:#fff}
+  .badge-branch{background:#DBEAFE;color:#1D4ED8}
   .info-box{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:12px 16px;margin:10px 0;font-size:.84rem;color:#065F46}
   .warn-box{background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:12px 16px;margin:10px 0;font-size:.84rem;color:#92400E}
   .tip-box{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:12px 16px;margin:10px 0;font-size:.84rem;color:#1D4ED8}
@@ -44,6 +45,8 @@
   .menu-tree .section-name:first-child{margin-top:0}
   .menu-tree .item{padding:3px 0 3px 14px;color:#3B3836}
   .menu-tree .item.admin-only::after{content:'管理員';background:#059669;color:#fff;font-size:.65rem;padding:1px 5px;border-radius:10px;margin-left:6px;vertical-align:middle}
+  @page{size:A4;margin:10mm 0}
+  @media print{.toc,.section .sub-title,table,.info-box,.warn-box,.tip-box,.step{break-inside:avoid}.section-title,.sub-title{break-after:avoid}}
 </style>
 </head>
 <body>
@@ -55,40 +58,45 @@
   </div>
   <h1>用戶手冊</h1>
   <div class="sub">易斯達航空 物流·備品管理系統 — 全功能指南</div>
-  <div class="meta">適用對象：全部據點工作人員·管理員 &nbsp;|&nbsp; 語言：中文（繁體）&nbsp;|&nbsp; 2026年7月版</div>
+  <div class="meta">
+    適用對象：全體站點負責人·管理員 &nbsp;|&nbsp; 語言：中文（繁體） &nbsp;|&nbsp; 2026年12月版
+  </div>
 </div>
 
 <div class="toc">
   <h3>目錄</h3>
   <ol>
-    <li><a href="#s1">系統概述</a></li>
+    <li><a href="#s1">系統簡介</a></li>
     <li><a href="#s2">登入與密碼</a></li>
     <li><a href="#s3">儀表板</a></li>
     <li><a href="#s4">庫存狀況</a></li>
     <li><a href="#s5">入庫處理</a></li>
     <li><a href="#s6">出庫處理</a></li>
-    <li><a href="#s7">據點間調撥</a></li>
-    <li><a href="#s8">交易紀錄與報表</a></li>
-    <li><a href="#s9">目錄（運輸物品）申請</a></li>
-    <li><a href="#s10">表單耗材申請</a></li>
-    <li><a href="#s11">管理員功能</a></li>
-    <li><a href="#s12">通知與選單說明</a></li>
+    <li><a href="#s7">站點間調撥</a></li>
+    <li><a href="#s8">入出庫歷史與分析</a></li>
+    <li><a href="#s9">運輸物品申請</a></li>
+    <li><a href="#s10">運輸表單申請</a></li>
+    <li><a href="#s11">TRS對講機管理</a></li>
+    <li><a href="#s12">管理員功能</a></li>
+    <li><a href="#s13">通知與選單說明</a></li>
   </ol>
 </div>
 
 <div class="body">
 
+<!-- ① 系統簡介 -->
 <div class="section" id="s1">
-  <div class="section-title">1. 系統概述</div>
-  <p>ZEGO是一個基於Web的系統，用於<strong>統一管理易斯達航空各據點的運輸表單及備品（運輸物品）庫存</strong>。</p>
+  <div class="section-title">1. 系統簡介</div>
+  <p>ZEGO是一套網頁系統，用於<strong>統一管理易斯達航空各站點的運輸表單、備品（運輸物品）庫存及TRS對講機</strong>。國內、國際、貨運站點負責人與總部管理員共同使用。</p>
 
   <div class="sub-title">主要功能</div>
   <ul>
-    <li><strong>庫存管理</strong> — 入庫、出庫、據點間調撥，即時庫存狀況</li>
-    <li><strong>表單耗材申請</strong> — 據點申請耗材，管理員審核</li>
-    <li><strong>目錄申請</strong> — X形展架、隔離欄等物品線上申請</li>
-    <li><strong>報表與需求預測</strong> — 月度消耗分析，庫存枯竭預測</li>
-    <li><strong>多語言支援</strong> — 韓語、英語、日語、簡體中文、繁體中文</li>
+    <li><strong>庫存管理</strong> — 入庫、出庫、站點間調撥，即時庫存狀況</li>
+    <li><strong>運輸表單申請</strong> — 站點申請表單耗材，由管理員審核（含部分批准）</li>
+    <li><strong>運輸物品申請</strong> — X形展架、隔離柱等備品線上申請</li>
+    <li><strong>TRS對講機管理</strong> — 管理各站點對講機的持有數、使用方及可否通話，並依航班數分析適當數量</li>
+    <li><strong>報表與季度申請預測</strong> — 月度消耗分析，預估下一季度所需數量</li>
+    <li><strong>多語言支援</strong> — 한국어、English、日本語、中文(简体)、中文(繁體)</li>
   </ul>
 
   <div class="sub-title">管理表單種類</div>
@@ -97,272 +105,441 @@
     <tr><td>旅客文件</td><td>樂器免責聲明書（DECLARATION OF INDEMNITY, Musical Instrument）</td></tr>
     <tr><td>旅客文件</td><td>監護人聲明書（DECLARATION OF PARENT GUARDIAN）</td></tr>
     <tr><td>貨物文件</td><td>槍枝交接書（Firearm Handover Form）</td></tr>
-    <tr><td>特殊貨物</td><td>NOTOC（危險品通知書）</td></tr>
-    <tr><td>一般備品</td><td>X形展架、隔離欄、告示文、登機證等</td></tr>
+    <tr><td>特殊貨物</td><td>NOTOC（Notification to Captain）</td></tr>
+    <tr><td>行李標籤</td><td>PREMIUM / FRAGILE / HEAVY TAG（含SNOOPY國內線用）</td></tr>
+    <tr><td>一般備品</td><td>告示文、登機證等其他表單</td></tr>
+  </table>
+
+  <div class="sub-title">站點分類</div>
+  <table>
+    <tr><th>分類</th><th>標示</th><th>說明</th></tr>
+    <tr><td><span class="badge badge-branch">國內</span></td><td>DOM</td><td>國內線站點（金浦·濟州·釜山·清州·大邱等）</td></tr>
+    <tr><td><span class="badge" style="background:#EDE9FE;color:#6D28D9">國際</span></td><td>INTL</td><td>國際線站點</td></tr>
+    <tr><td><span class="badge" style="background:#FEF3C7;color:#92400E">貨運</span></td><td>CARGO</td><td>貨運專責站點（貨運組）</td></tr>
   </table>
 </div>
 
 <hr>
 
+<!-- ② 登入 -->
 <div class="section" id="s2">
   <div class="section-title">2. 登入與密碼</div>
 
+  <div class="sub-title">登入方式</div>
   <div class="step"><div class="step-num">1</div><div>在瀏覽器中開啟ZEGO網站</div></div>
-  <div class="step"><div class="step-num">2</div><div>輸入帳號（員工編號或指定ID）和密碼</div></div>
-  <div class="step"><div class="step-num">3</div><div>點擊<strong>登入</strong>按鈕</div></div>
+  <div class="step"><div class="step-num">2</div><div>輸入帳號（員工編號或指定ID）與密碼</div></div>
+  <div class="step"><div class="step-num">3</div><div>點擊登入按鈕</div></div>
 
-  <div class="warn-box">⚠ <strong>初始密碼：</strong><kbd>$eastar12</kbd> — 首次登入時必須變更密碼。</div>
+  <div class="warn-box">⚠ <strong>初始密碼：</strong> <kbd>$eastar12</kbd> — 首次登入時務必變更。變更前系統會自動導向修改密碼畫面。</div>
 
-  <div class="sub-title">變更密碼</div>
-  <p>隨時點擊左側邊欄底部的<strong>🔑 變更密碼</strong>進行更改。</p>
-  <div class="info-box">ℹ 密碼到期前7天上方將顯示警告提示，請及時變更。</div>
+  <div class="sub-title">修改密碼</div>
+  <p>隨時點擊左側邊欄底部的<strong>🔑 修改密碼</strong>選單即可變更。</p>
+  <div class="info-box">ℹ 密碼到期前7天起，畫面上方會顯示警告訊息，請於期限內變更。</div>
+
+  <div class="sub-title">自動登出</div>
+  <p>30分鐘內沒有任何操作時，基於安全考量會自動登出。重新登入後，原本使用的語言會保持不變。</p>
 
   <div class="sub-title">語言設定</div>
-  <p>點擊右上角的語言下拉選單，即可立即切換語言。</p>
+  <p>在右上角語言下拉選單選擇語言即可立即切換。選單、按鈕與提示文字都會以所選語言顯示；站點名稱、表單名稱及手動輸入的內容（備註等）則依原輸入內容顯示。</p>
 </div>
 
 <hr>
 
+<!-- ③ 儀表板 -->
 <div class="section" id="s3">
   <div class="section-title">3. 儀表板</div>
-  <p>登入後的第一個頁面，可一目瞭然地掌握當前狀況。</p>
+  <p>登入後的第一個畫面，可一目瞭然掌握目前狀況。</p>
 
   <div class="sub-title">統計卡片</div>
   <table>
     <tr><th>卡片</th><th>內容</th></tr>
-    <tr><td>運營據點數</td><td>當前登錄的全部據點數量</td></tr>
-    <tr><td>表單種類</td><td>管理中的表單品項數量</td></tr>
-    <tr><td>今日交易</td><td>當日入庫、出庫、調撥件數</td></tr>
-    <tr><td>庫存預警</td><td>低於最低標準或已枯竭的品項數</td></tr>
+    <tr><td>營運站點</td><td>目前登錄的全部站點數</td></tr>
+    <tr><td>表單種類</td><td>管理中的表單品項數</td></tr>
+    <tr><td>今日入出庫</td><td>今天處理的入庫、出庫、調撥件數</td></tr>
+    <tr><td>庫存不足提醒</td><td>不足（低於最低基準）或缺貨狀態的品項數</td></tr>
   </table>
 
-  <div class="sub-title">庫存狀態</div>
+  <div class="sub-title">庫存警告表格</div>
+  <p>低於最低基準的品項顯示在<strong>庫存不足警告</strong>，數量為0的品項顯示在<strong>庫存耗盡</strong>表格。相關站點負責人請立即安排入庫。</p>
+
+  <div class="sub-title">庫存狀態標示</div>
   <table>
     <tr><th>顏色</th><th>狀態</th><th>含義</th></tr>
-    <tr><td><span class="badge badge-ok">正常</span></td><td>Normal</td><td>超過最低標準，庫存充足</td></tr>
-    <tr><td><span class="badge badge-low">不足</span></td><td>Low</td><td>數量&gt;0，低於或等於最低標準</td></tr>
-    <tr><td><span class="badge badge-empty">枯竭</span></td><td>Empty</td><td>數量=0</td></tr>
+    <tr><td><span class="badge badge-ok">正常</span></td><td>Normal</td><td>高於最低基準，庫存充足</td></tr>
+    <tr><td><span class="badge badge-low">不足</span></td><td>Low</td><td>數量 &gt; 0，且低於或等於最低基準</td></tr>
+    <tr><td><span class="badge badge-empty">缺貨</span></td><td>Empty</td><td>數量 = 0</td></tr>
   </table>
+
+  <div class="sub-title">出庫趨勢（近6個月）圖表</div>
+  <p>以折線圖查看最近6個月的出庫數量變化。</p>
 </div>
 
 <hr>
 
+<!-- ④ 庫存狀況 -->
 <div class="section" id="s4">
   <div class="section-title">4. 庫存狀況</div>
-  <p>點擊左側選單的<strong>庫存狀況</strong>，共有4個標籤頁。</p>
+  <p>點擊左側選單<strong>庫存狀況</strong>，畫面由多個標籤頁組成。</p>
 
-  <div class="sub-title">標籤1 — 據點詳細</div>
+  <div class="sub-title">按站點詳情</div>
+  <p>以表格顯示所有站點與表單組合的目前庫存。</p>
   <ul>
-    <li>以表格顯示所有據點·表單的當前庫存</li>
-    <li><strong>修改最低標準</strong>：在輸入框輸入數字後按<kbd>Enter</kbd> — 僅儲存該據點</li>
-    <li><strong>Excel下載</strong>：按當前篩選條件下載Excel檔案</li>
+    <li><strong>篩選</strong>：可依站點、表單種類縮小查詢範圍</li>
+    <li><strong>修改最低基準</strong>：在數量旁的輸入框輸入數字後按<kbd>Enter</kbd> — 僅儲存該站點</li>
+    <li><strong>匯出Excel</strong>：依目前篩選條件下載Excel檔案</li>
   </ul>
 
-  <div class="sub-title">標籤2 — 按據點查看 <span class="badge badge-admin">管理員</span></div>
-  <p>以折疊面板展開各據點，查看該據點內所有表單庫存。最低標準可按據點分別設定。</p>
+  <div class="sub-title">按站點檢視 <span class="badge badge-admin">管理員</span></div>
+  <p>展開各站點，查看該站點所有表單的庫存。站點標題列會摘要顯示國內/國際/貨運分類、持有表單種類數，以及缺貨、不足件數。</p>
 
-  <div class="sub-title">標籤3 — 按表單彙總</div>
-  <p>按表單種類查看全部據點合計庫存。點擊據點數量按鈕可彈出各據點詳細資訊。</p>
+  <div class="sub-title">按表單彙總</div>
+  <p>依表單種類查看全部站點的合計庫存。</p>
+  <ul>
+    <li>點擊<strong>站點數按鈕</strong>，會彈出持有該表單的各站點明細</li>
+    <li>顯示不足站點數、缺貨站點數</li>
+  </ul>
 
-  <div class="sub-title">標籤4 — 月度消耗狀況</div>
-  <p>查看近6個月各表單出庫數量的變化趨勢。</p>
+  <div class="sub-title">月度消耗狀況</div>
+  <p>查看最近6個月各表單出庫數量的變化。</p>
 
-  <div class="tip-box">💡 <strong>最低標準按據點獨立管理。</strong>修改某一據點的最低標準，不會影響其他據點。</div>
+  <div class="tip-box">💡 <strong>最低基準依站點獨立管理。</strong>修改某一站點的最低基準，不會影響其他站點。</div>
 </div>
 
 <hr>
 
+<!-- ⑤ 入庫處理 -->
 <div class="section" id="s5">
   <div class="section-title">5. 入庫處理</div>
-  <p>在從總部或外部收到表單時進行處理。點擊左側選單<strong>入庫</strong>後會顯示<strong>單項入庫</strong>、<strong>批量入庫</strong>兩個標籤頁。</p>
+  <p>從總部或外部收到表單時進行處理。點擊左側選單<strong>入庫</strong>後，會顯示<strong>單項入庫</strong> / <strong>批量入庫</strong>兩個標籤頁。</p>
 
   <div class="sub-title">單項入庫</div>
-  <div class="step"><div class="step-num">1</div><div>輸入據點（僅管理員可選擇，據點帳戶自動設定）、表單種類、數量、日期、備註</div></div>
+  <div class="step"><div class="step-num">1</div><div>選擇站點（僅管理員，站點帳號自動設定），輸入表單種類、數量、日期、備註</div></div>
   <div class="step"><div class="step-num">2</div><div>點擊<strong>入庫登記</strong>按鈕</div></div>
 
   <div class="sub-title">批量入庫</div>
-  <p>勾選多個表單，一次性完成入庫處理。</p>
-  <div class="step"><div class="step-num">1</div><div>管理員可在上方據點選擇下拉選單中選擇要查看的據點（據點帳戶自動顯示本據點）</div></div>
+  <p>以核取方塊勾選多個表單，一次完成入庫。</p>
+  <div class="step"><div class="step-num">1</div><div>管理員在上方站點下拉選單選擇要查詢的站點（站點帳號自動顯示本站點）</div></div>
   <div class="step"><div class="step-num">2</div><div>勾選要入庫的表單，輸入各項目的<strong>入庫數量</strong>·備註</div></div>
-  <div class="step"><div class="step-num">3</div><div>選擇入庫日期後點擊<strong>處理選中項</strong></div></div>
-  <div class="info-box">ℹ 入庫後若仍低於最低標準，系統將自動產生警報通知。</div>
+  <div class="step"><div class="step-num">3</div><div>選擇入庫日期後，點擊<strong>處理選中項</strong>按鈕</div></div>
+
+  <div class="info-box">ℹ 入庫後若該站點庫存仍低於最低基準，系統會自動產生通知。</div>
 </div>
 
 <hr>
 
+<!-- ⑥ 出庫處理 -->
 <div class="section" id="s6">
   <div class="section-title">6. 出庫處理</div>
-  <p>在實際使用表單或送往外部時進行處理。點擊左側選單<strong>出庫</strong>後會顯示<strong>單項出庫</strong>、<strong>批量出庫</strong>兩個標籤頁。</p>
+  <p>實際使用表單或送出外部時進行處理。點擊左側選單<strong>出庫</strong>後，會顯示<strong>單項出庫</strong> / <strong>批量出庫</strong>兩個標籤頁。</p>
 
   <div class="sub-title">單項出庫</div>
-  <div class="step"><div class="step-num">1</div><div>輸入據點、表單種類、數量、日期、備註</div></div>
+  <div class="step"><div class="step-num">1</div><div>輸入站點、表單種類、數量、日期、備註</div></div>
   <div class="step"><div class="step-num">2</div><div>點擊<strong>出庫登記</strong>按鈕</div></div>
-  <div class="warn-box">⚠ 出庫數量不能超過當前庫存。出庫後若庫存降至最低標準以下，將自動發送通知。</div>
+
+  <div class="warn-box">⚠ 出庫數量不能超過目前庫存。出庫後庫存若降到最低基準以下，系統會自動發送通知。</div>
 
   <div class="sub-title">批量出庫</div>
-  <p>勾選多個表單，一次性完成出庫處理。</p>
-  <div class="step"><div class="step-num">1</div><div>管理員可在上方據點選擇下拉選單中選擇要查看的據點（據點帳戶自動顯示本據點）</div></div>
+  <p>一次出庫多個表單時使用。</p>
+  <div class="step"><div class="step-num">1</div><div>管理員在上方站點下拉選單選擇要查詢的站點（站點帳號自動顯示本站點）</div></div>
   <div class="step"><div class="step-num">2</div><div>勾選要出庫的表單，輸入各項目的<strong>出庫數量</strong>·備註（0則略過）</div></div>
-  <div class="step"><div class="step-num">3</div><div>選擇出庫期間（月）後點擊<strong>處理選中項</strong></div></div>
-  <div class="tip-box">💡 一次操作即可同時處理多個表單的出庫，節省時間。</div>
+  <div class="step"><div class="step-num">3</div><div>選擇出庫期間（月）後，點擊<strong>處理選中項</strong>按鈕</div></div>
+  <div class="tip-box">💡 一次操作即可同時處理多個表單出庫，節省時間。</div>
 
-  <div class="sub-title">出庫取消</div>
-  <p>如果出庫處理有誤，可以取消，庫存將自動恢復。</p>
-  <div class="step"><div class="step-num">1</div><div>點擊左側選單<strong>交易紀錄</strong></div></div>
-  <div class="step"><div class="step-num">2</div><div>點擊要取消的出庫紀錄旁的<strong>撤銷(↩)按鈕</strong></div></div>
-  <div class="step"><div class="step-num">3</div><div>在確認彈窗中點擊<strong>確認取消</strong> → 庫存立即恢復</div></div>
-  <div class="info-box">ℹ 已取消的紀錄將以灰色+刪除線+"已取消"徽標顯示，無法再次取消或編輯。僅處理出庫的據點或管理員可操作。</div>
+  <div class="sub-title">取消出庫</div>
+  <p>取消處理錯誤的出庫紀錄後，庫存會自動恢復。</p>
+  <div class="step"><div class="step-num">1</div><div>點擊左側選單<strong>入出庫歷史</strong></div></div>
+  <div class="step"><div class="step-num">2</div><div>點擊要取消之出庫紀錄的<strong>取消出庫（↩）按鈕</strong></div></div>
+  <div class="step"><div class="step-num">3</div><div>在確認視窗點擊<strong>確認取消</strong> → 庫存立即恢復</div></div>
+  <div class="info-box">ℹ 已取消的出庫紀錄會標示<strong>已取消</strong>及取消人，無法再次取消或修改。僅本站點或管理員可以取消。</div>
 </div>
 
 <hr>
 
+<!-- ⑦ 站點間調撥 -->
 <div class="section" id="s7">
-  <div class="section-title">7. 據點間調撥</div>
-  <p>當本據點庫存不足時，向有餘量的據點發起調撥請求時使用。</p>
+  <div class="section-title">7. 站點間調撥</div>
+  <p>庫存不足的站點向有餘量的站點申請調撥時使用。</p>
 
-  <div class="sub-title">申請調撥（據點帳戶）</div>
-  <div class="step"><div class="step-num">1</div><div>點擊左側選單<strong>據點間調撥</strong></div></div>
-  <div class="step"><div class="step-num">2</div><div>選擇目標據點、表單、數量、日期</div></div>
-  <div class="step"><div class="step-num">3</div><div>點擊<strong>申請調撥</strong> → 狀態變為「待審核」</div></div>
+  <div class="sub-title">調撥申請（站點帳號）</div>
+  <div class="step"><div class="step-num">1</div><div>點擊左側選單<strong>站點間調撥</strong></div></div>
+  <div class="step"><div class="step-num">2</div><div>輸入出發站點（自動）、到達站點、表單、數量、日期</div></div>
+  <div class="step"><div class="step-num">3</div><div>點擊<strong>提交申請</strong>按鈕 → 進入待處理狀態</div></div>
 
-  <div class="info-box">ℹ 接收調撥申請的據點將收到郵件通知。請登入ZEGO網站進行處理。處理完成後，發起申請的據點將收到處理結果的郵件通知。</div>
+  <div class="info-box">ℹ 收到調撥申請的站點會收到郵件通知，請登入ZEGO網站處理。處理完成後，提出申請的站點會收到處理結果的郵件通知。</div>
+
+  <div class="sub-title">確認調撥 <span class="badge badge-branch">站點</span></div>
+  <p>已批准的調撥須由接收站點點擊<strong>確認收貨（Confirm）</strong>，庫存才會最終更新。</p>
 
   <div class="sub-title">調撥狀態流程</div>
   <table>
     <tr><th>狀態</th><th>含義</th></tr>
-    <tr><td>待審核（Pending）</td><td>等待管理員審核</td></tr>
-    <tr><td>已審核（Approved）</td><td>管理員已審核，等待接收據點確認</td></tr>
-    <tr><td>已確認（Confirmed）</td><td>調撥完成，庫存已更新</td></tr>
-    <tr><td>已拒絕（Rejected）</td><td>管理員拒絕</td></tr>
+    <tr><td>待處理（Pending）</td><td>尚未批准</td></tr>
+    <tr><td>已批准（Approved）</td><td>已批准，等待接收站點確認</td></tr>
+    <tr><td>已完成（Confirmed）</td><td>調撥完成，庫存已更新</td></tr>
+    <tr><td>已拒絕（Rejected）</td><td>申請被拒絕</td></tr>
+  </table>
+
+  <div class="sub-title">我的申請</div>
+  <p>站點帳號可在操作選單的<strong>我的申請</strong>查看本站點的調撥紀錄。</p>
+</div>
+
+<hr>
+
+<!-- ⑧ 入出庫歷史與分析 -->
+<div class="section" id="s8">
+  <div class="section-title">8. 入出庫歷史與分析</div>
+
+  <div class="sub-title">入出庫歷史</div>
+  <p>查詢所有入庫、出庫、調撥紀錄。可依站點、表單、交易類型、期間篩選，取消出庫也在此畫面操作。</p>
+
+  <div class="sub-title">報表</div>
+  <p>以各種統計圖表分析庫存狀況。</p>
+  <ul>
+    <li>各站點庫存狀況（正常/不足/缺貨比例）</li>
+    <li>月度入庫·出庫比較</li>
+    <li>各表單出庫排名</li>
+    <li>各站點庫存數量圖表</li>
+  </ul>
+
+  <div class="sub-title">季度申請預測</div>
+  <p>依過去的出庫規律與航班數，預估下一季度所需的表單數量，可用於季末申請準備。結果可匯出Excel。</p>
+
+  <div class="sub-title">航班數管理</div>
+  <p>查詢及管理各站點的航班數，作為季度申請預測的計算依據。</p>
+</div>
+
+<hr>
+
+<!-- ⑨ 運輸物品申請 -->
+<div class="section" id="s9">
+  <div class="section-title">9. 運輸物品申請</div>
+  <p>線上申請X形展架、隔離柱、告示牌·印章等運輸備品。選單位置：<strong>運輸物品 → 運輸物品目錄</strong></p>
+
+  <div class="sub-title">申請方式</div>
+  <div class="step"><div class="step-num">1</div><div>點擊<strong>運輸物品目錄</strong>畫面上方的<strong>申請模式</strong>按鈕</div></div>
+  <div class="step"><div class="step-num">2</div><div>點擊所需物品會開啟申請視窗。輸入<strong>數量</strong>與<strong>申請事由</strong>，並填寫依物品顯示的項目（申請語言·設計稿圖片·申請文字·自訂申請欄位）後加入購物車</div></div>
+  <div class="step"><div class="step-num">3</div><div>用上方<strong>購物車</strong>按鈕確認已加入的物品，勾選要申請的項目後點擊<strong>提交所選</strong>（總體需求·期望交貨日期請填在下方欄位）</div></div>
+  <div class="step"><div class="step-num">4</div><div>在<strong>運輸物品 → 申請記錄</strong>確認處理結果</div></div>
+
+  <div class="info-box">ℹ 運輸物品僅能在管理員設定的<strong>申請期間</strong>內申請。即使申請期間已開放，若管理員將<strong>可申請站點</strong>限定為部分站點，非對象站點會顯示「本次申請期間不包含本站點。」的提示，無法申請。</div>
+
+  <div class="sub-title">申請視窗輸入項目</div>
+  <table>
+    <tr><th>項目</th><th>說明</th></tr>
+    <tr><td>數量</td><td>一律顯示 · 必填</td></tr>
+    <tr><td>申請事由</td><td>一律顯示 · <strong>所有物品必填</strong></td></tr>
+    <tr><td>申請語言</td><td>X形展架·隔離柱等製作類物品會顯示 · 顯示時必填（從韓/英、韓/中（簡體）、韓/日、韓/中（繁體）中選擇）</td></tr>
+    <tr><td>設計稿圖片 · 申請文字</td><td>依物品顯示 · 選填</td></tr>
+    <tr><td>自訂申請欄位</td><td>管理員為各物品設定的項目（例：選擇入口/出口）。分為核取方塊或填寫式，顯示時必填</td></tr>
+  </table>
+
+  <div class="sub-title">在購物車中確認 · 調整</div>
+  <ul>
+    <li><strong>部分選擇申請</strong> — 可用項目前的核取方塊只選擇部分項目申請。未勾選的項目會保留在購物車中，之後可繼續申請。</li>
+    <li><strong>未填寫申請事由標示</strong> — 缺少申請事由的項目會標示<strong>未填寫申請事由</strong>。可用<strong>填寫</strong>按鈕直接補上，未填寫事由則無法申請。</li>
+    <li><strong>定制圖片預覽</strong> — 含有自行編輯圖片的項目，點擊<span class="badge" style="background:#DCFCE7;color:#15803D">🖼 定制圖片</span>標籤即可放大確認。</li>
+  </ul>
+
+  <div class="sub-title">申請狀態</div>
+  <table>
+    <tr><th>狀態</th><th>含義</th></tr>
+    <tr><td><span class="badge" style="background:#FEF9C3;color:#854D0E">待處理</span></td><td>管理員審核中</td></tr>
+    <tr><td><span class="badge" style="background:#DCFCE7;color:#15803D">已批准</span></td><td>全部批准</td></tr>
+    <tr><td><span class="badge" style="background:#DBEAFE;color:#1D4ED8">部分批准</span></td><td>各物品分別批准/拒絕。可在詳情畫面查看各物品結果、拒絕原因及管理員傳達事項</td></tr>
+    <tr><td><span class="badge" style="background:#F1F5F9;color:#475569">暫緩</span></td><td>管理員暫緩處理</td></tr>
+    <tr><td><span class="badge" style="background:#FEE2E2;color:#B91C1C">已拒絕</span></td><td>申請被拒絕（顯示拒絕原因）</td></tr>
   </table>
 </div>
 
 <hr>
 
-<div class="section" id="s8">
-  <div class="section-title">8. 交易紀錄與報表</div>
-
-  <div class="sub-title">交易紀錄</div>
-  <p>查詢所有入庫、出庫、調撥紀錄。可按據點、表單、交易類型、日期範圍篩選。</p>
-
-  <div class="sub-title">報表</div>
-  <ul>
-    <li>各據點庫存狀況（正常/不足/枯竭比例）</li>
-    <li>月度入庫與出庫對比</li>
-    <li>表單別出庫排名</li>
-    <li>各據點庫存數量圖表</li>
-  </ul>
-
-  <div class="sub-title">需求預測</div>
-  <p>分析歷史出庫規律，計算未來庫存枯竭預計日期。</p>
-
-  <div class="sub-title">航班時刻</div>
-  <p>查看易斯達航空航班時刻表，輔助備品準備計畫。</p>
-</div>
-
-<hr>
-
-<div class="section" id="s9">
-  <div class="section-title">9. 目錄（運輸物品）申請</div>
-  <div class="step"><div class="step-num">1</div><div>點擊左側選單<strong>目錄</strong></div></div>
-  <div class="step"><div class="step-num">2</div><div>輸入各物品數量後點擊<strong>加入購物車</strong></div></div>
-  <div class="step"><div class="step-num">3</div><div>在<strong>申請購物車</strong>中確認後點擊<strong>完成申請</strong></div></div>
-  <div class="step"><div class="step-num">4</div><div>在<strong>申請紀錄</strong>中查看進度</div></div>
-  <div class="info-box">ℹ 目錄申請僅在管理員設定的<strong>申請期間</strong>內可進行。</div>
-
-  <div class="sub-title">在購物車中確認．調整</div>
-  <ul>
-    <li><strong>部分選擇申請</strong> — 可用購物車內各項目前的核取方塊，只選擇部分項目送出申請。取消勾選的項目會留在購物車中，之後可以再繼續申請。</li>
-    <li><strong>必填申請原因</strong> — X-Banner、立牌等客製化項目，必須填寫申請原因才能加入購物車。</li>
-    <li><strong>客製化圖片預覽</strong> — 含有已編輯客製化圖片的項目，點擊<span class="badge" style="background:#DCFCE7;color:#15803D">🖼 客製化圖片</span>標籤即可放大確認編輯內容。</li>
-  </ul>
-</div>
-
-<hr>
-
+<!-- ⑩ 運輸表單申請 -->
 <div class="section" id="s10">
-  <div class="section-title">10. 表單耗材申請</div>
-  <div class="step"><div class="step-num">1</div><div>點擊左側選單<strong>表單申請</strong></div></div>
-  <div class="step"><div class="step-num">2</div><div>選擇表單種類，輸入申請數量和備註</div></div>
-  <div class="step"><div class="step-num">3</div><div>點擊<strong>申請</strong>按鈕</div></div>
-  <div class="step"><div class="step-num">4</div><div>在<strong>我的申請紀錄</strong>中查看處理狀況</div></div>
-  <div class="info-box">ℹ 表單申請同樣僅在管理員設定的<strong>申請期間</strong>內可進行。</div>
+  <div class="section-title">10. 運輸表單申請</div>
+  <p>站點向總部申請運輸表單耗材時使用。選單位置：<strong>運輸表單申請 → 申請表單</strong></p>
+
+  <div class="sub-title">申請方式</div>
+  <div class="step"><div class="step-num">1</div><div>點擊左側選單<strong>申請表單</strong> — 會一併顯示可申請的表單清單與本站點的<strong>當前庫存</strong>（庫存為0時顯示<strong>0 缺貨</strong>）</div></div>
+  <div class="step"><div class="step-num">2</div><div>輸入所需表單的數量，必要時填寫備註</div></div>
+  <div class="step"><div class="step-num">3</div><div>點擊<strong>提交申請</strong>按鈕</div></div>
+  <div class="step"><div class="step-num">4</div><div>在<strong>我的申請狀況</strong>確認處理情形</div></div>
+
+  <div class="info-box">ℹ 運輸表單同樣僅能在管理員設定的<strong>申請期間</strong>內申請，且只有被指定為<strong>可申請站點</strong>的站點可以申請。管理員設為<strong>申請中隱藏</strong>的表單不會出現在申請清單中。</div>
+
+  <div class="sub-title">修改申請單</div>
+  <p>尚未處理（待處理）的申請單，可在<strong>我的申請狀況</strong>開啟，修改數量·備註後點擊<strong>儲存修改</strong>。</p>
+
+  <div class="sub-title">處理結果</div>
+  <table>
+    <tr><th>狀態</th><th>含義</th></tr>
+    <tr><td>待處理</td><td>管理員審核中</td></tr>
+    <tr><td>已批准</td><td>申請項目全部批准</td></tr>
+    <tr><td>部分批准</td><td>各項目分別批准/拒絕。可在申請品目清單中查看每個項目的<strong>● 批准 / ● 拒絕</strong>及拒絕原因</td></tr>
+    <tr><td>已拒絕</td><td>申請全部被拒絕（顯示拒絕原因）</td></tr>
+  </table>
 </div>
 
 <hr>
 
+<!-- ⑪ TRS對講機管理 -->
 <div class="section" id="s11">
-  <div class="section-title">11. 管理員功能 <span class="badge badge-admin">僅管理員</span></div>
+  <div class="section-title">11. TRS對講機管理</div>
+  <p>管理各站點TRS對講機的持有狀況、使用方及可否通話，並分析對講機數量相對於航班數是否足夠。選單位置：<strong>設備 → TRS對講機</strong></p>
+  <div class="info-box">ℹ 此選單僅<strong>管理員</strong>及<strong>已登記1台以上對講機的站點帳號</strong>可見。管理員可查看全部站點，站點帳號僅能查看本站點。</div>
+
+  <div class="sub-title">畫面組成</div>
+  <table>
+    <tr><th>分類</th><th>內容</th></tr>
+    <tr><td>上方卡片</td><td>總持有 · 可通話 · 需檢查（維修中·故障·遺失）· 使用方未指定台數。點擊卡片會跳到對應的對講機列表，管理員畫面也會一併顯示各站點明細</td></tr>
+    <tr><td>站點現況</td><td>站點 × 使用方（總括·旅客地勤公司·機坪地勤公司·其他·未指定）表格及可通話台數。點擊數字或站點名稱會跳到對應列表</td></tr>
+    <tr><td>對講機列表</td><td>對講機號·站點·使用方·使用公司/負責人·可通話·狀態·機型·開通日期·備註。可依站點·使用方·狀態·可通話·關鍵字篩選</td></tr>
+    <tr><td>適當數量分析</td><td>依航班時刻比較各使用方的所需台數與持有台數（說明如下）</td></tr>
+    <tr><td>變更記錄</td><td>對講機登記·修改·刪除及適當數量標準變更紀錄（時間·對象·類別·變更內容·處理人）</td></tr>
+  </table>
+
+  <div class="sub-title">列表排序</div>
+  <p>對講機列表依<strong>總括 → 旅客地勤公司 → 機坪地勤公司（備註寫有BSA的對講機優先）→ 其他使用方 → 未指定</strong>排序，同一組內依對講機號排序。</p>
+
+  <div class="sub-title">使用方 · 可通話 · 狀態</div>
+  <ul>
+    <li><strong>使用方</strong>：總括（站點員工）/ 旅客地勤公司 / 機坪地勤公司 / 其他。未設定時為未指定</li>
+    <li><strong>可通話</strong>：對講機是否具備通話功能。不可通話的對講機並不代表故障</li>
+    <li><strong>狀態</strong>：正常 · 備用 · 維修中 · 故障 · 遺失 · 已歸還</li>
+  </ul>
+
+  <div class="sub-title">登記 · 修改 · 刪除 <span class="badge badge-branch">站點</span> <span class="badge badge-admin">管理員</span></div>
+  <div class="step"><div class="step-num">1</div><div>新對講機點擊右上角<strong>登記對講機</strong>，既有對講機點擊列表右側的 ✏ 按鈕</div></div>
+  <div class="step"><div class="step-num">2</div><div>輸入對講機號·機型·開通日期·使用方·使用公司/負責人·狀態·可通話·備註後點擊<strong>儲存</strong>（刪除請點同一視窗的<strong>刪除</strong>）</div></div>
+  <div class="step"><div class="step-num">3</div><div>一次修改多台時，在列表勾選後，於上方出現的批量修改列選擇使用方·狀態·可通話·使用公司，再點擊<strong>批量套用</strong></div></div>
+  <div class="warn-box">⚠ 站點帳號<strong>只能登記·修改·刪除本站點的對講機</strong>。如需轉移至其他站點，請向總部（管理員）申請。</div>
+  <p>點擊<strong>下載Excel</strong>按鈕可下載對講機台帳（站點帳號為本站點，管理員為全部站點）。</p>
+
+  <div class="sub-title">適當數量分析</div>
+  <p>針對分析期間內的每一天，找出<strong>最繁忙時段同時處理的航班數</strong>，再用下列公式計算各使用方的所需台數。由於每天航班數不同，以<strong>期間內需求最多的一天</strong>為判定基準。</p>
+  <div class="tip-box">💡 <strong>所需台數 = 固定項目合計 + Σ（每同時1班項目數量 × 該時刻同時處理航班數）</strong>（+ 備用率）。只有已指定使用方的<strong>正常·備用</strong>對講機計入持有數。</div>
+  <table>
+    <tr><th>判定</th><th>含義</th></tr>
+    <tr><td><span class="badge badge-empty">不足</span></td><td>持有 &lt; 所需（顯示短缺台數）</td></tr>
+    <tr><td><span class="badge badge-ok">適當</span></td><td>持有不少於所需，且在充裕標準以內</td></tr>
+    <tr><td><span class="badge" style="background:#DBEAFE;color:#1D4ED8">充裕</span></td><td>持有數比所需多出超過「充裕標準」台數</td></tr>
+  </table>
+  <p>點擊分析表中的站點列，會展開計算依據、每日明細，以及最繁忙日的出發航班（高峰時刻處理中的航班會醒目標示）。</p>
+
+  <div class="sub-title">標準設定（各站點） <span class="badge badge-branch">站點</span> <span class="badge badge-admin">管理員</span></div>
+  <p>在分析標籤下方的<strong>標準設定</strong>中，為各站點設定對講機需求標準。站點帳號只能修改本站點的標準。</p>
+  <ul>
+    <li><strong>項目類型</strong>：<strong>固定</strong>（數量 × 1）/ <strong>每同時1班</strong>（數量 × 同時處理航班數）。旅客分為<strong>櫃檯每同時1班</strong>與<strong>登機口每同時1班</strong></li>
+    <li>每個項目可用 ✏ <strong>修改</strong>（變更類型·名稱·備註）與 🗑 <strong>刪除</strong>，並在數量欄變更數量</li>
+    <li><strong>新增項目</strong>：輸入類別（總括/旅客/機坪）· 類型 · 內容（必填）· 備註 · 數量後點擊<strong>新增</strong>。需扣除的需求請將數量設為負數（-1）</li>
+    <li><strong>處理時間</strong>共6種：旅客櫃檯 / 旅客登機口 / 機坪登機口 × 國內線·國際線起飛前幾分鐘。在此時間內該航班視為「處理中」（無國內線的站點為0分鐘）</li>
+    <li><strong>備用率</strong>（%）與<strong>充裕標準</strong>（比所需多幾台以上視為「充裕」）</li>
+    <li>修改後須點擊<strong>儲存[站點]標準</strong>才會生效。<strong>恢復預設值</strong>會將整套標準恢復為預設值（大邱TRS分配方案）</li>
+  </ul>
+  <div class="info-box">ℹ 儲存或重置標準時，誰修改了什麼會以「[站點] 標準」記錄在<strong>變更記錄</strong>標籤中。</div>
+
+  <div class="sub-title">上傳航班時刻 <span class="badge badge-admin">管理員</span></div>
+  <div class="step"><div class="step-num">1</div><div>直接選擇目前使用的航班時刻表Excel（.xlsx、.csv），無需修改格式 — 國內線·國際線時刻表皆可讀取</div></div>
+  <div class="step"><div class="step-num">2</div><div>指定要分析的<strong>期間</strong>（最多93天）後點擊<strong>上傳·反映</strong></div></div>
+  <div class="info-box">ℹ 系統依內容（而非欄位名稱）判讀航班號·航段·運航期間·運航星期·起飛時刻，只反映期間內每天實際運航的國內站點出發航班。國內線與國際線分別替換，因此只上傳國內線時刻表時，國際線時刻會保留。兩份時刻表須以相同期間上傳，每日合計才會正確。</div>
+</div>
+
+<hr>
+
+<!-- ⑫ 管理員功能 -->
+<div class="section" id="s12">
+  <div class="section-title">12. 管理員功能 <span class="badge badge-admin">僅管理員</span></div>
 
   <div class="sub-title">用戶管理</div>
   <ul>
-    <li>建立、編輯、刪除用戶帳戶</li>
-    <li>設定角色：管理員 / 據點</li>
-    <li>分配據點，重設密碼</li>
+    <li>建立·刪除用戶帳號（新帳號以初始密碼<kbd>$eastar12</kbd>建立）</li>
+    <li>權限設定：管理員 / 員工，分配所屬站點</li>
+    <li>重置密碼（改為初始密碼，下次登入時提示變更）</li>
   </ul>
 
   <div class="sub-title">表單申請管理</div>
-  <p>查看並審核或拒絕據點提交的表單耗材申請。選單旁的徽章顯示未處理件數。</p>
-
-  <div class="sub-title">申請期間設定</div>
-  <p>申請期間設定選單有兩個標籤：</p>
+  <p>查看並處理站點提出的運輸表單申請。未處理件數以選單旁的徽章顯示。</p>
   <ul>
-    <li><strong>運輸表單標籤</strong>：設定表單耗材申請期間</li>
-    <li><strong>運輸物品標籤</strong>：設定目錄申請期間</li>
+    <li><strong>批准</strong> / <strong>拒絕</strong>（輸入拒絕原因）</li>
+    <li><strong>部分核准</strong>：逐項設定批准/拒絕（提供全部核准·全部駁回按鈕），可為拒絕項目填寫原因，並留下給站點的訊息</li>
+    <li><strong>全部站點申請狀況</strong>（矩陣）：以表單 × 站點表格一覽申請數量，並可匯出Excel。站點分為金浦機場 / 城市航站樓 / 仁川機場3組顯示</li>
   </ul>
 
-  <div class="sub-title">據點郵件設定</div>
-  <p>設定各據點接收調撥審核通知等重要郵件的聯絡人信箱。</p>
+  <div class="sub-title">運輸物品申請管理</div>
+  <p>在運輸物品 → <strong>申請記錄</strong>中，將站點申請處理為<strong>批准 / 拒絕 / 部分批准 / 暫緩</strong>。部分批准需輸入各物品的批准·拒絕、拒絕原因及傳達事項。可用<strong>全部站點矩陣</strong>查看物品 × 站點的申請狀況。</p>
+
+  <div class="sub-title">運輸物品目錄管理</div>
+  <ul>
+    <li>在目錄畫面新增·修改·刪除物品（圖片、品項名稱、類別（含<strong>其他</strong>）、描述、排序）</li>
+    <li><strong>申請時顯示的項目</strong>：為每個物品選擇是否在申請視窗顯示申請語言·設計稿圖片·申請文字（數量·申請事由一律顯示）</li>
+    <li><strong>自訂申請欄位</strong>：用<strong>新增欄位</strong>建立申請時額外填寫的項目，分為核取方塊（新增選項）或填寫式</li>
+    <li>管理員也可在<strong>申請模式</strong>中選擇申請對象站點，代為加入購物車</li>
+  </ul>
+
+  <div class="sub-title">申請期間設定</div>
+  <p>申請期間設定選單有<strong>運輸表單</strong> / <strong>運輸物品</strong>兩個標籤。各標籤可設定期間名稱、開始日期、結束日期及是否啟用，並可查看·修改·刪除歷來設定紀錄。</p>
+  <ul>
+    <li><strong>可申請站點</strong>：開啟<strong>所有站點</strong>時全部站點皆可申請；關閉時僅勾選的站點可在本期間申請。紀錄表的<strong>申請對象</strong>欄會顯示「全部」或「N個站點」</li>
+    <li><strong>表單管理</strong>（運輸表單標籤）：登記各表單的說明備註後，會顯示在申請畫面的表單旁。<strong>刪除</strong>表單即變為<strong>申請中隱藏</strong>，只在申請畫面不顯示（入庫·出庫·矩陣照常顯示），可用<strong>復原</strong>恢復</li>
+  </ul>
+
+  <div class="sub-title">TRS對講機（管理員）</div>
+  <p>管理全部站點的對講機，將對講機轉移至其他站點，並上傳航班時刻。詳細內容請參考<a href="#s11">11. TRS對講機管理</a>。</p>
+
+  <div class="sub-title">站點郵件管理</div>
+  <p>設定各站點負責人信箱，用於接收調撥申請·批准·拒絕等重要通知郵件。</p>
 
   <div class="sub-title">存取日誌</div>
-  <p>查看所有用戶的登入和登出紀錄。</p>
+  <p>查看所有用戶的登入·登出紀錄。</p>
 </div>
 
 <hr>
 
-<div class="section" id="s12">
-  <div class="section-title">12. 通知與選單說明</div>
+<!-- ⑬ 通知與選單說明 -->
+<div class="section" id="s13">
+  <div class="section-title">13. 通知與選單說明</div>
 
   <div class="sub-title">通知徽章</div>
   <table>
     <tr><th>選單</th><th>徽章含義</th></tr>
-    <tr><td>據點間調撥</td><td>待審核的調撥申請件數</td></tr>
-    <tr><td>表單申請管理 <span class="badge badge-admin">管理員</span></td><td>未處理的表單申請件數</td></tr>
-    <tr><td>申請紀錄（目錄）<span class="badge badge-admin">管理員</span></td><td>未處理的目錄申請件數</td></tr>
+    <tr><td>站點間調撥</td><td>待批准的調撥申請件數</td></tr>
+    <tr><td>表單申請管理 <span class="badge badge-admin">管理員</span></td><td>未處理的運輸表單申請件數</td></tr>
+    <tr><td>申請記錄（運輸物品） <span class="badge badge-admin">管理員</span></td><td>未處理的運輸物品申請件數</td></tr>
   </table>
 
   <div class="sub-title">通知中心</div>
-  <p>點擊右上角🔔圖示查看庫存不足/枯竭警報及調撥待處理通知。</p>
+  <p>點擊右上角🔔圖示，可查看庫存不足·缺貨通知、調撥待處理通知及申請通知。可用<strong>全部已讀</strong>按鈕一次處理。</p>
 
+  <div class="sub-title">完整選單結構</div>
   <div class="menu-tree">
     <div class="section-name">選單</div>
     <div class="item">📊 儀表板</div>
     <div class="item">📦 庫存狀況</div>
-    <div class="section-name">處理</div>
+    <div class="section-name">操作</div>
     <div class="item">📥 入庫</div>
     <div class="item">📤 出庫</div>
-    <div class="item">🚚 據點間調撥</div>
-    <div class="item">🕐 我的調撥申請</div>
+    <div class="item">🚚 站點間調撥</div>
+    <div class="item">🕐 我的申請（站點帳號）</div>
     <div class="section-name">分析</div>
-    <div class="item">🧾 交易紀錄</div>
+    <div class="item">🧾 入出庫歷史</div>
     <div class="item">📈 報表</div>
-    <div class="item">🔢 需求預測</div>
-    <div class="item">✈ 航班時刻</div>
-    <div class="section-name">目錄</div>
-    <div class="item">📦 目錄</div>
-    <div class="item">🛒 申請購物車</div>
-    <div class="item">🕐 申請紀錄</div>
-    <div class="section-name">表單耗材申請</div>
-    <div class="item">📄 表單申請</div>
-    <div class="item">🕐 我的申請紀錄</div>
+    <div class="item">🔢 季度申請預測</div>
+    <div class="item">✈ 航班數管理</div>
+    <div class="section-name">運輸物品</div>
+    <div class="item">🗂 運輸物品目錄</div>
+    <div class="item">🕐 申請記錄</div>
+    <div class="section-name">運輸表單申請</div>
+    <div class="item">📄 申請表單（運輸表單，站點帳號）</div>
+    <div class="item">🕐 我的申請狀況（站點帳號）</div>
+    <div class="section-name">設備</div>
+    <div class="item">📻 TRS對講機（已登記對講機的站點·管理員）</div>
     <div class="section-name">管理員</div>
     <div class="item admin-only">👥 用戶管理</div>
     <div class="item admin-only">📋 表單申請管理</div>
     <div class="item admin-only">📅 申請期間設定</div>
-    <div class="item admin-only">📧 據點郵件設定</div>
+    <div class="item admin-only">📧 站點郵件管理</div>
     <div class="item admin-only">🛡 存取日誌</div>
     <div class="section-name">指南</div>
-    <div class="item">📖 用戶手冊</div>
+    <div class="item">📖 手冊</div>
   </div>
 
   <div style="margin-top:28px;padding:16px;background:#F0FDF4;border-radius:8px;font-size:.82rem;color:#065F46;text-align:center">
@@ -370,6 +547,6 @@
   </div>
 </div>
 
-</div>
+</div><!-- /body -->
 </body>
 </html>

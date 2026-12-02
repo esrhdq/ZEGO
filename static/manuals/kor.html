@@ -47,6 +47,8 @@
   .menu-tree .item{padding:3px 0 3px 14px;color:#3B3836}
   .menu-tree .item.admin-only::after{content:'관리자';background:#CC1625;color:#fff;font-size:.65rem;padding:1px 5px;border-radius:10px;margin-left:6px;vertical-align:middle}
   @media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  @page{size:A4;margin:10mm 0}
+  @media print{.toc,.section .sub-title,table,.info-box,.warn-box,.tip-box,.step{break-inside:avoid}.section-title,.sub-title{break-after:avoid}}
 </style>
 </head>
 <body>
@@ -59,7 +61,7 @@
   <h1>사용자 매뉴얼</h1>
   <div class="sub">이스타항공 물류/비품 관리 시스템 — 전 기능 안내서</div>
   <div class="meta">
-    대상: 전 지점 담당자 · 관리자 &nbsp;|&nbsp; 언어: 한국어 &nbsp;|&nbsp; 2026년 7월 기준
+    대상: 전 지점 담당자 · 관리자 &nbsp;|&nbsp; 언어: 한국어 &nbsp;|&nbsp; 2026년 12월 기준
   </div>
 </div>
 
@@ -69,15 +71,16 @@
     <li><a href="#s1">시스템 소개</a></li>
     <li><a href="#s2">로그인 &amp; 비밀번호</a></li>
     <li><a href="#s3">대시보드</a></li>
-    <li><a href="#s4">재고현황</a></li>
+    <li><a href="#s4">재고 현황</a></li>
     <li><a href="#s5">입고 처리</a></li>
     <li><a href="#s6">출고 처리</a></li>
     <li><a href="#s7">지점 간 이전</a></li>
-    <li><a href="#s8">거래 내역 &amp; 보고서</a></li>
-    <li><a href="#s9">카탈로그 (운송아이템) 신청</a></li>
-    <li><a href="#s10">양식 비품 신청</a></li>
-    <li><a href="#s11">관리자 기능</a></li>
-    <li><a href="#s12">알림 &amp; 메뉴 안내</a></li>
+    <li><a href="#s8">입출고 이력 &amp; 분석</a></li>
+    <li><a href="#s9">운송아이템 신청</a></li>
+    <li><a href="#s10">운송양식 신청</a></li>
+    <li><a href="#s11">TRS 무전기 관리</a></li>
+    <li><a href="#s12">관리자 기능</a></li>
+    <li><a href="#s13">알림 &amp; 메뉴 안내</a></li>
   </ol>
 </div>
 
@@ -86,14 +89,15 @@
 <!-- ① 시스템 소개 -->
 <div class="section" id="s1">
   <div class="section-title">1. 시스템 소개</div>
-  <p>ZEGO는 이스타항공 전 지점의 <strong>운송양식 및 비품(운송아이템) 재고를 통합 관리</strong>하는 웹 기반 시스템입니다. 국내·국제·화물 지점 담당자와 본사 관리자가 함께 사용합니다.</p>
+  <p>ZEGO는 이스타항공 전 지점의 <strong>운송양식 및 비품(운송아이템) 재고, TRS 무전기를 통합 관리</strong>하는 웹 기반 시스템입니다. 국내·국제·화물 지점 담당자와 본사 관리자가 함께 사용합니다.</p>
 
   <div class="sub-title">주요 기능</div>
   <ul>
     <li><strong>재고 관리</strong> — 입고·출고·지점 간 이전, 실시간 재고 현황</li>
-    <li><strong>운송양식 비품 신청</strong> — 지점에서 양식 소모품 신청, 관리자 승인</li>
-    <li><strong>운송아이템 카탈로그 신청</strong> — X-배너, 스탠션 등 비품 온라인 신청</li>
-    <li><strong>보고서 &amp; 수요예측</strong> — 월별 소비 분석, 재고 소진 예측</li>
+    <li><strong>운송양식 신청</strong> — 지점에서 양식 소모품 신청, 관리자 승인(부분승인 포함)</li>
+    <li><strong>운송아이템 신청</strong> — X-배너, 스탠션 등 비품 온라인 신청</li>
+    <li><strong>TRS 무전기 관리</strong> — 지점별 무전기 보유·사용처·통화가능 관리, 운항 편수 대비 적정 수량 분석</li>
+    <li><strong>리포트 &amp; 분기 신청 추정</strong> — 월별 소비 분석, 다음 분기 필요 수량 추정</li>
     <li><strong>다국어 지원</strong> — 한국어, English, 日本語, 中文(简体), 中文(繁體)</li>
   </ul>
 
@@ -104,15 +108,16 @@
     <tr><td>승객 서류</td><td>보호자 서약서 (DECLARATION OF PARENT GUARDIAN)</td></tr>
     <tr><td>화물 서류</td><td>총기인수인계서 (Firearm Handover Form)</td></tr>
     <tr><td>특수화물</td><td>NOTOC (Notification to Captain)</td></tr>
-    <tr><td>일반 비품</td><td>X-배너, 스탠션, 안내문, 탑승권 등 기타 양식</td></tr>
+    <tr><td>수하물 태그</td><td>PREMIUM / FRAGILE / HEAVY TAG (SNOOPY 국내선용 포함)</td></tr>
+    <tr><td>일반 비품</td><td>안내문, 탑승권 등 기타 양식</td></tr>
   </table>
 
   <div class="sub-title">지점 구분</div>
   <table>
     <tr><th>구분</th><th>표시</th><th>설명</th></tr>
-    <tr><td><span class="badge badge-branch">국내</span></td><td>DOM</td><td>국내선 지점</td></tr>
+    <tr><td><span class="badge badge-branch">국내</span></td><td>DOM</td><td>국내선 지점 (김포·제주·부산·청주·대구 등)</td></tr>
     <tr><td><span class="badge" style="background:#EDE9FE;color:#6D28D9">국제</span></td><td>INTL</td><td>국제선 지점</td></tr>
-    <tr><td><span class="badge" style="background:#FEF3C7;color:#92400E">화물</span></td><td>CARGO</td><td>화물 전담 지점</td></tr>
+    <tr><td><span class="badge" style="background:#FEF3C7;color:#92400E">화물</span></td><td>CARGO</td><td>화물 전담 지점 (화물파트)</td></tr>
   </table>
 </div>
 
@@ -127,14 +132,17 @@
   <div class="step"><div class="step-num">2</div><div>아이디(사원번호 또는 지정 ID)와 비밀번호 입력</div></div>
   <div class="step"><div class="step-num">3</div><div>로그인 버튼 클릭</div></div>
 
-  <div class="warn-box">⚠ <strong>초기 비밀번호:</strong> <kbd>$eastar12</kbd> — 첫 로그인 시 반드시 변경하세요. 변경하지 않으면 일부 기능이 제한됩니다.</div>
+  <div class="warn-box">⚠ <strong>초기 비밀번호:</strong> <kbd>$eastar12</kbd> — 첫 로그인 시 반드시 변경하세요. 변경하기 전에는 비밀번호 변경 화면으로 안내됩니다.</div>
 
   <div class="sub-title">비밀번호 변경</div>
   <p>좌측 사이드바 하단의 <strong>🔑 비밀번호 변경</strong> 메뉴를 클릭하면 언제든지 변경 가능합니다.</p>
   <div class="info-box">ℹ 비밀번호 만료 7일 전부터 상단에 경고 메시지가 표시됩니다. 기간 내 변경하세요.</div>
 
+  <div class="sub-title">자동 로그아웃</div>
+  <p>30분 동안 아무 작업이 없으면 보안을 위해 자동으로 로그아웃됩니다. 다시 로그인하면 사용하던 언어는 그대로 유지됩니다.</p>
+
   <div class="sub-title">언어 설정</div>
-  <p>우측 상단 언어 드롭다운에서 원하는 언어를 선택하면 즉시 전환됩니다.</p>
+  <p>우측 상단 언어 드롭다운에서 원하는 언어를 선택하면 즉시 전환됩니다. 메뉴·버튼·안내 문구가 모두 선택한 언어로 표시되며, 지점명·양식명·직접 입력한 내용(비고 등)은 입력한 그대로 표시됩니다.</p>
 </div>
 
 <hr>
@@ -147,35 +155,35 @@
   <div class="sub-title">통계 카드</div>
   <table>
     <tr><th>카드</th><th>내용</th></tr>
-    <tr><td>운영 지점 수</td><td>현재 등록된 전체 지점 수</td></tr>
+    <tr><td>운영 지점</td><td>현재 등록된 전체 지점 수</td></tr>
     <tr><td>양식 종류</td><td>관리 중인 양식 품목 수</td></tr>
-    <tr><td>당일 거래</td><td>오늘 처리된 입고·출고·이전 건수</td></tr>
-    <tr><td>재고 경고</td><td>부족(최소기준 이하) 또는 소진 상태 항목 수</td></tr>
+    <tr><td>오늘 입출고</td><td>오늘 처리된 입고·출고·이전 건수</td></tr>
+    <tr><td>재고 부족 알림</td><td>부족(최소기준 이하) 또는 소진 상태 항목 수</td></tr>
   </table>
 
   <div class="sub-title">재고 경고 테이블</div>
-  <p>최소기준 이하로 떨어진 항목이 <strong>재고 부족 경고</strong>, 수량이 0이 된 항목이 <strong>소진</strong> 테이블에 표시됩니다. 해당 지점 담당자는 즉시 입고 요청을 진행하세요.</p>
+  <p>최소기준 이하로 떨어진 항목이 <strong>재고 부족 경고</strong>, 수량이 0이 된 항목이 <strong>재고 소진</strong> 테이블에 표시됩니다. 해당 지점 담당자는 즉시 입고 요청을 진행하세요.</p>
 
   <div class="sub-title">재고 상태 표시</div>
   <table>
     <tr><th>색상</th><th>상태</th><th>의미</th></tr>
     <tr><td><span class="badge badge-ok">정상</span></td><td>Normal</td><td>최소기준 초과, 재고 충분</td></tr>
-    <tr><td><span class="badge badge-low">부족</span></td><td>Low</td><td>수량 > 0, 최소기준 이하</td></tr>
+    <tr><td><span class="badge badge-low">부족</span></td><td>Low</td><td>수량 &gt; 0, 최소기준 이하</td></tr>
     <tr><td><span class="badge badge-empty">소진</span></td><td>Empty</td><td>수량 = 0</td></tr>
   </table>
 
-  <div class="sub-title">6개월 출고 트렌드 차트</div>
+  <div class="sub-title">출고 트렌드 (최근 6개월)</div>
   <p>최근 6개월간 출고 수량 변화를 라인 차트로 확인할 수 있습니다.</p>
 </div>
 
 <hr>
 
-<!-- ④ 재고현황 -->
+<!-- ④ 재고 현황 -->
 <div class="section" id="s4">
-  <div class="section-title">4. 재고현황</div>
-  <p>좌측 메뉴 <strong>재고현황</strong>을 클릭합니다. 4개의 탭으로 구성되어 있습니다.</p>
+  <div class="section-title">4. 재고 현황</div>
+  <p>좌측 메뉴 <strong>재고 현황</strong>을 클릭합니다. 여러 개의 탭으로 구성되어 있습니다.</p>
 
-  <div class="sub-title">탭 1 — 지점별 상세</div>
+  <div class="sub-title">지점별 상세</div>
   <p>모든 지점·양식 조합의 현재 재고를 테이블로 표시합니다.</p>
   <ul>
     <li><strong>필터</strong>: 지점, 양식 종류로 좁혀서 조회 가능</li>
@@ -183,21 +191,17 @@
     <li><strong>엑셀 다운로드</strong>: 현재 필터 조건으로 엑셀 파일 다운로드</li>
   </ul>
 
-  <div class="sub-title">탭 2 — 지점별 보기 <span class="badge badge-admin">관리자</span></div>
-  <p>각 지점을 아코디언 패널로 펼쳐서 해당 지점 내 모든 양식 재고를 확인합니다.</p>
-  <ul>
-    <li>소진/부족 현황이 각 지점 헤더에 요약 표시됩니다</li>
-    <li>지점별로 최소기준을 별도 설정할 수 있습니다</li>
-  </ul>
+  <div class="sub-title">지점별 보기 <span class="badge badge-admin">관리자</span></div>
+  <p>각 지점을 펼쳐서 해당 지점의 모든 양식 재고를 확인합니다. 지점 머리줄에 국내/국제/화물 구분, 보유 양식 종류 수, 소진·부족 건수가 요약 표시됩니다.</p>
 
-  <div class="sub-title">탭 3 — 양식별 누적 합계</div>
+  <div class="sub-title">양식별 누적 합계</div>
   <p>양식 종류별로 전체 지점 합계 재고를 확인합니다.</p>
   <ul>
     <li><strong>지점 수 버튼</strong> 클릭 시 해당 양식을 보유한 지점별 상세 팝업</li>
     <li>부족 지점 수, 소진 지점 수 표시</li>
   </ul>
 
-  <div class="sub-title">탭 4 — 월별 소비 현황</div>
+  <div class="sub-title">월별 소비 현황</div>
   <p>최근 6개월간 양식별 출고 수량 추이를 확인합니다.</p>
 
   <div class="tip-box">💡 <strong>최소기준은 지점별로 독립 관리됩니다.</strong> 한 지점의 최소기준을 변경해도 다른 지점에 영향을 주지 않습니다.</div>
@@ -245,10 +249,10 @@
 
   <div class="sub-title">출고 취소</div>
   <p>잘못 처리된 출고 건을 취소하면 재고가 자동으로 복구됩니다.</p>
-  <div class="step"><div class="step-num">1</div><div>좌측 메뉴 <strong>거래 내역</strong> 클릭</div></div>
-  <div class="step"><div class="step-num">2</div><div>취소할 출고 건의 <strong>되돌리기(↩) 버튼</strong> 클릭</div></div>
+  <div class="step"><div class="step-num">1</div><div>좌측 메뉴 <strong>입출고 이력</strong> 클릭</div></div>
+  <div class="step"><div class="step-num">2</div><div>취소할 출고 건의 <strong>출고 취소(↩) 버튼</strong> 클릭</div></div>
   <div class="step"><div class="step-num">3</div><div>확인 팝업에서 <strong>취소 확정</strong> 클릭 → 재고 즉시 복구</div></div>
-  <div class="info-box">ℹ 취소된 출고 기록은 목록에서 회색+취소선으로 표시되며, 재취소·수정은 불가합니다. 본인 지점 또는 관리자만 취소할 수 있습니다.</div>
+  <div class="info-box">ℹ 취소된 출고 기록에는 <strong>취소됨</strong> 표시와 취소한 사람이 함께 나타나며, 재취소·수정은 불가합니다. 본인 지점 또는 관리자만 취소할 수 있습니다.</div>
 </div>
 
 <hr>
@@ -266,31 +270,31 @@
   <div class="info-box">ℹ 이전 신청을 받은 지점에는 메일로 안내됩니다. ZEGO 사이트에 접속하여 처리해주세요. 처리가 완료되면 이전 신청을 요청한 지점에 처리 결과가 메일로 안내됩니다.</div>
 
   <div class="sub-title">이전 확인 <span class="badge badge-branch">지점</span></div>
-  <p>승인된 이전 건은 받는 지점에서 <strong>확인(Confirm)</strong> 처리해야 재고가 최종 반영됩니다.</p>
+  <p>승인된 이전 건은 받는 지점에서 <strong>수령 확인</strong> 처리해야 재고가 최종 반영됩니다.</p>
 
   <div class="sub-title">이전 상태 흐름</div>
   <table>
     <tr><th>상태</th><th>의미</th></tr>
-    <tr><td>대기 (Pending)</td><td>관리자 승인 전</td></tr>
-    <tr><td>승인 (Approved)</td><td>관리자가 승인, 받는 지점의 확인 대기</td></tr>
-    <tr><td>확인 (Confirmed)</td><td>이전 완료, 재고 반영</td></tr>
-    <tr><td>거부 (Rejected)</td><td>관리자가 거부</td></tr>
+    <tr><td>대기 (Pending)</td><td>승인 전</td></tr>
+    <tr><td>승인 (Approved)</td><td>승인 완료, 받는 지점의 확인 대기</td></tr>
+    <tr><td>완료 (Completed)</td><td>받는 지점이 수령 확인, 재고 반영</td></tr>
+    <tr><td>반려 (Rejected)</td><td>신청 반려</td></tr>
   </table>
 
-  <div class="sub-title">나의 이전 신청 내역</div>
-  <p>지점 계정은 <strong>나의 이전 신청</strong> 메뉴에서 본인 지점의 이전 내역을 확인할 수 있습니다.</p>
+  <div class="sub-title">내 신청 현황</div>
+  <p>지점 계정은 처리 메뉴의 <strong>내 신청 현황</strong>에서 본인 지점의 이전 내역을 확인할 수 있습니다.</p>
 </div>
 
 <hr>
 
-<!-- ⑧ 거래 내역 & 보고서 -->
+<!-- ⑧ 입출고 이력 & 분석 -->
 <div class="section" id="s8">
-  <div class="section-title">8. 거래 내역 &amp; 보고서</div>
+  <div class="section-title">8. 입출고 이력 &amp; 분석</div>
 
-  <div class="sub-title">거래 내역</div>
-  <p>모든 입고·출고·이전 내역을 조회합니다. 지점, 양식, 거래 유형, 기간으로 필터링 가능합니다.</p>
+  <div class="sub-title">입출고 이력</div>
+  <p>모든 입고·출고·이전 내역을 조회합니다. 지점, 양식, 거래 유형, 기간으로 필터링 가능하며, 출고 취소도 이 화면에서 합니다.</p>
 
-  <div class="sub-title">보고서</div>
+  <div class="sub-title">리포트</div>
   <p>다양한 통계 차트로 재고 현황을 분석합니다.</p>
   <ul>
     <li>지점별 재고 현황 (정상/부족/소진 비율)</li>
@@ -299,141 +303,243 @@
     <li>지점별 재고 수량 차트</li>
   </ul>
 
-  <div class="sub-title">수요예측</div>
-  <p>과거 출고 패턴을 분석하여 향후 재고 소진 예상일을 계산합니다. 미리 입고 계획을 수립하는 데 활용하세요.</p>
+  <div class="sub-title">분기 신청 추정</div>
+  <p>과거 출고 패턴과 운항 편수를 바탕으로 다음 분기에 필요한 양식 수량을 추정합니다. 분기 말 신청 준비에 활용하세요. 결과는 엑셀로 내려받을 수 있습니다.</p>
 
-  <div class="sub-title">운항스케줄</div>
-  <p>이스타항공 운항 스케줄을 조회하여 비품 준비 계획을 수립할 수 있습니다.</p>
+  <div class="sub-title">운항편수 관리</div>
+  <p>지점별 운항 편수를 조회·관리합니다. 분기 신청 추정의 계산 근거로 사용됩니다.</p>
 </div>
 
 <hr>
 
-<!-- ⑨ 카탈로그 신청 -->
+<!-- ⑨ 운송아이템 신청 -->
 <div class="section" id="s9">
-  <div class="section-title">9. 카탈로그 (운송아이템) 신청</div>
-  <p>X-배너, 스탠션, 안내 도구 등 운송 비품을 온라인으로 신청합니다.</p>
+  <div class="section-title">9. 운송아이템 신청</div>
+  <p>X-배너, 스탠션, 안내판·스탬프 등 운송 비품을 온라인으로 신청합니다. 메뉴 위치: <strong>운송아이템 → 운송아이템 카탈로그</strong></p>
 
   <div class="sub-title">신청 방법</div>
-  <div class="step"><div class="step-num">1</div><div>좌측 메뉴 <strong>카탈로그</strong> 클릭 — 품목 목록 확인</div></div>
-  <div class="step"><div class="step-num">2</div><div>원하는 품목에서 수량 입력 후 <strong>담기</strong> 버튼 클릭</div></div>
-  <div class="step"><div class="step-num">3</div><div><strong>신청 장바구니</strong> 메뉴에서 최종 확인 후 <strong>신청 완료</strong></div></div>
-  <div class="step"><div class="step-num">4</div><div><strong>신청 내역</strong> 메뉴에서 진행 상황 확인</div></div>
+  <div class="step"><div class="step-num">1</div><div><strong>운송아이템 카탈로그</strong> 화면 상단의 <strong>신청 모드</strong> 버튼 클릭</div></div>
+  <div class="step"><div class="step-num">2</div><div>원하는 아이템을 클릭하면 신청 팝업이 열립니다. <strong>수량</strong>과 <strong>요청사유</strong>를 입력하고, 아이템에 따라 표시되는 항목(요청언어·시안 이미지·요청 문구·추가 입력 항목)을 채운 뒤 장바구니에 담습니다</div></div>
+  <div class="step"><div class="step-num">3</div><div>상단 <strong>장바구니</strong> 버튼으로 담긴 아이템을 확인하고, 신청할 항목을 체크한 뒤 <strong>선택 신청</strong> (전체 요청사항·납기 희망일은 아래 칸에 입력)</div></div>
+  <div class="step"><div class="step-num">4</div><div><strong>운송아이템 → 신청 내역</strong>에서 처리 결과 확인</div></div>
 
-  <div class="info-box">ℹ 카탈로그 신청은 관리자가 설정한 <strong>신청 기간</strong> 내에만 가능합니다. 기간이 닫혀 있으면 신청 버튼이 비활성화됩니다.</div>
+  <div class="info-box">ℹ 운송아이템 신청은 관리자가 설정한 <strong>신청 기간</strong> 내에만 가능합니다. 신청 기간이 열려 있어도 관리자가 <strong>신청가능지점</strong>을 일부 지점으로 정한 경우, 대상이 아닌 지점에는 "이번 신청 기간에는 우리 지점이 신청 대상이 아닙니다"라는 안내가 표시되고 신청할 수 없습니다.</div>
+
+  <div class="sub-title">신청 팝업 입력 항목</div>
+  <table>
+    <tr><th>항목</th><th>설명</th></tr>
+    <tr><td>수량</td><td>항상 표시 · 필수</td></tr>
+    <tr><td>요청사유</td><td>항상 표시 · <strong>모든 아이템 필수</strong></td></tr>
+    <tr><td>요청언어</td><td>X-배너·스탠션 등 제작 아이템에 표시 · 표시되면 필수 (한/영, 한/중(간체), 한/일, 한/중(번체) 중 선택)</td></tr>
+    <tr><td>시안 이미지 · 요청 문구</td><td>아이템에 따라 표시 · 선택 입력</td></tr>
+    <tr><td>추가 입력 항목</td><td>관리자가 아이템별로 정한 항목 (예: 입구/출구 선택). 체크박스형 또는 기재형이며, 표시되면 필수</td></tr>
+  </table>
 
   <div class="sub-title">장바구니에서 확인 · 조정하기</div>
   <ul>
-    <li><strong>부분 선택 신청</strong> — 담긴 항목 앞 체크박스로 일부만 선택해 신청할 수 있습니다. 선택 해제한 항목은 장바구니에 그대로 남아 나중에 이어서 신청할 수 있습니다.</li>
-    <li><strong>요청사유 필수 입력</strong> — X-배너, 스탠션 등 커스텀 제작 항목은 신청 사유를 반드시 입력해야 장바구니에 담을 수 있습니다.</li>
-    <li><strong>커스텀 이미지 미리보기</strong> — 직접 편집한 이미지가 담긴 항목은 <span class="badge" style="background:#DCFCE7;color:#15803D">🖼 커스텀 이미지</span> 배지를 클릭하면 편집한 내용을 크게 확인할 수 있습니다.</li>
+    <li><strong>부분 선택 신청</strong> — 담긴 항목 앞 체크박스로 일부만 선택해 신청할 수 있습니다. 선택하지 않은 항목은 장바구니에 그대로 남아 나중에 이어서 신청할 수 있습니다.</li>
+    <li><strong>요청사유 미입력 표시</strong> — 요청사유가 빠진 항목은 <strong>요청사유 미입력</strong>으로 표시됩니다. <strong>입력</strong> 버튼으로 바로 채울 수 있으며, 사유가 없으면 신청되지 않습니다.</li>
+    <li><strong>커스텀 이미지 미리보기</strong> — 직접 편집한 이미지가 담긴 항목은 <span class="badge" style="background:#DCFCE7;color:#15803D">🖼 커스텀 이미지</span> 배지를 클릭하면 크게 확인할 수 있습니다.</li>
   </ul>
 
   <div class="sub-title">신청 상태</div>
   <table>
     <tr><th>상태</th><th>의미</th></tr>
-    <tr><td><span class="badge" style="background:#FEF9C3;color:#854D0E">대기</span></td><td>관리자 검토 중</td></tr>
-    <tr><td><span class="badge" style="background:#DBEAFE;color:#1D4ED8">승인</span></td><td>처리 예정</td></tr>
-    <tr><td><span class="badge" style="background:#DCFCE7;color:#15803D">확인</span></td><td>배송/지급 완료</td></tr>
-    <tr><td><span class="badge" style="background:#FEE2E2;color:#B91C1C">거부</span></td><td>신청 거부</td></tr>
+    <tr><td><span class="badge" style="background:#FEF9C3;color:#854D0E">대기중</span></td><td>관리자 검토 중</td></tr>
+    <tr><td><span class="badge" style="background:#DCFCE7;color:#15803D">승인</span></td><td>전체 승인</td></tr>
+    <tr><td><span class="badge" style="background:#DBEAFE;color:#1D4ED8">부분승인</span></td><td>아이템별로 승인/반려가 나뉨. 상세 화면에서 아이템별 결과와 반려 사유, 관리자 전달사항 확인</td></tr>
+    <tr><td><span class="badge" style="background:#F1F5F9;color:#475569">보류</span></td><td>관리자가 처리를 보류</td></tr>
+    <tr><td><span class="badge" style="background:#FEE2E2;color:#B91C1C">반려</span></td><td>신청 반려 (반려 사유 표시)</td></tr>
   </table>
 </div>
 
 <hr>
 
-<!-- ⑩ 양식 비품 신청 -->
+<!-- ⑩ 운송양식 신청 -->
 <div class="section" id="s10">
-  <div class="section-title">10. 양식 비품 신청</div>
-  <p>지점에서 운송양식 소모품을 본사에 신청할 때 사용합니다.</p>
+  <div class="section-title">10. 운송양식 신청</div>
+  <p>지점에서 운송양식 소모품을 본사에 신청할 때 사용합니다. 메뉴 위치: <strong>신청 → 신청</strong></p>
 
   <div class="sub-title">신청 방법</div>
-  <div class="step"><div class="step-num">1</div><div>좌측 메뉴 <strong>양식 신청</strong> 클릭</div></div>
-  <div class="step"><div class="step-num">2</div><div>양식 종류, 신청 수량, 비고 입력</div></div>
-  <div class="step"><div class="step-num">3</div><div><strong>신청</strong> 버튼 클릭</div></div>
-  <div class="step"><div class="step-num">4</div><div><strong>나의 신청 내역</strong>에서 처리 상황 확인</div></div>
+  <div class="step"><div class="step-num">1</div><div>좌측 메뉴 <strong>신청</strong> 클릭 — 신청 가능한 양식 목록과 우리 지점의 <strong>현재 재고</strong>가 함께 표시됩니다 (재고가 0이면 <strong>0 소진</strong>)</div></div>
+  <div class="step"><div class="step-num">2</div><div>필요한 양식의 수량 입력, 필요하면 비고 입력</div></div>
+  <div class="step"><div class="step-num">3</div><div><strong>신청서 제출</strong> 버튼 클릭</div></div>
+  <div class="step"><div class="step-num">4</div><div><strong>내 신청 현황</strong>에서 처리 상황 확인</div></div>
 
-  <div class="info-box">ℹ 양식 신청도 관리자가 설정한 <strong>신청 기간</strong> 내에만 가능합니다.</div>
+  <div class="info-box">ℹ 운송양식 신청도 관리자가 설정한 <strong>신청 기간</strong> 내에만 가능하며, <strong>신청가능지점</strong>으로 지정된 지점만 신청할 수 있습니다. 관리자가 <strong>신청 숨김</strong>으로 정한 양식은 신청 목록에 나타나지 않습니다.</div>
+
+  <div class="sub-title">신청서 수정</div>
+  <p>아직 처리되지 않은(대기) 신청서는 <strong>내 신청 현황</strong>에서 열어 수량·비고를 고친 뒤 <strong>수정 저장</strong>할 수 있습니다.</p>
+
+  <div class="sub-title">처리 결과</div>
+  <table>
+    <tr><th>상태</th><th>의미</th></tr>
+    <tr><td>대기</td><td>관리자 검토 중</td></tr>
+    <tr><td>승인</td><td>신청 항목 전체 승인</td></tr>
+    <tr><td>부분승인</td><td>항목별로 승인/반려가 나뉨. 신청 항목 목록에서 항목마다 <strong>● 승인 / ● 반려</strong>와 반려 사유 확인</td></tr>
+    <tr><td>반려</td><td>신청 전체 반려 (반려 사유 표시)</td></tr>
+  </table>
 </div>
 
 <hr>
 
-<!-- ⑪ 관리자 기능 -->
+<!-- ⑪ TRS 무전기 관리 -->
 <div class="section" id="s11">
-  <div class="section-title">11. 관리자 기능 <span class="badge badge-admin">관리자 전용</span></div>
+  <div class="section-title">11. TRS 무전기 관리</div>
+  <p>지점별 TRS 무전기의 보유 현황·사용처·통화가능 여부를 관리하고, 운항 편수에 비해 무전기가 충분한지 분석합니다. 메뉴 위치: <strong>장비 → TRS 무전기</strong></p>
+  <div class="info-box">ℹ 이 메뉴는 <strong>관리자</strong>와 <strong>무전기가 1대 이상 등록된 지점 계정</strong>에만 보입니다. 관리자는 전 지점을, 지점 계정은 우리 지점만 봅니다.</div>
+
+  <div class="sub-title">화면 구성</div>
+  <table>
+    <tr><th>구분</th><th>내용</th></tr>
+    <tr><td>상단 카드</td><td>총 보유 · 통화가능 · 점검필요(수리중·고장·분실) · 사용처 미지정 대수. 카드를 누르면 해당 무전기 목록으로 이동하며, 관리자 화면에는 지점별 내역도 함께 표시</td></tr>
+    <tr><td>지점별 현황</td><td>지점 × 사용처(총괄·여객조업사·램프조업사·기타·미지정) 표와 통화가능 대수. 숫자나 지점 이름을 누르면 해당 목록으로 이동</td></tr>
+    <tr><td>무전기 목록</td><td>무전번호·지점·사용처·사용업체/담당·통화가능·상태·단말기종·개통일자·비고. 지점·사용처·상태·통화가능·검색어로 필터</td></tr>
+    <tr><td>적정 수량 분석</td><td>운항 스케줄 기준으로 사용처별 필요 대수와 보유 대수 비교 (아래 설명)</td></tr>
+    <tr><td>변경이력</td><td>무전기 등록·수정·삭제와 적정 수량 기준 변경 기록 (일시·대상·구분·변경내용·처리자)</td></tr>
+  </table>
+
+  <div class="sub-title">목록 정렬 순서</div>
+  <p>무전기 목록은 <strong>총괄 → 여객조업사 → 램프조업사(비고에 BSA가 적힌 무전기 먼저) → 그 밖의 사용처 → 미지정</strong> 순서로, 같은 묶음 안에서는 무전번호 순으로 표시됩니다.</p>
+
+  <div class="sub-title">사용처 · 통화가능 · 상태</div>
+  <ul>
+    <li><strong>사용처</strong>: 총괄(지점 직원) / 여객조업사 / 램프조업사 / 기타. 정하지 않으면 미지정</li>
+    <li><strong>통화가능</strong>: 통화 기능이 있는 무전기인지 여부. 통화가 안 되는 무전기도 고장이 아닙니다</li>
+    <li><strong>상태</strong>: 정상 · 예비 · 수리중 · 고장 · 분실 · 반납</li>
+  </ul>
+
+  <div class="sub-title">등록 · 수정 · 삭제 <span class="badge badge-branch">지점</span> <span class="badge badge-admin">관리자</span></div>
+  <div class="step"><div class="step-num">1</div><div>새 무전기는 우측 상단 <strong>무전기 등록</strong>, 기존 무전기는 목록 오른쪽 ✏ 버튼</div></div>
+  <div class="step"><div class="step-num">2</div><div>무전번호·단말기종·개통일자·사용처·사용업체/담당·상태·통화가능·비고 입력 후 <strong>저장</strong> (삭제는 같은 창의 <strong>삭제</strong>)</div></div>
+  <div class="step"><div class="step-num">3</div><div>여러 대를 한 번에 바꿀 때는 목록에서 체크한 뒤 위에 나타나는 일괄 수정 줄에서 사용처·상태·통화가능·사용업체를 골라 <strong>일괄 적용</strong></div></div>
+  <div class="warn-box">⚠ 지점 계정은 <strong>우리 지점 무전기만</strong> 등록·수정·삭제할 수 있습니다. 다른 지점으로 이관은 본사(관리자)에 요청하세요.</div>
+  <p><strong>엑셀 다운로드</strong> 버튼으로 무전기 관리대장(지점 계정은 우리 지점, 관리자는 전 지점)을 내려받을 수 있습니다.</p>
+
+  <div class="sub-title">적정 수량 분석</div>
+  <p>분석 기간 안의 날짜마다 <strong>가장 바쁜 시간대에 동시에 처리하는 편수</strong>를 구하고, 아래 식으로 사용처별 필요 대수를 계산합니다. 편수가 날마다 다르므로 <strong>기간 중 가장 많이 필요한 날</strong>을 기준으로 판정합니다.</p>
+  <div class="tip-box">💡 <strong>필요 대수 = 고정 항목 합 + Σ(동시 1편당 항목 수량 × 그 시각 동시 처리 편수)</strong> (+ 예비율). 사용처가 정해진 <strong>정상·예비</strong> 무전기만 보유로 셉니다.</div>
+  <table>
+    <tr><th>판정</th><th>의미</th></tr>
+    <tr><td><span class="badge badge-empty">부족</span></td><td>보유 &lt; 필요 (부족 대수 표시)</td></tr>
+    <tr><td><span class="badge badge-ok">적정</span></td><td>보유가 필요 이상, 여유 기준 이내</td></tr>
+    <tr><td><span class="badge" style="background:#DBEAFE;color:#1D4ED8">여유</span></td><td>필요보다 '여유 기준' 대수를 넘게 보유</td></tr>
+  </table>
+  <p>분석표의 지점 줄을 누르면 계산 근거, 날짜별 내역, 가장 바쁜 날의 출발편(피크 시각 처리 중인 편 강조)이 펼쳐집니다.</p>
+
+  <div class="sub-title">기준 설정 (지점별) <span class="badge badge-branch">지점</span> <span class="badge badge-admin">관리자</span></div>
+  <p>분석 탭 아래 <strong>기준 설정</strong>에서 지점마다 필요 무전기 기준을 정합니다. 지점 계정은 우리 지점 기준만 수정할 수 있습니다.</p>
+  <ul>
+    <li><strong>항목 유형</strong>: <strong>고정</strong>(수량 × 1) / <strong>동시 1편당</strong>(수량 × 동시 처리 편수). 여객은 <strong>카운터 동시 1편당</strong>과 <strong>게이트 동시 1편당</strong>으로 나뉩니다</li>
+    <li>항목마다 ✏ <strong>수정</strong>(유형·이름·비고 변경)과 🗑 <strong>삭제</strong>, 수량 칸에서 수량 변경</li>
+    <li><strong>항목 추가</strong>: 구분(총괄/여객/램프) · 유형 · 내용(필수) · 비고 · 수량 입력 후 <strong>추가</strong>. 빼야 하는 수요는 수량을 음수(-1)로</li>
+    <li><strong>처리시간</strong> 6가지: 여객 카운터 / 여객 게이트 / 램프 게이트 × 국내선·국제선 출발 전 몇 분. 이 시간 동안 해당 편을 "처리 중"으로 봅니다 (국내선이 없는 지점은 0분)</li>
+    <li><strong>예비율</strong>(%)과 <strong>여유 기준</strong>(필요보다 몇 대 넘게 많으면 '여유')</li>
+    <li>바꾼 뒤 <strong>[지점] 기준 저장</strong>을 눌러야 반영됩니다. <strong>초기값으로 되돌리기</strong>는 기준 전체를 기본값(대구 TRS 배포안)으로 되돌립니다</li>
+  </ul>
+  <div class="info-box">ℹ 기준을 저장하거나 초기화하면 누가 무엇을 바꿨는지 <strong>변경이력</strong> 탭에 "[지점] 기준"으로 기록됩니다.</div>
+
+  <div class="sub-title">운항 스케줄 반영 <span class="badge badge-admin">관리자</span></div>
+  <div class="step"><div class="step-num">1</div><div>사용 중인 운항 시간표 엑셀(.xlsx, .csv)을 양식 그대로 선택 — 국내선·국제선 시간표 모두 읽습니다</div></div>
+  <div class="step"><div class="step-num">2</div><div>분석할 <strong>기간</strong>(최대 93일) 지정 후 <strong>업로드 · 반영</strong></div></div>
+  <div class="info-box">ℹ 열 이름이 아니라 내용을 보고 편명·운항구간·운항기간·운항요일·출발시각을 찾으며, 기간 안 날짜마다 실제 운항하는 국내 지점 출발편만 반영합니다. 국내선·국제선은 따로 교체되므로 국내선 시간표만 올려도 국제선 스케줄은 유지됩니다. 두 시간표는 같은 기간으로 올려야 날짜별 합계가 정확합니다.</div>
+</div>
+
+<hr>
+
+<!-- ⑫ 관리자 기능 -->
+<div class="section" id="s12">
+  <div class="section-title">12. 관리자 기능 <span class="badge badge-admin">관리자 전용</span></div>
 
   <div class="sub-title">사용자 관리</div>
   <ul>
-    <li>사용자 계정 생성·수정·삭제</li>
-    <li>역할 설정: 관리자(admin) / 지점(branch)</li>
-    <li>지점 배정</li>
-    <li>비밀번호 초기화</li>
+    <li>사용자 계정 생성·삭제 (새 계정은 초기 비밀번호 <kbd>$eastar12</kbd>로 생성)</li>
+    <li>권한 설정: 관리자 / 직원, 소속 지점 배정</li>
+    <li>비밀번호 초기화 (초기 비밀번호로 변경, 다음 로그인 시 변경 안내)</li>
   </ul>
 
   <div class="sub-title">양식 신청 관리</div>
-  <p>지점에서 신청한 양식 비품 신청 건을 확인하고 승인/거부합니다. 미처리 건수는 메뉴 옆 배지로 표시됩니다.</p>
+  <p>지점에서 신청한 운송양식 신청 건을 확인하고 처리합니다. 미처리 건수는 메뉴 옆 배지로 표시됩니다.</p>
+  <ul>
+    <li><strong>승인</strong> / <strong>반려</strong>(반려 사유 입력)</li>
+    <li><strong>부분승인</strong>: 항목별로 승인/반려를 정하고(전체 승인·전체 반려 버튼 제공), 반려 항목에 사유, 지점에 전달사항을 남길 수 있습니다</li>
+    <li><strong>전체 지점 신청 현황</strong>(매트릭스): 양식 × 지점 표로 신청 수량을 한눈에 보고 엑셀로 내려받기. 지점은 김포공항 / 도심공항 / 인천공항 3그룹으로 묶여 표시</li>
+  </ul>
+
+  <div class="sub-title">운송아이템 신청 관리</div>
+  <p>운송아이템 → <strong>신청 내역</strong>에서 지점 신청을 <strong>승인 / 반려 / 부분승인 / 보류</strong> 처리합니다. 부분승인은 아이템별 승인·반려와 반려 사유, 전달사항을 입력합니다. <strong>전체 지점 매트릭스</strong>로 아이템 × 지점 신청 현황을 볼 수 있습니다.</p>
+
+  <div class="sub-title">운송아이템 카탈로그 관리</div>
+  <ul>
+    <li>카탈로그 화면에서 아이템 추가·수정·삭제 (이미지, 아이템명, 카테고리(<strong>기타</strong> 포함), 설명, 정렬 순서)</li>
+    <li><strong>신청 시 노출 항목</strong>: 아이템마다 요청언어·시안 이미지·요청 문구를 신청 팝업에 보일지 선택 (수량·요청사유는 항상 표시)</li>
+    <li><strong>커스텀 요청 필드</strong>: <strong>필드 추가</strong>로 신청 시 추가로 받을 항목을 만들 수 있습니다. 체크박스형(보기 추가) 또는 기재형</li>
+    <li>관리자도 <strong>신청 모드</strong>에서 신청 대상 지점을 골라 대신 담을 수 있습니다</li>
+  </ul>
 
   <div class="sub-title">신청 기간 설정</div>
-  <p>신청 기간 설정 메뉴에는 두 개의 탭이 있습니다:</p>
+  <p>신청 기간 설정 메뉴에는 <strong>운송양식</strong> / <strong>운송아이템</strong> 두 개의 탭이 있습니다. 각 탭에서 기간명, 시작일, 종료일, 활성화 여부를 설정하고 역대 설정 이력을 확인·수정·삭제할 수 있습니다.</p>
   <ul>
-    <li><strong>운송양식 탭</strong>: 양식 비품 신청 기간 설정</li>
-    <li><strong>운송아이템 탭</strong>: 카탈로그 신청 기간 설정</li>
+    <li><strong>신청가능지점</strong>: <strong>전체 지점</strong>을 켜면 모든 지점이 신청할 수 있고, 끄면 체크한 지점만 이번 기간에 신청할 수 있습니다. 이력 표의 <strong>신청대상</strong> 칸에 "전체" 또는 "N개 지점"으로 표시됩니다</li>
+    <li><strong>양식 관리</strong>(운송양식 탭): 양식별 안내 메모를 등록하면 신청 화면에서 양식 옆에 표시됩니다. 양식을 <strong>삭제</strong>하면 <strong>신청 숨김</strong>이 되어 신청 화면에만 나오지 않고(입고·출고·매트릭스에는 그대로), <strong>복원</strong>으로 되돌릴 수 있습니다</li>
   </ul>
-  <p>각 탭에서 기간 제목, 시작일, 종료일, 활성화 여부를 설정합니다. 역대 기간 이력도 확인 가능합니다.</p>
 
-  <div class="sub-title">지점 이메일 설정</div>
-  <p>이전 승인·거부 등 중요 알림 이메일을 받을 지점별 담당자 이메일을 설정합니다.</p>
+  <div class="sub-title">TRS 무전기 (관리자)</div>
+  <p>전 지점의 무전기를 관리하고, 무전기를 다른 지점으로 이관하며, 운항 스케줄을 업로드합니다. 자세한 내용은 <a href="#s11">11. TRS 무전기 관리</a>를 참고하세요.</p>
 
-  <div class="sub-title">접속 로그</div>
+  <div class="sub-title">지점 이메일 관리</div>
+  <p>이전 신청·승인·반려 등 중요 알림 이메일을 받을 지점별 담당자 이메일을 설정합니다.</p>
+
+  <div class="sub-title">접근 로그</div>
   <p>전체 사용자의 로그인·로그아웃 이력을 확인합니다.</p>
-
-  <div class="sub-title">재고현황 지점별 보기</div>
-  <p>관리자 계정에서만 표시되는 <strong>지점별 보기</strong> 탭에서 각 지점의 재고를 아코디언 방식으로 확인합니다.</p>
 </div>
 
 <hr>
 
-<!-- ⑫ 알림 & 메뉴 안내 -->
-<div class="section" id="s12">
-  <div class="section-title">12. 알림 &amp; 메뉴 안내</div>
+<!-- ⑬ 알림 & 메뉴 안내 -->
+<div class="section" id="s13">
+  <div class="section-title">13. 알림 &amp; 메뉴 안내</div>
 
   <div class="sub-title">알림 배지</div>
   <table>
     <tr><th>메뉴</th><th>배지 의미</th></tr>
     <tr><td>지점 간 이전</td><td>승인 대기 중인 이전 신청 건수</td></tr>
-    <tr><td>양식 신청 관리 <span class="badge badge-admin">관리자</span></td><td>미처리 양식 신청 건수</td></tr>
-    <tr><td>신청 내역 (카탈로그) <span class="badge badge-admin">관리자</span></td><td>미처리 카탈로그 신청 건수</td></tr>
+    <tr><td>양식 신청 관리 <span class="badge badge-admin">관리자</span></td><td>미처리 운송양식 신청 건수</td></tr>
+    <tr><td>신청 내역 (운송아이템) <span class="badge badge-admin">관리자</span></td><td>미처리 운송아이템 신청 건수</td></tr>
   </table>
 
   <div class="sub-title">알림 센터</div>
-  <p>상단 우측 🔔 아이콘을 클릭하면 재고 부족·소진 알림, 이전 대기 알림을 확인할 수 있습니다. <strong>모두 읽음</strong> 버튼으로 일괄 처리 가능합니다.</p>
+  <p>상단 우측 🔔 아이콘을 클릭하면 재고 부족·소진 알림, 이전 대기 알림, 신청 알림을 확인할 수 있습니다. <strong>모두 읽음</strong> 버튼으로 일괄 처리 가능합니다.</p>
 
   <div class="sub-title">전체 메뉴 구조</div>
   <div class="menu-tree">
     <div class="section-name">메뉴</div>
     <div class="item">📊 대시보드</div>
-    <div class="item">📦 재고현황</div>
+    <div class="item">📦 재고 현황</div>
     <div class="section-name">처리</div>
     <div class="item">📥 입고</div>
     <div class="item">📤 출고</div>
     <div class="item">🚚 지점 간 이전</div>
-    <div class="item">🕐 나의 이전 신청 (지점 계정)</div>
+    <div class="item">🕐 내 신청 현황 (지점 계정)</div>
     <div class="section-name">분석</div>
-    <div class="item">🧾 거래 내역</div>
-    <div class="item">📈 보고서</div>
-    <div class="item">🔢 수요예측</div>
-    <div class="item">✈ 운항스케줄</div>
-    <div class="section-name">카탈로그</div>
-    <div class="item">📦 카탈로그</div>
-    <div class="item">🛒 신청 장바구니</div>
+    <div class="item">🧾 입출고 이력</div>
+    <div class="item">📈 리포트</div>
+    <div class="item">🔢 분기 신청 추정</div>
+    <div class="item">✈ 운항편수 관리</div>
+    <div class="section-name">운송아이템</div>
+    <div class="item">🗂 운송아이템 카탈로그</div>
     <div class="item">🕐 신청 내역</div>
-    <div class="section-name">양식 비품 신청</div>
-    <div class="item">📄 양식 신청</div>
-    <div class="item">🕐 나의 신청 내역</div>
+    <div class="section-name">신청</div>
+    <div class="item">📄 신청 (운송양식, 지점 계정)</div>
+    <div class="item">🕐 내 신청 현황 (지점 계정)</div>
+    <div class="section-name">장비</div>
+    <div class="item">📻 TRS 무전기 (무전기 등록 지점·관리자)</div>
     <div class="section-name">관리자</div>
     <div class="item admin-only">👥 사용자 관리</div>
     <div class="item admin-only">📋 양식 신청 관리</div>
     <div class="item admin-only">📅 신청 기간 설정</div>
-    <div class="item admin-only">📧 지점 이메일 설정</div>
-    <div class="item admin-only">🛡 접속 로그</div>
+    <div class="item admin-only">📧 지점 이메일 관리</div>
+    <div class="item admin-only">🛡 접근 로그</div>
     <div class="section-name">안내</div>
     <div class="item">📖 매뉴얼</div>
   </div>

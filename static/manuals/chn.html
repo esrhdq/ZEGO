@@ -32,6 +32,7 @@
   .badge-low{background:#FEF3C7;color:#92400E}
   .badge-empty{background:#FEE2E2;color:#B91C1C}
   .badge-admin{background:#d97706;color:#fff}
+  .badge-branch{background:#DBEAFE;color:#1D4ED8}
   .info-box{background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:12px 16px;margin:10px 0;font-size:.84rem;color:#92400E}
   .warn-box{background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;padding:12px 16px;margin:10px 0;font-size:.84rem;color:#B91C1C}
   .tip-box{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:12px 16px;margin:10px 0;font-size:.84rem;color:#15803D}
@@ -44,6 +45,8 @@
   .menu-tree .section-name:first-child{margin-top:0}
   .menu-tree .item{padding:3px 0 3px 14px;color:#3B3836}
   .menu-tree .item.admin-only::after{content:'管理员';background:#d97706;color:#fff;font-size:.65rem;padding:1px 5px;border-radius:10px;margin-left:6px;vertical-align:middle}
+  @page{size:A4;margin:10mm 0}
+  @media print{.toc,.section .sub-title,table,.info-box,.warn-box,.tip-box,.step{break-inside:avoid}.section-title,.sub-title{break-after:avoid}}
 </style>
 </head>
 <body>
@@ -54,8 +57,10 @@
     <div style="font-size:1.6rem;font-weight:900;letter-spacing:.08em">ZEGO</div>
   </div>
   <h1>用户手册</h1>
-  <div class="sub">易斯达航空 物流·备品管理系统 — 全功能指南</div>
-  <div class="meta">适用对象：全部网点工作人员·管理员 &nbsp;|&nbsp; 语言：中文（简体）&nbsp;|&nbsp; 2026年7月版</div>
+  <div class="sub">易斯达航空 物流/备品管理系统 — 全功能指南</div>
+  <div class="meta">
+    适用对象：全体站点负责人·管理员 &nbsp;|&nbsp; 语言：中文（简体） &nbsp;|&nbsp; 2026年12月版
+  </div>
 </div>
 
 <div class="toc">
@@ -67,62 +72,80 @@
     <li><a href="#s4">库存状况</a></li>
     <li><a href="#s5">入库处理</a></li>
     <li><a href="#s6">出库处理</a></li>
-    <li><a href="#s7">网点间调拨</a></li>
-    <li><a href="#s8">交易记录与报表</a></li>
-    <li><a href="#s9">目录（运输物品）申请</a></li>
-    <li><a href="#s10">表单耗材申请</a></li>
-    <li><a href="#s11">管理员功能</a></li>
-    <li><a href="#s12">通知与菜单说明</a></li>
+    <li><a href="#s7">站点间调拨</a></li>
+    <li><a href="#s8">入出库历史与分析</a></li>
+    <li><a href="#s9">运输物品申请</a></li>
+    <li><a href="#s10">运输表单申请</a></li>
+    <li><a href="#s11">TRS对讲机管理</a></li>
+    <li><a href="#s12">管理员功能</a></li>
+    <li><a href="#s13">通知与菜单说明</a></li>
   </ol>
 </div>
 
 <div class="body">
 
+<!-- ① 系统概述 -->
 <div class="section" id="s1">
   <div class="section-title">1. 系统概述</div>
-  <p>ZEGO是一个基于Web的系统，用于<strong>统一管理易斯达航空各网点的运输表单及备品（运输物品）库存</strong>。</p>
+  <p>ZEGO是一个基于Web的系统，用于<strong>统一管理易斯达航空各站点的运输表单、备品（运输物品）库存及TRS对讲机</strong>。国内、国际、货运站点负责人与总部管理员共同使用。</p>
 
   <div class="sub-title">主要功能</div>
   <ul>
-    <li><strong>库存管理</strong> — 入库、出库、网点间调拨，实时库存状况</li>
-    <li><strong>表单耗材申请</strong> — 网点申请耗材，管理员审批</li>
-    <li><strong>目录申请</strong> — X形展架、隔离带等物品在线申请</li>
-    <li><strong>报表与需求预测</strong> — 月度消耗分析，库存枯竭预测</li>
-    <li><strong>多语言支持</strong> — 韩语、英语、日语、简体中文、繁体中文</li>
+    <li><strong>库存管理</strong> — 入库、出库、站点间调拨，实时库存状况</li>
+    <li><strong>运输表单申请</strong> — 站点申请表单耗材，管理员审批（含部分批准）</li>
+    <li><strong>运输物品申请</strong> — X展架、隔离柱等备品在线申请</li>
+    <li><strong>TRS对讲机管理</strong> — 管理各站点对讲机的持有数量、使用方及通话功能，并按航班数分析适当数量</li>
+    <li><strong>报表与季度申请预测</strong> — 月度消耗分析，预测下季度所需数量</li>
+    <li><strong>多语言支持</strong> — 한국어、English、日本語、中文(简体)、中文(繁體)</li>
   </ul>
 
-  <div class="sub-title">管理表单种类</div>
+  <div class="sub-title">运营表单种类</div>
   <table>
     <tr><th>分类</th><th>表单名称</th></tr>
     <tr><td>旅客文件</td><td>乐器免责声明书（DECLARATION OF INDEMNITY, Musical Instrument）</td></tr>
     <tr><td>旅客文件</td><td>监护人声明书（DECLARATION OF PARENT GUARDIAN）</td></tr>
-    <tr><td>货物文件</td><td>枪支交接书（Firearm Handover Form）</td></tr>
-    <tr><td>特种货物</td><td>NOTOC（危险货物通知书）</td></tr>
-    <tr><td>一般备品</td><td>X形展架、隔离带、告示文、登机牌等</td></tr>
+    <tr><td>货运文件</td><td>枪支交接书（Firearm Handover Form）</td></tr>
+    <tr><td>特种货物</td><td>NOTOC（Notification to Captain）</td></tr>
+    <tr><td>行李牌</td><td>PREMIUM / FRAGILE / HEAVY TAG（含SNOOPY国内线用）</td></tr>
+    <tr><td>一般备品</td><td>告示、登机牌等其他表单</td></tr>
+  </table>
+
+  <div class="sub-title">站点分类</div>
+  <table>
+    <tr><th>类型</th><th>标识</th><th>说明</th></tr>
+    <tr><td><span class="badge badge-branch">国内</span></td><td>DOM</td><td>国内线站点（金浦·济州·釜山·清州·大邱等）</td></tr>
+    <tr><td><span class="badge" style="background:#EDE9FE;color:#6D28D9">国际</span></td><td>INTL</td><td>国际线站点</td></tr>
+    <tr><td><span class="badge" style="background:#FEF3C7;color:#92400E">货运</span></td><td>CARGO</td><td>货运专属站点（货运部）</td></tr>
   </table>
 </div>
 
 <hr>
 
+<!-- ② 登录 -->
 <div class="section" id="s2">
   <div class="section-title">2. 登录与密码</div>
 
-  <div class="step"><div class="step-num">1</div><div>在浏览器中打开ZEGO网站</div></div>
-  <div class="step"><div class="step-num">2</div><div>输入账号（工号或指定ID）和密码</div></div>
-  <div class="step"><div class="step-num">3</div><div>点击<strong>登录</strong>按钮</div></div>
+  <div class="sub-title">登录方法</div>
+  <div class="step"><div class="step-num">1</div><div>在浏览器中打开ZEGO网站地址</div></div>
+  <div class="step"><div class="step-num">2</div><div>输入用户名（工号或指定ID）和密码</div></div>
+  <div class="step"><div class="step-num">3</div><div>点击登录按钮</div></div>
 
-  <div class="warn-box">⚠ <strong>初始密码：</strong><kbd>$eastar12</kbd> — 首次登录时必须修改密码。</div>
+  <div class="warn-box">⚠ <strong>初始密码：</strong><kbd>$eastar12</kbd> — 首次登录时必须修改。修改之前，系统会引导至修改密码页面。</div>
 
   <div class="sub-title">修改密码</div>
-  <p>随时点击左侧边栏底部的<strong>🔑 修改密码</strong>进行更改。</p>
-  <div class="info-box">ℹ 密码到期前7天上方将显示警告提示，请及时修改。</div>
+  <p>随时可点击左侧边栏底部的<strong>🔑 修改密码</strong>菜单进行修改。</p>
+  <div class="info-box">ℹ 密码到期前7天起，页面上方会显示警告提示。请在期限内修改。</div>
+
+  <div class="sub-title">自动退出</div>
+  <p>为保障安全，30分钟内无任何操作将自动退出登录。重新登录后，原先使用的语言保持不变。</p>
 
   <div class="sub-title">语言设置</div>
-  <p>点击右上角的语言下拉菜单，即可立即切换语言。</p>
+  <p>在右上角的语言下拉菜单中选择所需语言，即可立即切换。菜单、按钮、提示文字均以所选语言显示；站点名称、表单名称及手动输入的内容（备注等）按原样显示。</p>
 </div>
 
 <hr>
 
+<!-- ③ 仪表盘 -->
 <div class="section" id="s3">
   <div class="section-title">3. 仪表盘</div>
   <p>登录后的第一个页面，可一目了然地掌握当前状况。</p>
@@ -130,246 +153,400 @@
   <div class="sub-title">统计卡片</div>
   <table>
     <tr><th>卡片</th><th>内容</th></tr>
-    <tr><td>运营网点数</td><td>当前注册的全部网点数量</td></tr>
-    <tr><td>表单种类</td><td>管理中的表单品目数量</td></tr>
-    <tr><td>今日交易</td><td>当日入库、出库、调拨件数</td></tr>
-    <tr><td>库存预警</td><td>低于最低标准或已枯竭的品目数</td></tr>
+    <tr><td>运营站点</td><td>当前已登记的全部站点数</td></tr>
+    <tr><td>表单种类</td><td>正在管理的表单品目数</td></tr>
+    <tr><td>今日入出库</td><td>今天处理的入库·出库·调拨件数</td></tr>
+    <tr><td>库存不足提醒</td><td>不足（低于最低基准）或缺货状态的品目数</td></tr>
   </table>
 
-  <div class="sub-title">库存状态</div>
+  <div class="sub-title">库存预警表</div>
+  <p>降至最低基准以下的品目显示在<strong>库存不足警告</strong>表中，数量为0的品目显示在<strong>库存耗尽</strong>表中。相关站点负责人请立即安排入库。</p>
+
+  <div class="sub-title">库存状态显示</div>
   <table>
     <tr><th>颜色</th><th>状态</th><th>含义</th></tr>
-    <tr><td><span class="badge badge-ok">正常</span></td><td>Normal</td><td>超过最低标准，库存充足</td></tr>
-    <tr><td><span class="badge badge-low">不足</span></td><td>Low</td><td>数量&gt;0，低于或等于最低标准</td></tr>
-    <tr><td><span class="badge badge-empty">枯竭</span></td><td>Empty</td><td>数量=0</td></tr>
+    <tr><td><span class="badge badge-ok">正常</span></td><td>Normal</td><td>高于最低基准，库存充足</td></tr>
+    <tr><td><span class="badge badge-low">不足</span></td><td>Low</td><td>数量 &gt; 0，且不高于最低基准</td></tr>
+    <tr><td><span class="badge badge-empty">缺货</span></td><td>Empty</td><td>数量 = 0</td></tr>
   </table>
+
+  <div class="sub-title">出库趋势图（近6个月）</div>
+  <p>以折线图查看最近6个月出库数量的变化。</p>
 </div>
 
 <hr>
 
+<!-- ④ 库存状况 -->
 <div class="section" id="s4">
   <div class="section-title">4. 库存状况</div>
-  <p>点击左侧菜单的<strong>库存状况</strong>，共有4个标签页。</p>
+  <p>点击左侧菜单<strong>库存状况</strong>。页面由多个标签页组成。</p>
 
-  <div class="sub-title">标签1 — 网点详细</div>
+  <div class="sub-title">按站点详情</div>
+  <p>以表格显示所有站点·表单组合的当前库存。</p>
   <ul>
-    <li>以表格显示所有网点·表单的当前库存</li>
-    <li><strong>修改最低标准</strong>：在输入框输入数字后按<kbd>Enter</kbd> — 仅保存该网点</li>
-    <li><strong>Excel下载</strong>：按当前筛选条件下载Excel文件</li>
+    <li><strong>筛选</strong>：可按站点、表单种类缩小查询范围</li>
+    <li><strong>修改最低基准</strong>：在数量旁的输入框中输入数字后按<kbd>Enter</kbd> — 仅保存该站点</li>
+    <li><strong>导出Excel</strong>：按当前筛选条件下载Excel文件</li>
   </ul>
 
-  <div class="sub-title">标签2 — 按网点查看 <span class="badge badge-admin">管理员</span></div>
-  <p>以折叠面板展开各网点，查看该网点内所有表单库存。最低标准可按网点分别设置。</p>
+  <div class="sub-title">按站点查看 <span class="badge badge-admin">管理员</span></div>
+  <p>展开各站点，查看该站点所有表单的库存。站点标题行汇总显示国内/国际/货运类型、持有表单种类数及缺货·不足件数。</p>
 
-  <div class="sub-title">标签3 — 按表单汇总</div>
-  <p>按表单种类查看全部网点合计库存。点击网点数量按钮可弹出各网点详细信息。</p>
+  <div class="sub-title">按表单汇总</div>
+  <p>按表单种类查看全部站点的合计库存。</p>
+  <ul>
+    <li>点击<strong>站点数按钮</strong>，弹出持有该表单的各站点详情</li>
+    <li>显示不足站点数、缺货站点数</li>
+  </ul>
 
-  <div class="sub-title">标签4 — 月度消耗状况</div>
-  <p>查看近6个月各表单出库数量的变化趋势。</p>
+  <div class="sub-title">月度消耗状况</div>
+  <p>查看最近6个月各表单的出库数量趋势。</p>
 
-  <div class="tip-box">💡 <strong>最低标准按网点独立管理。</strong>修改某一网点的最低标准，不会影响其他网点。</div>
+  <div class="tip-box">💡 <strong>最低基准按站点独立管理。</strong>修改某一站点的最低基准，不会影响其他站点。</div>
 </div>
 
 <hr>
 
+<!-- ⑤ 入库处理 -->
 <div class="section" id="s5">
   <div class="section-title">5. 入库处理</div>
-  <p>在从总部或外部收到表单时进行处理。点击左侧菜单<strong>入库</strong>后会显示<strong>单项入库</strong>、<strong>批量入库</strong>两个标签页。</p>
+  <p>从总部或外部收到表单时进行处理。点击左侧菜单<strong>入库</strong>后，会显示<strong>单项入库</strong> / <strong>批量入库</strong>两个标签页。</p>
 
   <div class="sub-title">单项入库</div>
-  <div class="step"><div class="step-num">1</div><div>输入网点（仅管理员可选择，网点账户自动设定）、表单种类、数量、日期、备注</div></div>
+  <div class="step"><div class="step-num">1</div><div>选择站点（仅管理员，站点账户自动设定），输入表单种类、数量、日期、备注</div></div>
   <div class="step"><div class="step-num">2</div><div>点击<strong>入库登记</strong>按钮</div></div>
 
   <div class="sub-title">批量入库</div>
   <p>勾选多个表单，一次性完成入库处理。</p>
-  <div class="step"><div class="step-num">1</div><div>管理员可在上方网点选择下拉菜单中选择要查看的网点（网点账户自动显示本网点）</div></div>
+  <div class="step"><div class="step-num">1</div><div>管理员在上方站点选择下拉菜单中选择要查看的站点（站点账户自动显示本站点）</div></div>
   <div class="step"><div class="step-num">2</div><div>勾选要入库的表单，输入各项目的<strong>入库数量</strong>·备注</div></div>
-  <div class="step"><div class="step-num">3</div><div>选择入库日期后点击<strong>处理选中项</strong></div></div>
-  <div class="info-box">ℹ 入库后若仍低于最低标准，系统将自动生成警报通知。</div>
+  <div class="step"><div class="step-num">3</div><div>选择入库日期后，点击<strong>处理选中项</strong>按钮</div></div>
+
+  <div class="info-box">ℹ 入库后该站点库存仍低于最低基准时，系统会自动生成通知。</div>
 </div>
 
 <hr>
 
+<!-- ⑥ 出库处理 -->
 <div class="section" id="s6">
   <div class="section-title">6. 出库处理</div>
-  <p>在实际使用表单或送往外部时进行处理。点击左侧菜单<strong>出库</strong>后会显示<strong>单项出库</strong>、<strong>批量出库</strong>两个标签页。</p>
+  <p>实际使用表单或送往外部时进行处理。点击左侧菜单<strong>出库</strong>后，会显示<strong>单项出库</strong> / <strong>批量出库</strong>两个标签页。</p>
 
   <div class="sub-title">单项出库</div>
-  <div class="step"><div class="step-num">1</div><div>输入网点、表单种类、数量、日期、备注</div></div>
+  <div class="step"><div class="step-num">1</div><div>输入站点、表单种类、数量、日期、备注</div></div>
   <div class="step"><div class="step-num">2</div><div>点击<strong>出库登记</strong>按钮</div></div>
-  <div class="warn-box">⚠ 出库数量不能超过当前库存。出库后若库存降至最低标准以下，将自动发送通知。</div>
+
+  <div class="warn-box">⚠ 出库数量不能超过当前库存。出库后库存降至最低基准以下时，将自动发送通知。</div>
 
   <div class="sub-title">批量出库</div>
-  <p>勾选多个表单，一次性完成出库处理。</p>
-  <div class="step"><div class="step-num">1</div><div>管理员可在上方网点选择下拉菜单中选择要查看的网点（网点账户自动显示本网点）</div></div>
-  <div class="step"><div class="step-num">2</div><div>勾选要出库的表单，输入各项目的<strong>出库数量</strong>·备注（0则跳过）</div></div>
-  <div class="step"><div class="step-num">3</div><div>选择出库期间（月）后点击<strong>处理选中项</strong></div></div>
+  <p>一次出库多个表单时使用。</p>
+  <div class="step"><div class="step-num">1</div><div>管理员在上方站点选择下拉菜单中选择要查看的站点（站点账户自动显示本站点）</div></div>
+  <div class="step"><div class="step-num">2</div><div>勾选要出库的表单，输入各项目的<strong>出库数量</strong>·备注（为0则跳过）</div></div>
+  <div class="step"><div class="step-num">3</div><div>选择出库期间（月）后，点击<strong>处理选中项</strong>按钮</div></div>
   <div class="tip-box">💡 一次操作即可同时处理多个表单的出库，节省时间。</div>
 
-  <div class="sub-title">出库取消</div>
-  <p>如果出库处理有误，可以取消，库存将自动恢复。</p>
-  <div class="step"><div class="step-num">1</div><div>点击左侧菜单<strong>交易记录</strong></div></div>
-  <div class="step"><div class="step-num">2</div><div>点击要取消的出库记录旁的<strong>撤销(↩)按钮</strong></div></div>
+  <div class="sub-title">取消出库</div>
+  <p>取消处理有误的出库记录后，库存会自动恢复。</p>
+  <div class="step"><div class="step-num">1</div><div>点击左侧菜单<strong>入出库历史</strong></div></div>
+  <div class="step"><div class="step-num">2</div><div>点击要取消的出库记录的<strong>取消出库（↩）按钮</strong></div></div>
   <div class="step"><div class="step-num">3</div><div>在确认弹窗中点击<strong>确认取消</strong> → 库存立即恢复</div></div>
-  <div class="info-box">ℹ 已取消的记录将以灰色+删除线+"已取消"徽标显示，无法再次取消或编辑。仅处理出库的网点或管理员可操作。</div>
+  <div class="info-box">ℹ 已取消的出库记录会显示<strong>已取消</strong>标记及取消人，不能再次取消或修改。仅本站点或管理员可以取消。</div>
 </div>
 
 <hr>
 
+<!-- ⑦ 站点间调拨 -->
 <div class="section" id="s7">
-  <div class="section-title">7. 网点间调拨</div>
-  <p>当本网点库存不足时，向有余量的网点发起调拨请求时使用。</p>
+  <div class="section-title">7. 站点间调拨</div>
+  <p>库存不足的站点向有余量的站点申请调拨时使用。</p>
 
-  <div class="sub-title">申请调拨（网点账户）</div>
-  <div class="step"><div class="step-num">1</div><div>点击左侧菜单<strong>网点间调拨</strong></div></div>
-  <div class="step"><div class="step-num">2</div><div>选择目标网点、表单、数量、日期</div></div>
-  <div class="step"><div class="step-num">3</div><div>点击<strong>申请调拨</strong> → 状态变为"待审批"</div></div>
+  <div class="sub-title">调拨申请（站点账户）</div>
+  <div class="step"><div class="step-num">1</div><div>点击左侧菜单<strong>站点间调拨</strong></div></div>
+  <div class="step"><div class="step-num">2</div><div>输入出发站点（自动）、到达站点、表单、数量、日期</div></div>
+  <div class="step"><div class="step-num">3</div><div>点击<strong>提交申请</strong>按钮 → 进入待审状态</div></div>
 
-  <div class="info-box">ℹ 接收调拨申请的网点将收到邮件通知。请登录ZEGO网站进行处理。处理完成后，发起申请的网点将收到处理结果的邮件通知。</div>
+  <div class="info-box">ℹ 收到调拨申请的站点会收到邮件通知。请登录ZEGO网站进行处理。处理完成后，发起申请的站点会收到处理结果的邮件通知。</div>
+
+  <div class="sub-title">确认调拨 <span class="badge badge-branch">站点</span></div>
+  <p>已批准的调拨需由接收站点点击<strong>确认收货</strong>，库存才会最终更新。</p>
 
   <div class="sub-title">调拨状态流程</div>
   <table>
     <tr><th>状态</th><th>含义</th></tr>
-    <tr><td>待审批（Pending）</td><td>等待管理员审批</td></tr>
-    <tr><td>已审批（Approved）</td><td>管理员已审批，等待接收网点确认</td></tr>
-    <tr><td>已确认（Confirmed）</td><td>调拨完成，库存已更新</td></tr>
-    <tr><td>已拒绝（Rejected）</td><td>管理员拒绝</td></tr>
+    <tr><td>待审（Pending）</td><td>尚未批准</td></tr>
+    <tr><td>已批准（Approved）</td><td>已批准，等待接收站点确认</td></tr>
+    <tr><td>已完成（Confirmed）</td><td>调拨完成，库存已更新</td></tr>
+    <tr><td>已拒绝（Rejected）</td><td>申请被拒绝</td></tr>
+  </table>
+
+  <div class="sub-title">我的申请</div>
+  <p>站点账户可在操作菜单的<strong>我的申请</strong>中查看本站点的调拨记录。</p>
+</div>
+
+<hr>
+
+<!-- ⑧ 入出库历史与分析 -->
+<div class="section" id="s8">
+  <div class="section-title">8. 入出库历史与分析</div>
+
+  <div class="sub-title">入出库历史</div>
+  <p>查询所有入库·出库·调拨记录。可按站点、表单、交易类型、期间筛选，取消出库也在此页面操作。</p>
+
+  <div class="sub-title">报表</div>
+  <p>通过多种统计图表分析库存状况。</p>
+  <ul>
+    <li>各站点库存状况（正常/不足/缺货比例）</li>
+    <li>月度入库·出库对比</li>
+    <li>出库量排名靠前的表单</li>
+    <li>各站点库存数量图表</li>
+  </ul>
+
+  <div class="sub-title">季度申请预测</div>
+  <p>根据过去的出库规律和航班数，预测下季度所需的表单数量。可用于季度末的申请准备。结果可导出为Excel。</p>
+
+  <div class="sub-title">航班数管理</div>
+  <p>查询和管理各站点的航班数，作为季度申请预测的计算依据。</p>
+</div>
+
+<hr>
+
+<!-- ⑨ 运输物品申请 -->
+<div class="section" id="s9">
+  <div class="section-title">9. 运输物品申请</div>
+  <p>在线申请X展架、隔离柱、指示牌·印章等运输备品。菜单位置：<strong>运输物品 → 运输物品目录</strong></p>
+
+  <div class="sub-title">申请方法</div>
+  <div class="step"><div class="step-num">1</div><div>点击<strong>运输物品目录</strong>页面上方的<strong>申请模式</strong>按钮</div></div>
+  <div class="step"><div class="step-num">2</div><div>点击所需物品，弹出申请窗口。输入<strong>数量</strong>和<strong>申请事由</strong>，并根据物品填写显示的项目（申请语言·设计稿图片·申请文字·附加项目），然后加入购物车</div></div>
+  <div class="step"><div class="step-num">3</div><div>点击上方<strong>购物车</strong>按钮确认已加入的物品，勾选要申请的项目后点击<strong>提交所选</strong>（总体需求·期望交货日期请填写在下方栏中）</div></div>
+  <div class="step"><div class="step-num">4</div><div>在<strong>运输物品 → 申请记录</strong>中查看处理结果</div></div>
+
+  <div class="info-box">ℹ 运输物品申请仅可在管理员设置的<strong>申请期间</strong>内进行。即使申请期间已开启，若管理员将<strong>可申请站点</strong>限定为部分站点，非对象站点会显示“本次申请期间不包含本站点”的提示，无法申请。</div>
+
+  <div class="sub-title">申请弹窗填写项目</div>
+  <table>
+    <tr><th>项目</th><th>说明</th></tr>
+    <tr><td>数量</td><td>始终显示 · 必填</td></tr>
+    <tr><td>申请事由</td><td>始终显示 · <strong>所有物品必填</strong></td></tr>
+    <tr><td>申请语言</td><td>X展架·隔离柱等制作类物品显示 · 显示时必填（从韩/英、韩/中（简体）、韩/日、韩/中（繁体）中选择）</td></tr>
+    <tr><td>设计稿图片 · 申请文字</td><td>视物品而定 · 选填</td></tr>
+    <tr><td>附加项目</td><td>管理员按物品设定的项目（例：入口/出口选择）。分为复选框和填写式，显示时必填</td></tr>
+  </table>
+
+  <div class="sub-title">在购物车中确认 · 调整</div>
+  <ul>
+    <li><strong>部分选择申请</strong> — 可通过购物车中各项目前的复选框只选择部分项目提交。未选择的项目会留在购物车中，之后可继续申请。</li>
+    <li><strong>未填写申请事由提示</strong> — 缺少申请事由的项目会显示<strong>未填写申请事由</strong>。可点击<strong>填写</strong>按钮直接补填，未填写事由则无法提交。</li>
+    <li><strong>定制图片预览</strong> — 含有自行编辑图片的项目，点击<span class="badge" style="background:#DCFCE7;color:#15803D">🖼 定制图片</span>标签即可放大查看。</li>
+  </ul>
+
+  <div class="sub-title">申请状态</div>
+  <table>
+    <tr><th>状态</th><th>含义</th></tr>
+    <tr><td><span class="badge" style="background:#FEF9C3;color:#854D0E">待处理</span></td><td>管理员审核中</td></tr>
+    <tr><td><span class="badge" style="background:#DCFCE7;color:#15803D">已批准</span></td><td>全部批准</td></tr>
+    <tr><td><span class="badge" style="background:#DBEAFE;color:#1D4ED8">部分批准</span></td><td>按物品分别批准/拒绝。在详情页面查看各物品的结果、拒绝原因及管理员的传达事项</td></tr>
+    <tr><td><span class="badge" style="background:#F1F5F9;color:#475569">暂缓</span></td><td>管理员暂缓处理</td></tr>
+    <tr><td><span class="badge" style="background:#FEE2E2;color:#B91C1C">已拒绝</span></td><td>申请被拒绝（显示拒绝原因）</td></tr>
   </table>
 </div>
 
 <hr>
 
-<div class="section" id="s8">
-  <div class="section-title">8. 交易记录与报表</div>
-
-  <div class="sub-title">交易记录</div>
-  <p>查询所有入库、出库、调拨记录。可按网点、表单、交易类型、日期范围筛选。</p>
-
-  <div class="sub-title">报表</div>
-  <ul>
-    <li>各网点库存状况（正常/不足/枯竭比例）</li>
-    <li>月度入库与出库对比</li>
-    <li>表单别出库排名</li>
-    <li>各网点库存数量图表</li>
-  </ul>
-
-  <div class="sub-title">需求预测</div>
-  <p>分析历史出库规律，计算未来库存枯竭预计日期。</p>
-
-  <div class="sub-title">航班时刻</div>
-  <p>查看易斯达航空航班时刻表，辅助备品准备计划。</p>
-</div>
-
-<hr>
-
-<div class="section" id="s9">
-  <div class="section-title">9. 目录（运输物品）申请</div>
-  <div class="step"><div class="step-num">1</div><div>点击左侧菜单<strong>目录</strong></div></div>
-  <div class="step"><div class="step-num">2</div><div>输入各物品数量后点击<strong>加入购物车</strong></div></div>
-  <div class="step"><div class="step-num">3</div><div>在<strong>申请购物车</strong>中确认后点击<strong>完成申请</strong></div></div>
-  <div class="step"><div class="step-num">4</div><div>在<strong>申请记录</strong>中查看进度</div></div>
-  <div class="info-box">ℹ 目录申请仅在管理员设置的<strong>申请期间</strong>内可进行。</div>
-
-  <div class="sub-title">在购物车中确认．调整</div>
-  <ul>
-    <li><strong>部分选择申请</strong> — 可用购物车内各项目前的复选框，只选择部分项目提交申请。取消勾选的项目会留在购物车中，之后可以继续申请。</li>
-    <li><strong>必填申请原因</strong> — X-Banner、立牌等定制项目，必须填写申请原因才能加入购物车。</li>
-    <li><strong>自定义图片预览</strong> — 含有已编辑自定义图片的项目会显示"自定义图片"标签，点击即可放大确认。</li>
-  </ul>
-</div>
-
-<hr>
-
+<!-- ⑩ 运输表单申请 -->
 <div class="section" id="s10">
-  <div class="section-title">10. 表单耗材申请</div>
-  <div class="step"><div class="step-num">1</div><div>点击左侧菜单<strong>表单申请</strong></div></div>
-  <div class="step"><div class="step-num">2</div><div>选择表单种类，输入申请数量和备注</div></div>
-  <div class="step"><div class="step-num">3</div><div>点击<strong>申请</strong>按钮</div></div>
-  <div class="step"><div class="step-num">4</div><div>在<strong>我的申请记录</strong>中查看处理状况</div></div>
-  <div class="info-box">ℹ 表单申请同样仅在管理员设置的<strong>申请期间</strong>内可进行。</div>
+  <div class="section-title">10. 运输表单申请</div>
+  <p>站点向总部申请运输表单耗材时使用。菜单位置：<strong>运输表单申请 → 申请表单</strong></p>
+
+  <div class="sub-title">申请方法</div>
+  <div class="step"><div class="step-num">1</div><div>点击左侧菜单<strong>申请表单</strong> — 页面同时显示可申请的表单列表和本站点的<strong>当前库存</strong>（库存为0时显示<strong>0 缺货</strong>）</div></div>
+  <div class="step"><div class="step-num">2</div><div>输入所需表单的数量，必要时填写备注</div></div>
+  <div class="step"><div class="step-num">3</div><div>点击<strong>提交申请</strong>按钮</div></div>
+  <div class="step"><div class="step-num">4</div><div>在<strong>我的申请状况</strong>中查看处理进度</div></div>
+
+  <div class="info-box">ℹ 运输表单申请同样仅可在管理员设置的<strong>申请期间</strong>内进行，且仅限被指定为<strong>可申请站点</strong>的站点申请。被管理员设为<strong>申请中隐藏</strong>的表单不会出现在申请列表中。</div>
+
+  <div class="sub-title">修改申请单</div>
+  <p>尚未处理（待处理）的申请单，可在<strong>我的申请状况</strong>中打开，修改数量·备注后点击<strong>保存修改</strong>。</p>
+
+  <div class="sub-title">处理结果</div>
+  <table>
+    <tr><th>状态</th><th>含义</th></tr>
+    <tr><td>待处理</td><td>管理员审核中</td></tr>
+    <tr><td>已批准</td><td>申请项目全部批准</td></tr>
+    <tr><td>部分批准</td><td>按项目分别批准/拒绝。在申请品目列表中查看各项目的<strong>● 批准 / ● 拒绝</strong>及拒绝原因</td></tr>
+    <tr><td>已拒绝</td><td>申请全部被拒绝（显示拒绝原因）</td></tr>
+  </table>
 </div>
 
 <hr>
 
+<!-- ⑪ TRS对讲机管理 -->
 <div class="section" id="s11">
-  <div class="section-title">11. 管理员功能 <span class="badge badge-admin">仅管理员</span></div>
+  <div class="section-title">11. TRS对讲机管理</div>
+  <p>管理各站点TRS对讲机的持有状况、使用方及是否可通话，并分析对讲机数量相对于航班数是否充足。菜单位置：<strong>设备 → TRS对讲机</strong></p>
+  <div class="info-box">ℹ 此菜单仅对<strong>管理员</strong>和<strong>已登记1台以上对讲机的站点账户</strong>显示。管理员可查看全部站点，站点账户仅可查看本站点。</div>
+
+  <div class="sub-title">页面构成</div>
+  <table>
+    <tr><th>类型</th><th>内容</th></tr>
+    <tr><td>上方卡片</td><td>总持有 · 可通话 · 需检查（维修中·故障·丢失） · 使用方未指定台数。点击卡片跳转到相应对讲机列表，管理员页面同时显示各站点明细</td></tr>
+    <tr><td>站点现况</td><td>站点 × 使用方（总括·旅客地勤公司·机坪地勤公司·其他·未指定）表及可通话台数。点击数字或站点名称跳转到相应列表</td></tr>
+    <tr><td>对讲机列表</td><td>对讲机号·站点·使用方·使用公司/负责人·可通话·状态·机型·开通日期·备注。可按站点·使用方·状态·可通话·关键词筛选</td></tr>
+    <tr><td>适当数量分析</td><td>以航班时刻为准，比较各使用方的所需台数与持有台数（见下文说明）</td></tr>
+    <tr><td>变更记录</td><td>对讲机登记·修改·删除及适当数量标准变更的记录（时间·对象·类别·变更内容·处理人）</td></tr>
+  </table>
+
+  <div class="sub-title">列表排序</div>
+  <p>对讲机列表按<strong>总括 → 旅客地勤公司 → 机坪地勤公司（备注中写有BSA的对讲机优先） → 其他使用方 → 未指定</strong>的顺序显示，同一组内按对讲机号排序。</p>
+
+  <div class="sub-title">使用方 · 可通话 · 状态</div>
+  <ul>
+    <li><strong>使用方</strong>：总括（站点员工） / 旅客地勤公司 / 机坪地勤公司 / 其他。未设定则为未指定</li>
+    <li><strong>可通话</strong>：是否为具备通话功能的对讲机。不能通话的对讲机并非故障</li>
+    <li><strong>状态</strong>：正常 · 备用 · 维修中 · 故障 · 丢失 · 已归还</li>
+  </ul>
+
+  <div class="sub-title">登记 · 修改 · 删除 <span class="badge badge-branch">站点</span> <span class="badge badge-admin">管理员</span></div>
+  <div class="step"><div class="step-num">1</div><div>新对讲机点击右上角<strong>登记对讲机</strong>，已有对讲机点击列表右侧的✏按钮</div></div>
+  <div class="step"><div class="step-num">2</div><div>输入对讲机号·机型·开通日期·使用方·使用公司/负责人·状态·可通话·备注后点击<strong>保存</strong>（删除请点击同一窗口中的<strong>删除</strong>）</div></div>
+  <div class="step"><div class="step-num">3</div><div>一次修改多台时，在列表中勾选后，在上方出现的批量修改栏中选择使用方·状态·可通话·使用公司，然后点击<strong>批量应用</strong></div></div>
+  <div class="warn-box">⚠ 站点账户<strong>仅可登记·修改·删除本站点的对讲机</strong>。如需转移至其他站点，请向总部（管理员）申请。</div>
+  <p>点击<strong>下载Excel</strong>按钮可下载对讲机台账（站点账户为本站点，管理员为全部站点）。</p>
+
+  <div class="sub-title">适当数量分析</div>
+  <p>针对分析期间内的每一天，求出<strong>最繁忙时段同时处理的航班数</strong>，并按下式计算各使用方的所需台数。由于每天的航班数不同，以<strong>期间内需求最多的一天</strong>为准进行判定。</p>
+  <div class="tip-box">💡 <strong>所需台数 = 固定项目合计 + Σ（每同时1班项目数量 × 该时刻同时处理的航班数）</strong>（+ 备用率）。仅将已设定使用方的<strong>正常·备用</strong>对讲机计为持有。</div>
+  <table>
+    <tr><th>判定</th><th>含义</th></tr>
+    <tr><td><span class="badge badge-empty">不足</span></td><td>持有 &lt; 所需（显示缺少台数）</td></tr>
+    <tr><td><span class="badge badge-ok">适当</span></td><td>持有不少于所需，且在富余标准以内</td></tr>
+    <tr><td><span class="badge" style="background:#DBEAFE;color:#1D4ED8">富余</span></td><td>持有台数超出所需的“富余标准”台数</td></tr>
+  </table>
+  <p>点击分析表中的站点行，可展开计算依据、每日明细及最繁忙日的出发航班（突出显示高峰时刻正在处理的航班）。</p>
+
+  <div class="sub-title">标准设置（按站点） <span class="badge badge-branch">站点</span> <span class="badge badge-admin">管理员</span></div>
+  <p>在分析标签页下方的<strong>标准设置</strong>中，为每个站点设定所需对讲机标准。站点账户仅可修改本站点的标准。</p>
+  <ul>
+    <li><strong>项目类型</strong>：<strong>固定</strong>（数量 × 1） / <strong>每同时1班</strong>（数量 × 同时处理的航班数）。旅客分为<strong>柜台每同时1班</strong>和<strong>登机口每同时1班</strong></li>
+    <li>每个项目可点击✏<strong>修改</strong>（更改类型·名称·备注）和🗑<strong>删除</strong>，在数量栏中修改数量</li>
+    <li><strong>添加项目</strong>：输入类别（总括/旅客/机坪）·类型·内容（必填）·备注·数量后点击<strong>添加</strong>。需扣除的需求请将数量填为负数（-1）</li>
+    <li><strong>处理时间</strong>共6项：旅客柜台 / 旅客登机口 / 机坪登机口 × 国内线·国际线起飞前若干分钟。在此时间内视该航班为“处理中”（无国内线的站点为0分钟）</li>
+    <li><strong>备用率</strong>（%）和<strong>富余标准</strong>（比所需多几台以上视为“富余”）</li>
+    <li>修改后须点击<strong>保存[站点]标准</strong>才会生效。<strong>恢复默认值</strong>会将全部标准恢复为默认值（大邱TRS分配方案）</li>
+  </ul>
+  <div class="info-box">ℹ 保存或重置标准时，谁修改了什么会以“[站点]标准”记录在<strong>变更记录</strong>标签页中。</div>
+
+  <div class="sub-title">上传航班时刻 <span class="badge badge-admin">管理员</span></div>
+  <div class="step"><div class="step-num">1</div><div>直接选择正在使用的航班时刻表Excel（.xlsx、.csv），无需修改格式 — 国内线·国际线时刻表均可读取</div></div>
+  <div class="step"><div class="step-num">2</div><div>指定要分析的<strong>期间</strong>（最多93天）后点击<strong>上传·反映</strong></div></div>
+  <div class="info-box">ℹ 系统根据内容而非列名识别航班号·航段·运营期间·运营星期·起飞时刻，并只反映期间内每天实际运营的国内站点出发航班。国内线与国际线分别替换，因此只上传国内线时刻表时，国际线时刻仍会保留。两份时刻表需按相同期间上传，每日合计才准确。</div>
+</div>
+
+<hr>
+
+<!-- ⑫ 管理员功能 -->
+<div class="section" id="s12">
+  <div class="section-title">12. 管理员功能 <span class="badge badge-admin">仅限管理员</span></div>
 
   <div class="sub-title">用户管理</div>
   <ul>
-    <li>创建、编辑、删除用户账户</li>
-    <li>设置角色：管理员 / 网点</li>
-    <li>分配网点，重置密码</li>
+    <li>创建·删除用户账户（新账户以初始密码<kbd>$eastar12</kbd>创建）</li>
+    <li>权限设置：管理员 / 员工，分配所属站点</li>
+    <li>重置密码（改为初始密码，下次登录时提示修改）</li>
   </ul>
 
   <div class="sub-title">表单申请管理</div>
-  <p>查看并审批或拒绝网点提交的表单耗材申请。菜单旁的徽章显示未处理件数。</p>
-
-  <div class="sub-title">申请期间设置</div>
-  <p>申请期间设置菜单有两个标签：</p>
+  <p>查看并处理站点提交的运输表单申请。未处理件数以菜单旁的徽章显示。</p>
   <ul>
-    <li><strong>运输表单标签</strong>：设置表单耗材申请期间</li>
-    <li><strong>运输物品标签</strong>：设置目录申请期间</li>
+    <li><strong>批准</strong> / <strong>拒绝</strong>（输入拒绝原因）</li>
+    <li><strong>部分批准</strong>：按项目决定批准/拒绝（提供全部批准·全部拒绝按钮），可为拒绝项目填写原因，并给站点留言</li>
+    <li><strong>全部站点申请状况</strong>（矩阵）：以表单 × 站点表格一览申请数量并导出Excel。站点按金浦机场 / 城市候机楼 / 仁川机场3个组显示</li>
   </ul>
 
-  <div class="sub-title">网点邮件设置</div>
-  <p>设置各网点接收调拨审批通知等重要邮件的联系人邮箱。</p>
+  <div class="sub-title">运输物品申请管理</div>
+  <p>在运输物品 → <strong>申请记录</strong>中，对站点申请进行<strong>批准 / 拒绝 / 部分批准 / 暂缓</strong>处理。部分批准时，按物品输入批准·拒绝、拒绝原因及传达事项。通过<strong>全部站点矩阵</strong>可查看物品 × 站点的申请状况。</p>
+
+  <div class="sub-title">运输物品目录管理</div>
+  <ul>
+    <li>在目录页面添加·修改·删除物品（图片、物品名称、类别（含<strong>其他</strong>）、说明、排序）</li>
+    <li><strong>申请时显示的项目</strong>：为每个物品选择是否在申请弹窗中显示申请语言·设计稿图片·申请文字（数量·申请事由始终显示）</li>
+    <li><strong>自定义申请字段</strong>：通过<strong>添加字段</strong>创建申请时需额外填写的项目。分为复选框（添加选项）或填写式</li>
+    <li>管理员也可在<strong>申请模式</strong>中选择申请站点，代为加入购物车</li>
+  </ul>
+
+  <div class="sub-title">申请期间设置</div>
+  <p>申请期间设置菜单有<strong>运输表单</strong> / <strong>运输物品</strong>两个标签页。可在各标签页中设置期间名称、开始日期、结束日期及是否启用，并查看·修改·删除历史设置记录。</p>
+  <ul>
+    <li><strong>可申请站点</strong>：开启<strong>全部站点</strong>则所有站点均可申请；关闭则仅勾选的站点可在本期间申请。历史记录表的<strong>申请对象</strong>栏中显示“全部”或“N个站点”</li>
+    <li><strong>表单管理</strong>（运输表单标签页）：登记各表单的说明备注后，会显示在申请页面的表单旁。<strong>删除</strong>表单后将变为<strong>申请中隐藏</strong>，仅不在申请页面显示（入库·出库·矩阵中仍保留），可通过<strong>恢复</strong>还原</li>
+  </ul>
+
+  <div class="sub-title">TRS对讲机（管理员）</div>
+  <p>管理全部站点的对讲机，将对讲机转移至其他站点，并上传航班时刻。详情请参阅<a href="#s11">11. TRS对讲机管理</a>。</p>
+
+  <div class="sub-title">站点邮件管理</div>
+  <p>设置各站点接收调拨申请·批准·拒绝等重要通知邮件的负责人邮箱。</p>
 
   <div class="sub-title">访问日志</div>
-  <p>查看所有用户的登录和退出记录。</p>
+  <p>查看所有用户的登录·退出记录。</p>
 </div>
 
 <hr>
 
-<div class="section" id="s12">
-  <div class="section-title">12. 通知与菜单说明</div>
+<!-- ⑬ 通知与菜单说明 -->
+<div class="section" id="s13">
+  <div class="section-title">13. 通知与菜单说明</div>
 
   <div class="sub-title">通知徽章</div>
   <table>
     <tr><th>菜单</th><th>徽章含义</th></tr>
-    <tr><td>网点间调拨</td><td>待审批的调拨申请件数</td></tr>
-    <tr><td>表单申请管理 <span class="badge badge-admin">管理员</span></td><td>未处理的表单申请件数</td></tr>
-    <tr><td>申请记录（目录）<span class="badge badge-admin">管理员</span></td><td>未处理的目录申请件数</td></tr>
+    <tr><td>站点间调拨</td><td>待审批的调拨申请件数</td></tr>
+    <tr><td>表单申请管理 <span class="badge badge-admin">管理员</span></td><td>未处理的运输表单申请件数</td></tr>
+    <tr><td>申请记录（运输物品） <span class="badge badge-admin">管理员</span></td><td>未处理的运输物品申请件数</td></tr>
   </table>
 
   <div class="sub-title">通知中心</div>
-  <p>点击右上角🔔图标查看库存不足/枯竭警报及调拨待处理通知。</p>
+  <p>点击右上角🔔图标，可查看库存不足·缺货通知、调拨待处理通知及申请通知。点击<strong>全部已读</strong>按钮可一次性处理。</p>
 
+  <div class="sub-title">完整菜单结构</div>
   <div class="menu-tree">
     <div class="section-name">菜单</div>
     <div class="item">📊 仪表盘</div>
     <div class="item">📦 库存状况</div>
-    <div class="section-name">处理</div>
+    <div class="section-name">操作</div>
     <div class="item">📥 入库</div>
     <div class="item">📤 出库</div>
-    <div class="item">🚚 网点间调拨</div>
-    <div class="item">🕐 我的调拨申请</div>
+    <div class="item">🚚 站点间调拨</div>
+    <div class="item">🕐 我的申请（站点账户）</div>
     <div class="section-name">分析</div>
-    <div class="item">🧾 交易记录</div>
+    <div class="item">🧾 入出库历史</div>
     <div class="item">📈 报表</div>
-    <div class="item">🔢 需求预测</div>
-    <div class="item">✈ 航班时刻</div>
-    <div class="section-name">目录</div>
-    <div class="item">📦 目录</div>
-    <div class="item">🛒 申请购物车</div>
+    <div class="item">🔢 季度申请预测</div>
+    <div class="item">✈ 航班数管理</div>
+    <div class="section-name">运输物品</div>
+    <div class="item">🗂 运输物品目录</div>
     <div class="item">🕐 申请记录</div>
-    <div class="section-name">表单耗材申请</div>
-    <div class="item">📄 表单申请</div>
-    <div class="item">🕐 我的申请记录</div>
+    <div class="section-name">运输表单申请</div>
+    <div class="item">📄 申请表单（运输表单，站点账户）</div>
+    <div class="item">🕐 我的申请状况（站点账户）</div>
+    <div class="section-name">设备</div>
+    <div class="item">📻 TRS对讲机（已登记对讲机的站点·管理员）</div>
     <div class="section-name">管理员</div>
     <div class="item admin-only">👥 用户管理</div>
     <div class="item admin-only">📋 表单申请管理</div>
     <div class="item admin-only">📅 申请期间设置</div>
-    <div class="item admin-only">📧 网点邮件设置</div>
+    <div class="item admin-only">📧 站点邮件管理</div>
     <div class="item admin-only">🛡 访问日志</div>
     <div class="section-name">指南</div>
-    <div class="item">📖 用户手册</div>
+    <div class="item">📖 手册</div>
   </div>
 
-  <div style="margin-top:28px;padding:16px;background:#FFFBEB;border-radius:8px;font-size:.82rem;color:#92400E;text-align:center">
+  <div style="margin-top:28px;padding:16px;background:#FFF1F2;border-radius:8px;font-size:.82rem;color:#92400E;text-align:center">
     如有疑问，请联系机场服务团队。 &nbsp;|&nbsp; hdqapo@eastarjet.com
   </div>
 </div>
 
-</div>
+</div><!-- /body -->
 </body>
 </html>

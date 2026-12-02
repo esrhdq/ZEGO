@@ -32,6 +32,7 @@
   .badge-low{background:#FEF3C7;color:#92400E}
   .badge-empty{background:#FEE2E2;color:#B91C1C}
   .badge-admin{background:#e84393;color:#fff}
+  .badge-branch{background:#DBEAFE;color:#1D4ED8}
   .info-box{background:#FDF2F8;border:1px solid #F9A8D4;border-radius:8px;padding:12px 16px;margin:10px 0;font-size:.84rem;color:#9B1B60}
   .warn-box{background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:12px 16px;margin:10px 0;font-size:.84rem;color:#92400E}
   .tip-box{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:12px 16px;margin:10px 0;font-size:.84rem;color:#15803D}
@@ -44,6 +45,8 @@
   .menu-tree .section-name:first-child{margin-top:0}
   .menu-tree .item{padding:3px 0 3px 14px;color:#3B3836}
   .menu-tree .item.admin-only::after{content:'管理者';background:#e84393;color:#fff;font-size:.65rem;padding:1px 5px;border-radius:10px;margin-left:6px;vertical-align:middle}
+  @page{size:A4;margin:10mm 0}
+  @media print{.toc,.section .sub-title,table,.info-box,.warn-box,.tip-box,.step{break-inside:avoid}.section-title,.sub-title{break-after:avoid}}
 </style>
 </head>
 <body>
@@ -55,7 +58,9 @@
   </div>
   <h1>ユーザーマニュアル</h1>
   <div class="sub">イースター航空 物流・備品管理システム — 全機能ガイド</div>
-  <div class="meta">対象：全支店スタッフ・管理者 &nbsp;|&nbsp; 言語：日本語 &nbsp;|&nbsp; 2026年7月現在</div>
+  <div class="meta">
+    対象：全支店担当者・管理者 &nbsp;|&nbsp; 言語：日本語 &nbsp;|&nbsp; 2026年12月現在
+  </div>
 </div>
 
 <div class="toc">
@@ -67,59 +72,80 @@
     <li><a href="#s4">在庫状況</a></li>
     <li><a href="#s5">入庫処理</a></li>
     <li><a href="#s6">出庫処理</a></li>
-    <li><a href="#s7">支店間移動</a></li>
-    <li><a href="#s8">取引履歴・レポート</a></li>
-    <li><a href="#s9">カタログ（輸送アイテム）申請</a></li>
-    <li><a href="#s10">様式備品申請</a></li>
-    <li><a href="#s11">管理者機能</a></li>
-    <li><a href="#s12">通知・メニュー案内</a></li>
+    <li><a href="#s7">支店間移転</a></li>
+    <li><a href="#s8">入出庫履歴・分析</a></li>
+    <li><a href="#s9">輸送アイテム申請</a></li>
+    <li><a href="#s10">運送書類申請</a></li>
+    <li><a href="#s11">TRS無線機管理</a></li>
+    <li><a href="#s12">管理者機能</a></li>
+    <li><a href="#s13">通知・メニュー案内</a></li>
   </ol>
 </div>
 
 <div class="body">
 
+<!-- ① システム概要 -->
 <div class="section" id="s1">
   <div class="section-title">1. システム概要</div>
-  <p>ZEGOはイースター航空の全支店における<strong>輸送様式・備品（輸送アイテム）在庫を一元管理</strong>するWebベースのシステムです。</p>
+  <p>ZEGOは、イースター航空全支店の<strong>運送書類・備品（輸送アイテム）の在庫とTRS無線機を一元管理</strong>するWebベースのシステムです。国内・国際・貨物の各支店担当者と本社管理者が共同で使用します。</p>
 
   <div class="sub-title">主な機能</div>
   <ul>
-    <li><strong>在庫管理</strong> — 入庫・出庫・支店間移動、リアルタイム在庫確認</li>
-    <li><strong>様式備品申請</strong> — 支店が消耗品を申請し、管理者が承認</li>
-    <li><strong>カタログ申請</strong> — Xバナー、スタンション等のオンライン申請</li>
-    <li><strong>レポート・需要予測</strong> — 月別消費分析、在庫枯渇予測</li>
-    <li><strong>多言語対応</strong> — 韓国語、英語、日本語、中国語（簡体・繁体）</li>
+    <li><strong>在庫管理</strong> — 入庫・出庫・支店間移転、リアルタイムの在庫状況</li>
+    <li><strong>運送書類申請</strong> — 支店が帳票の消耗品を申請し、管理者が承認（一部承認を含む）</li>
+    <li><strong>輸送アイテム申請</strong> — Xバナー、スタンションなどの備品をオンラインで申請</li>
+    <li><strong>TRS無線機管理</strong> — 支店別の無線機の保有・使用先・通話可否を管理し、運航便数に対する適正数量を分析</li>
+    <li><strong>レポート・四半期発注予測</strong> — 月別消費分析、次の四半期に必要な数量の予測</li>
+    <li><strong>多言語対応</strong> — 한국어、English、日本語、中文(简体)、中文(繁體)</li>
   </ul>
 
-  <div class="sub-title">管理様式の種類</div>
+  <div class="sub-title">取扱帳票の種類</div>
   <table>
-    <tr><th>区分</th><th>様式名</th></tr>
+    <tr><th>区分</th><th>帳票名</th></tr>
     <tr><td>旅客書類</td><td>楽器誓約書（DECLARATION OF INDEMNITY, Musical Instrument）</td></tr>
     <tr><td>旅客書類</td><td>保護者誓約書（DECLARATION OF PARENT GUARDIAN）</td></tr>
     <tr><td>貨物書類</td><td>銃器引渡書（Firearm Handover Form）</td></tr>
     <tr><td>特殊貨物</td><td>NOTOC（Notification to Captain）</td></tr>
-    <tr><td>一般備品</td><td>Xバナー、スタンション、案内文、搭乗券等</td></tr>
+    <tr><td>手荷物タグ</td><td>PREMIUM / FRAGILE / HEAVY TAG（SNOOPY国内線用を含む）</td></tr>
+    <tr><td>一般備品</td><td>案内文、搭乗券などその他の帳票</td></tr>
+  </table>
+
+  <div class="sub-title">支店区分</div>
+  <table>
+    <tr><th>区分</th><th>表示</th><th>説明</th></tr>
+    <tr><td><span class="badge badge-branch">国内</span></td><td>DOM</td><td>国内線支店（金浦・済州・釜山・清州・大邱など）</td></tr>
+    <tr><td><span class="badge" style="background:#EDE9FE;color:#6D28D9">国際</span></td><td>INTL</td><td>国際線支店</td></tr>
+    <tr><td><span class="badge" style="background:#FEF3C7;color:#92400E">貨物</span></td><td>CARGO</td><td>貨物専門支店（貨物パート）</td></tr>
   </table>
 </div>
 
 <hr>
 
+<!-- ② ログイン -->
 <div class="section" id="s2">
   <div class="section-title">2. ログイン・パスワード</div>
 
-  <div class="step"><div class="step-num">1</div><div>ブラウザでZEGOサイトにアクセス</div></div>
-  <div class="step"><div class="step-num">2</div><div>IDとパスワードを入力</div></div>
-  <div class="step"><div class="step-num">3</div><div><strong>ログイン</strong>ボタンをクリック</div></div>
+  <div class="sub-title">ログイン方法</div>
+  <div class="step"><div class="step-num">1</div><div>ブラウザでZEGOサイトのアドレスにアクセス</div></div>
+  <div class="step"><div class="step-num">2</div><div>ユーザーID（社員番号または指定ID）とパスワードを入力</div></div>
+  <div class="step"><div class="step-num">3</div><div>ログインボタンをクリック</div></div>
 
-  <div class="warn-box">⚠ <strong>初期パスワード：</strong><kbd>$eastar12</kbd> — 初回ログイン時に必ず変更してください。</div>
+  <div class="warn-box">⚠ <strong>初期パスワード：</strong><kbd>$eastar12</kbd> — 初回ログイン時に必ず変更してください。変更するまではパスワード変更画面に案内されます。</div>
 
   <div class="sub-title">パスワード変更</div>
-  <p>左サイドバー下部の<strong>🔑 パスワード変更</strong>からいつでも変更できます。</p>
-  <div class="info-box">ℹ パスワード期限の7日前から上部に警告が表示されます。期間内に変更してください。</div>
+  <p>左サイドバー下部の<strong>🔑 パスワード変更</strong>メニューから、いつでも変更できます。</p>
+  <div class="info-box">ℹ パスワードの有効期限の7日前から、画面上部に警告メッセージが表示されます。期限内に変更してください。</div>
+
+  <div class="sub-title">自動ログアウト</div>
+  <p>30分間操作がない場合、セキュリティのため自動的にログアウトされます。再ログインしても、使用していた言語はそのまま維持されます。</p>
+
+  <div class="sub-title">言語設定</div>
+  <p>右上の言語ドロップダウンで言語を選択すると、すぐに切り替わります。メニュー・ボタン・案内文はすべて選択した言語で表示され、支店名・帳票名・直接入力した内容（備考など）は入力したとおりに表示されます。</p>
 </div>
 
 <hr>
 
+<!-- ③ ダッシュボード -->
 <div class="section" id="s3">
   <div class="section-title">3. ダッシュボード</div>
   <p>ログイン後の最初の画面です。現状を一目で把握できます。</p>
@@ -127,198 +153,340 @@
   <div class="sub-title">統計カード</div>
   <table>
     <tr><th>カード</th><th>内容</th></tr>
-    <tr><td>運営支店数</td><td>登録済みの全支店数</td></tr>
-    <tr><td>様式種類</td><td>管理中の様式品目数</td></tr>
-    <tr><td>当日取引</td><td>本日の入庫・出庫・移動件数</td></tr>
-    <tr><td>在庫警告</td><td>最低基準以下または枯渇状態の品目数</td></tr>
+    <tr><td>運営支店</td><td>現在登録されている全支店数</td></tr>
+    <tr><td>帳票種類</td><td>管理中の帳票品目数</td></tr>
+    <tr><td>本日の入出庫</td><td>本日処理された入庫・出庫・移転の件数</td></tr>
+    <tr><td>在庫不足アラート</td><td>不足（最小基準以下）または在庫なし状態の品目数</td></tr>
   </table>
 
-  <div class="sub-title">在庫ステータス</div>
+  <div class="sub-title">在庫警告テーブル</div>
+  <p>最小基準以下になった品目は<strong>在庫不足警告</strong>テーブルに、数量が0になった品目は<strong>在庫なし</strong>テーブルに表示されます。該当支店の担当者は速やかに入庫を依頼してください。</p>
+
+  <div class="sub-title">在庫状態の表示</div>
   <table>
     <tr><th>色</th><th>状態</th><th>意味</th></tr>
-    <tr><td><span class="badge badge-ok">正常</span></td><td>OK</td><td>最低基準超過、在庫十分</td></tr>
-    <tr><td><span class="badge badge-low">不足</span></td><td>Low</td><td>数量&gt;0、最低基準以下</td></tr>
-    <tr><td><span class="badge badge-empty">枯渇</span></td><td>Empty</td><td>数量=0</td></tr>
+    <tr><td><span class="badge badge-ok">正常</span></td><td>Normal</td><td>最小基準を超過、在庫は十分</td></tr>
+    <tr><td><span class="badge badge-low">不足</span></td><td>Low</td><td>数量 &gt; 0、最小基準以下</td></tr>
+    <tr><td><span class="badge badge-empty">在庫なし</span></td><td>Empty</td><td>数量 = 0</td></tr>
   </table>
+
+  <div class="sub-title">出庫トレンド（過去6ヶ月）チャート</div>
+  <p>直近6ヶ月間の出庫数量の推移を折れ線グラフで確認できます。</p>
 </div>
 
 <hr>
 
+<!-- ④ 在庫状況 -->
 <div class="section" id="s4">
   <div class="section-title">4. 在庫状況</div>
-  <p>左メニューの<strong>在庫状況</strong>をクリック。4つのタブで構成されています。</p>
+  <p>左メニューの<strong>在庫状況</strong>をクリックします。複数のタブで構成されています。</p>
 
-  <div class="sub-title">タブ1 — 支店別詳細</div>
+  <div class="sub-title">支店別詳細</div>
+  <p>すべての支店・帳票の組み合わせについて、現在の在庫をテーブルで表示します。</p>
   <ul>
-    <li>支店・様式ごとの現在庫をテーブル表示</li>
-    <li><strong>最低基準修正</strong>：数値入力後<kbd>Enter</kbd> — その支店のみ保存</li>
-    <li><strong>Excelダウンロード</strong>：現フィルター条件でExcelファイルをダウンロード</li>
+    <li><strong>フィルター</strong>：支店、帳票種類で絞り込んで照会可能</li>
+    <li><strong>最小基準の修正</strong>：数量横の入力欄に数値を入力して<kbd>Enter</kbd> — その支店のみに保存</li>
+    <li><strong>Excelダウンロード</strong>：現在のフィルター条件でExcelファイルをダウンロード</li>
   </ul>
 
-  <div class="sub-title">タブ2 — 支店別表示 <span class="badge badge-admin">管理者</span></div>
-  <p>各支店をアコーディオンパネルで展開して在庫を確認。最低基準を支店ごとに設定可能。</p>
+  <div class="sub-title">支店別表示 <span class="badge badge-admin">管理者</span></div>
+  <p>各支店を展開して、その支店のすべての帳票在庫を確認します。支店の見出し行に国内/国際/貨物の区分、保有帳票の種類数、在庫なし・不足の件数が要約表示されます。</p>
 
-  <div class="sub-title">タブ3 — 様式別集計</div>
-  <p>様式種類ごとに全支店の合計在庫を確認。</p>
+  <div class="sub-title">帳票別累計</div>
+  <p>帳票種類ごとに全支店の合計在庫を確認します。</p>
+  <ul>
+    <li><strong>保有支店数ボタン</strong>をクリックすると、その帳票を保有する支店別の詳細ポップアップを表示</li>
+    <li>不足支店数、在庫なし支店数を表示</li>
+  </ul>
 
-  <div class="sub-title">タブ4 — 月別消費状況</div>
-  <p>直近6ヶ月間の様式別出庫数量の推移を確認。</p>
+  <div class="sub-title">月別消費状況</div>
+  <p>直近6ヶ月間の帳票別出庫数量の推移を確認します。</p>
 
-  <div class="tip-box">💡 <strong>最低基準は支店ごとに独立して管理されます。</strong>一支店の基準を変更しても他支店に影響しません。</div>
+  <div class="tip-box">💡 <strong>最小基準は支店ごとに独立して管理されます。</strong>ある支店の最小基準を変更しても、他の支店には影響しません。</div>
 </div>
 
 <hr>
 
+<!-- ⑤ 入庫処理 -->
 <div class="section" id="s5">
   <div class="section-title">5. 入庫処理</div>
-  <p>本社または外部から様式を受け取った際に処理します。左メニュー<strong>入庫</strong>をクリックすると<strong>個別入庫</strong>・<strong>一括入庫</strong>の2つのタブが表示されます。</p>
+  <p>本社または外部から帳票を受け取ったときに処理します。左メニューの<strong>入庫</strong>をクリックすると、<strong>個別入庫</strong> / <strong>一括入庫</strong>の2つのタブが表示されます。</p>
 
   <div class="sub-title">個別入庫</div>
-  <div class="step"><div class="step-num">1</div><div>支店（管理者のみ選択、支店アカウントは自動設定）、様式種類、数量、日付、備考を入力</div></div>
+  <div class="step"><div class="step-num">1</div><div>支店を選択（管理者のみ。支店アカウントは自動設定）し、帳票種類、数量、日付、備考を入力</div></div>
   <div class="step"><div class="step-num">2</div><div><strong>入庫登録</strong>ボタンをクリック</div></div>
 
   <div class="sub-title">一括入庫</div>
-  <p>複数の様式にチェックを入れ、一度に入庫処理します。</p>
-  <div class="step"><div class="step-num">1</div><div>管理者は上部の支店選択ドロップダウンで対象支店を選択（支店アカウントは自支店が自動表示）</div></div>
-  <div class="step"><div class="step-num">2</div><div>入庫する様式にチェックを入れ、各項目の<strong>入庫数量</strong>・備考を入力</div></div>
-  <div class="step"><div class="step-num">3</div><div>入庫日を選択し<strong>選択品目入庫</strong>ボタンをクリック</div></div>
-  <div class="info-box">ℹ 入庫後も最低基準以下の場合、自動的にアラートが生成されます。</div>
+  <p>複数の帳票をチェックボックスで選択し、まとめて入庫処理します。</p>
+  <div class="step"><div class="step-num">1</div><div>管理者は上部の支店選択ドロップダウンで照会する支店を選択（支店アカウントは自支店が自動表示）</div></div>
+  <div class="step"><div class="step-num">2</div><div>入庫する帳票のチェックボックスを選択し、各品目の<strong>入庫数量</strong>・備考を入力</div></div>
+  <div class="step"><div class="step-num">3</div><div>入庫日を選択して<strong>選択品目入庫</strong>ボタンをクリック</div></div>
+
+  <div class="info-box">ℹ 入庫後もその支店の在庫が最小基準以下の場合は、自動的に通知が作成されます。</div>
 </div>
 
 <hr>
 
+<!-- ⑥ 出庫処理 -->
 <div class="section" id="s6">
   <div class="section-title">6. 出庫処理</div>
-  <p>様式を実際に使用または外部へ送る際に処理します。左メニュー<strong>出庫</strong>をクリックすると<strong>個別出庫</strong>・<strong>一括出庫</strong>の2つのタブが表示されます。</p>
+  <p>帳票を実際に使用したとき、または外部へ送るときに処理します。左メニューの<strong>出庫</strong>をクリックすると、<strong>個別出庫</strong> / <strong>一括出庫</strong>の2つのタブが表示されます。</p>
 
   <div class="sub-title">個別出庫</div>
-  <div class="step"><div class="step-num">1</div><div>支店、様式種類、数量、日付、備考を入力</div></div>
+  <div class="step"><div class="step-num">1</div><div>支店、帳票種類、数量、日付、備考を入力</div></div>
   <div class="step"><div class="step-num">2</div><div><strong>出庫登録</strong>ボタンをクリック</div></div>
-  <div class="warn-box">⚠ 現在庫より多い数量は出庫できません。出庫後に最低基準以下になった場合、自動通知が送信されます。</div>
+
+  <div class="warn-box">⚠ 現在の在庫より多い数量は出庫できません。出庫後に在庫が最小基準以下になると、自動で通知が送信されます。</div>
 
   <div class="sub-title">一括出庫</div>
-  <p>複数の様式にチェックを入れ、一度に出庫処理します。</p>
-  <div class="step"><div class="step-num">1</div><div>管理者は上部の支店選択ドロップダウンで対象支店を選択（支店アカウントは自支店が自動表示）</div></div>
-  <div class="step"><div class="step-num">2</div><div>出庫する様式にチェックを入れ、各項目の<strong>出庫数量</strong>・備考を入力（0は無視）</div></div>
-  <div class="step"><div class="step-num">3</div><div>出庫期間（月）を選択し<strong>選択品目出庫</strong>ボタンをクリック</div></div>
-  <div class="tip-box">💡 複数の様式を一度に出庫処理でき、時間を節約できます。</div>
+  <p>複数の帳票をまとめて出庫するときに使用します。</p>
+  <div class="step"><div class="step-num">1</div><div>管理者は上部の支店選択ドロップダウンで照会する支店を選択（支店アカウントは自支店が自動表示）</div></div>
+  <div class="step"><div class="step-num">2</div><div>出庫する帳票のチェックボックスを選択し、各品目の<strong>出庫数量</strong>・備考を入力（0の場合はスキップ）</div></div>
+  <div class="step"><div class="step-num">3</div><div>出庫期間（月）を選択して<strong>選択品目出庫</strong>ボタンをクリック</div></div>
+  <div class="tip-box">💡 1回の操作で複数の帳票を同時に出庫処理でき、時間を節約できます。</div>
 
   <div class="sub-title">出庫取消</div>
-  <p>誤って処理した出庫を取り消すと、在庫が自動的に復元されます。</p>
-  <div class="step"><div class="step-num">1</div><div>左メニュー<strong>取引履歴</strong>をクリック</div></div>
-  <div class="step"><div class="step-num">2</div><div>取消したい出庫レコードの<strong>元に戻す(↩)ボタン</strong>をクリック</div></div>
-  <div class="step"><div class="step-num">3</div><div>確認ポップアップで<strong>取消確定</strong>をクリック → 在庫が即時復元</div></div>
-  <div class="info-box">ℹ 取消済みレコードはグレーアウト・取消線・「取消済み」バッジで表示されます。再取消・編集は不可。処理した支店または管理者のみ取消できます。</div>
+  <p>誤って処理した出庫を取り消すと、在庫が自動的に元に戻ります。</p>
+  <div class="step"><div class="step-num">1</div><div>左メニューの<strong>入出庫履歴</strong>をクリック</div></div>
+  <div class="step"><div class="step-num">2</div><div>取り消す出庫の<strong>出庫取消（↩）ボタン</strong>をクリック</div></div>
+  <div class="step"><div class="step-num">3</div><div>確認ポップアップで<strong>取消確定</strong>をクリック → 在庫が即時に復元</div></div>
+  <div class="info-box">ℹ 取り消した出庫記録には<strong>取消済み</strong>の表示と取り消した担当者が表示され、再取消・修正はできません。取消できるのは自支店または管理者のみです。</div>
 </div>
 
 <hr>
 
+<!-- ⑦ 支店間移転 -->
 <div class="section" id="s7">
-  <div class="section-title">7. 支店間移動</div>
-  <p>在庫が不足している支店から、余裕のある支店へ不足分の補充を依頼する際に使用します。</p>
+  <div class="section-title">7. 支店間移転</div>
+  <p>在庫が不足している支店から、余裕のある支店に移転を依頼するときに使用します。</p>
 
-  <div class="sub-title">移動申請（支店アカウント）</div>
-  <div class="step"><div class="step-num">1</div><div>左メニュー<strong>支店間移動</strong>をクリック</div></div>
-  <div class="step"><div class="step-num">2</div><div>送り先支店、様式、数量、日付を入力</div></div>
-  <div class="step"><div class="step-num">3</div><div><strong>移動申請</strong>ボタンをクリック → 承認待ち状態</div></div>
+  <div class="sub-title">移転申請（支店アカウント）</div>
+  <div class="step"><div class="step-num">1</div><div>左メニューの<strong>支店間移転</strong>をクリック</div></div>
+  <div class="step"><div class="step-num">2</div><div>出発支店（自動）、到着支店、帳票、数量、日付を入力</div></div>
+  <div class="step"><div class="step-num">3</div><div><strong>移転申請</strong>ボタンをクリック → 承認待ちの状態</div></div>
 
-  <div class="info-box">ℹ 移動申請を受けた支店にはメールで通知されます。ZEGOサイトにログインして処理してください。処理が完了すると、申請した支店に処理結果がメールで通知されます。</div>
+  <div class="info-box">ℹ 移転申請を受けた支店にはメールで通知されます。ZEGOサイトにアクセスして処理してください。処理が完了すると、移転を申請した支店に処理結果がメールで通知されます。</div>
 
-  <div class="sub-title">移動ステータス</div>
+  <div class="sub-title">移転の受取確認 <span class="badge badge-branch">支店</span></div>
+  <p>承認された移転は、受け取る支店で<strong>受取確認（Confirm）</strong>を行うと、在庫に最終反映されます。</p>
+
+  <div class="sub-title">移転ステータスの流れ</div>
   <table>
-    <tr><th>ステータス</th><th>意味</th></tr>
-    <tr><td>待機（Pending）</td><td>管理者承認前</td></tr>
-    <tr><td>承認（Approved）</td><td>管理者が承認、受け取り支店の確認待ち</td></tr>
-    <tr><td>確認（Confirmed）</td><td>移動完了、在庫反映</td></tr>
-    <tr><td>却下（Rejected）</td><td>管理者が却下</td></tr>
+    <tr><th>状態</th><th>意味</th></tr>
+    <tr><td>待機（Pending）</td><td>承認前</td></tr>
+    <tr><td>承認（Approved）</td><td>承認済み、受け取る支店の確認待ち</td></tr>
+    <tr><td>完了（Confirmed）</td><td>移転完了、在庫に反映</td></tr>
+    <tr><td>却下（Rejected）</td><td>申請を却下</td></tr>
   </table>
+
+  <div class="sub-title">自分の申請</div>
+  <p>支店アカウントは、処理メニューの<strong>自分の申請</strong>で自支店の移転履歴を確認できます。</p>
 </div>
 
 <hr>
 
+<!-- ⑧ 入出庫履歴・分析 -->
 <div class="section" id="s8">
-  <div class="section-title">8. 取引履歴・レポート</div>
+  <div class="section-title">8. 入出庫履歴・分析</div>
 
-  <div class="sub-title">取引履歴</div>
-  <p>全ての入庫・出庫・移動履歴を照会。支店、様式、取引タイプ、期間でフィルタリング可能。</p>
+  <div class="sub-title">入出庫履歴</div>
+  <p>すべての入庫・出庫・移転の履歴を照会します。支店、帳票、取引種別、期間で絞り込みができ、出庫取消もこの画面で行います。</p>
 
   <div class="sub-title">レポート</div>
+  <p>さまざまな統計チャートで在庫状況を分析します。</p>
   <ul>
-    <li>支店別在庫状況（正常/不足/枯渇の比率）</li>
-    <li>月別入庫・出庫比較</li>
-    <li>様式別上位出庫状況</li>
+    <li>支店別在庫状況（正常/不足/在庫なしの比率）</li>
+    <li>月別入庫・出庫の比較</li>
+    <li>帳票別の出庫上位</li>
     <li>支店別在庫数量チャート</li>
   </ul>
 
-  <div class="sub-title">需要予測</div>
-  <p>過去の出庫パターンを分析し、将来の在庫枯渇予想日を計算します。</p>
+  <div class="sub-title">四半期発注予測</div>
+  <p>過去の出庫パターンと運航便数をもとに、次の四半期に必要な帳票数量を予測します。四半期末の申請準備にご活用ください。結果はExcelでダウンロードできます。</p>
 
-  <div class="sub-title">運航スケジュール</div>
-  <p>イースター航空の運航スケジュールを確認し、備品準備計画に役立てます。</p>
+  <div class="sub-title">運航便数管理</div>
+  <p>支店別の運航便数を照会・管理します。四半期発注予測の計算根拠として使用されます。</p>
 </div>
 
 <hr>
 
+<!-- ⑨ 輸送アイテム申請 -->
 <div class="section" id="s9">
-  <div class="section-title">9. カタログ（輸送アイテム）申請</div>
-  <div class="step"><div class="step-num">1</div><div>左メニュー<strong>カタログ</strong>をクリック</div></div>
-  <div class="step"><div class="step-num">2</div><div>各品目の数量を入力し<strong>カートに追加</strong></div></div>
-  <div class="step"><div class="step-num">3</div><div><strong>申請カート</strong>で確認し<strong>申請完了</strong></div></div>
-  <div class="step"><div class="step-num">4</div><div><strong>申請履歴</strong>で進捗確認</div></div>
-  <div class="info-box">ℹ 管理者が設定した<strong>申請期間</strong>内のみ申請可能です。</div>
+  <div class="section-title">9. 輸送アイテム申請</div>
+  <p>Xバナー、スタンション、案内板・スタンプなどの輸送備品をオンラインで申請します。メニューの場所：<strong>輸送アイテム → 輸送アイテムカタログ</strong></p>
+
+  <div class="sub-title">申請方法</div>
+  <div class="step"><div class="step-num">1</div><div><strong>輸送アイテムカタログ</strong>画面上部の<strong>申請モード</strong>ボタンをクリック</div></div>
+  <div class="step"><div class="step-num">2</div><div>希望するアイテムをクリックすると申請ポップアップが開きます。<strong>数量</strong>と<strong>要請理由</strong>を入力し、アイテムに応じて表示される項目（依頼言語・試案画像・依頼文言・追加入力項目）を入力してカートに入れます</div></div>
+  <div class="step"><div class="step-num">3</div><div>上部の<strong>カート</strong>ボタンで入れたアイテムを確認し、申請する項目にチェックを入れて<strong>選択申請</strong>（全体リクエスト・納期希望日は下の欄に入力）</div></div>
+  <div class="step"><div class="step-num">4</div><div><strong>輸送アイテム → 申請履歴</strong>で処理結果を確認</div></div>
+
+  <div class="info-box">ℹ 輸送アイテムの申請は、管理者が設定した<strong>申請期間</strong>内のみ可能です。申請期間中でも、管理者が<strong>申請可能支店</strong>を一部の支店に限定した場合、対象外の支店には「今回の申請期間は当支店が対象ではありません。」という案内が表示され、申請できません。</div>
+
+  <div class="sub-title">申請ポップアップの入力項目</div>
+  <table>
+    <tr><th>項目</th><th>説明</th></tr>
+    <tr><td>数量</td><td>常に表示・必須</td></tr>
+    <tr><td>要請理由</td><td>常に表示・<strong>全アイテムで必須</strong></td></tr>
+    <tr><td>依頼言語</td><td>Xバナー・スタンションなどの制作アイテムに表示・表示された場合は必須（韓/英、韓/中（簡体）、韓/日、韓/中（繁体）から選択）</td></tr>
+    <tr><td>試案画像・依頼文言</td><td>アイテムに応じて表示・任意入力</td></tr>
+    <tr><td>追加入力項目</td><td>管理者がアイテムごとに設定した項目（例：入口/出口の選択）。チェックボックス形式または記入式で、表示された場合は必須</td></tr>
+  </table>
 
   <div class="sub-title">カートでの確認・調整</div>
   <ul>
-    <li><strong>一部選択して申請</strong> — カート内の各項目のチェックボックスで一部だけ選択して申請できます。チェックを外した項目はカートに残り、後で続けて申請できます。</li>
-    <li><strong>依頼理由の入力必須</strong> — X-バナー・スタンションなどのカスタム制作品目は、依頼理由を入力しないとカートに追加できません。</li>
-    <li><strong>カスタム画像のプレビュー</strong> — 編集したカスタム画像が含まれる項目は、<span class="badge" style="background:#DCFCE7;color:#15803D">🖼 カスタム画像</span>バッジをクリックすると拡大して確認できます。</li>
+    <li><strong>一部を選択して申請</strong> — カート内の各項目のチェックボックスで、一部だけを選択して申請できます。選択しなかった項目はカートにそのまま残り、後で続けて申請できます。</li>
+    <li><strong>要請理由未入力の表示</strong> — 理由が入力されていない項目は<strong>要請理由未入力</strong>と表示されます。<strong>入力</strong>ボタンですぐに入力でき、理由がない項目は申請されません。</li>
+    <li><strong>カスタム画像のプレビュー</strong> — 自分で編集した画像を含む項目は、<span class="badge" style="background:#DCFCE7;color:#15803D">🖼 カスタム画像</span>バッジをクリックすると拡大して確認できます。</li>
   </ul>
 
   <div class="sub-title">申請ステータス</div>
   <table>
-    <tr><th>ステータス</th><th>意味</th></tr>
-    <tr><td><span class="badge" style="background:#FEF9C3;color:#854D0E">待機</span></td><td>管理者確認中</td></tr>
-    <tr><td><span class="badge" style="background:#DBEAFE;color:#1D4ED8">承認</span></td><td>処理予定</td></tr>
-    <tr><td><span class="badge" style="background:#DCFCE7;color:#15803D">確認</span></td><td>配送・支給完了</td></tr>
-    <tr><td><span class="badge" style="background:#FEE2E2;color:#B91C1C">却下</span></td><td>申請却下</td></tr>
+    <tr><th>状態</th><th>意味</th></tr>
+    <tr><td><span class="badge" style="background:#FEF9C3;color:#854D0E">審査中</span></td><td>管理者が確認中</td></tr>
+    <tr><td><span class="badge" style="background:#DCFCE7;color:#15803D">承認</span></td><td>全体を承認</td></tr>
+    <tr><td><span class="badge" style="background:#DBEAFE;color:#1D4ED8">一部承認</span></td><td>アイテムごとに承認/却下が分かれる。詳細画面でアイテム別の結果、却下理由、管理者からの伝達事項を確認</td></tr>
+    <tr><td><span class="badge" style="background:#F1F5F9;color:#475569">保留</span></td><td>管理者が処理を保留</td></tr>
+    <tr><td><span class="badge" style="background:#FEE2E2;color:#B91C1C">却下</span></td><td>申請を却下（却下理由を表示）</td></tr>
   </table>
 </div>
 
 <hr>
 
+<!-- ⑩ 運送書類申請 -->
 <div class="section" id="s10">
-  <div class="section-title">10. 様式備品申請</div>
-  <div class="step"><div class="step-num">1</div><div>左メニュー<strong>様式申請</strong>をクリック</div></div>
-  <div class="step"><div class="step-num">2</div><div>様式種類、申請数量、備考を入力</div></div>
-  <div class="step"><div class="step-num">3</div><div><strong>申請</strong>ボタンをクリック</div></div>
-  <div class="step"><div class="step-num">4</div><div><strong>私の申請履歴</strong>で処理状況を確認</div></div>
-  <div class="info-box">ℹ 様式申請も管理者が設定した<strong>申請期間</strong>内のみ可能です。</div>
+  <div class="section-title">10. 運送書類申請</div>
+  <p>支店から本社へ運送書類の消耗品を申請するときに使用します。メニューの場所：<strong>運送書類申請 → 書類申請</strong></p>
+
+  <div class="sub-title">申請方法</div>
+  <div class="step"><div class="step-num">1</div><div>左メニューの<strong>書類申請</strong>をクリック — 申請可能な帳票の一覧と自支店の<strong>現在在庫</strong>が一緒に表示されます（在庫が0の場合は<strong>0 在庫なし</strong>）</div></div>
+  <div class="step"><div class="step-num">2</div><div>必要な帳票の数量を入力し、必要に応じて備考を入力</div></div>
+  <div class="step"><div class="step-num">3</div><div><strong>申請書提出</strong>ボタンをクリック</div></div>
+  <div class="step"><div class="step-num">4</div><div><strong>自分の申請状況</strong>で処理状況を確認</div></div>
+
+  <div class="info-box">ℹ 運送書類の申請も、管理者が設定した<strong>申請期間</strong>内のみ可能で、<strong>申請可能支店</strong>に指定された支店のみ申請できます。管理者が<strong>申請で非表示</strong>に設定した帳票は、申請一覧に表示されません。</div>
+
+  <div class="sub-title">申請書の修正</div>
+  <p>まだ処理されていない（審査中の）申請書は、<strong>自分の申請状況</strong>で開いて数量・備考を修正し、<strong>変更を保存</strong>できます。</p>
+
+  <div class="sub-title">処理結果</div>
+  <table>
+    <tr><th>状態</th><th>意味</th></tr>
+    <tr><td>審査中</td><td>管理者が確認中</td></tr>
+    <tr><td>承認</td><td>申請品目をすべて承認</td></tr>
+    <tr><td>一部承認</td><td>品目ごとに承認/却下が分かれる。申請品目の一覧で品目ごとに<strong>● 承認 / ● 却下</strong>と却下理由を確認</td></tr>
+    <tr><td>却下</td><td>申請全体を却下（却下理由を表示）</td></tr>
+  </table>
 </div>
 
 <hr>
 
+<!-- ⑪ TRS無線機管理 -->
 <div class="section" id="s11">
-  <div class="section-title">11. 管理者機能 <span class="badge badge-admin">管理者専用</span></div>
+  <div class="section-title">11. TRS無線機管理</div>
+  <p>支店別のTRS無線機の保有状況・使用先・通話可否を管理し、運航便数に対して無線機が足りているかを分析します。メニューの場所：<strong>機器 → TRS無線機</strong></p>
+  <div class="info-box">ℹ このメニューは<strong>管理者</strong>と<strong>無線機が1台以上登録されている支店アカウント</strong>にのみ表示されます。管理者は全支店を、支店アカウントは自支店のみを表示します。</div>
+
+  <div class="sub-title">画面構成</div>
+  <table>
+    <tr><th>区分</th><th>内容</th></tr>
+    <tr><td>上部カード</td><td>総保有・通話可・要点検（修理中・故障・紛失）・使用先未指定の台数。カードを押すと該当する無線機一覧に移動し、管理者画面には支店別の内訳も表示</td></tr>
+    <tr><td>支店別状況</td><td>支店 × 使用先（総括・旅客ハンドリング会社・ランプハンドリング会社・その他・未指定）の表と通話可の台数。数字や支店名を押すと該当する一覧に移動</td></tr>
+    <tr><td>無線機一覧</td><td>無線番号・支店・使用先・使用業者/担当・通話可・状態・端末機種・開通日・備考。支店・使用先・状態・通話可否・検索語で絞り込み</td></tr>
+    <tr><td>適正数量分析</td><td>運航スケジュールをもとに、使用先別の必要台数と保有台数を比較（下記参照）</td></tr>
+    <tr><td>変更履歴</td><td>無線機の登録・修正・削除と適正数量基準の変更記録（日時・対象・区分・変更内容・処理者）</td></tr>
+  </table>
+
+  <div class="sub-title">一覧の並び順</div>
+  <p>無線機一覧は<strong>総括 → 旅客ハンドリング会社 → ランプハンドリング会社（備考にBSAと記載された無線機を先頭） → その他の使用先 → 未指定</strong>の順で、同じグループ内では無線番号順に表示されます。</p>
+
+  <div class="sub-title">使用先・通話可否・状態</div>
+  <ul>
+    <li><strong>使用先</strong>：総括（支店職員）/ 旅客ハンドリング会社 / ランプハンドリング会社 / その他。指定しない場合は未指定</li>
+    <li><strong>通話可</strong>：通話機能のある無線機かどうか。通話できない無線機も故障ではありません</li>
+    <li><strong>状態</strong>：正常・予備・修理中・故障・紛失・返却</li>
+  </ul>
+
+  <div class="sub-title">登録・修正・削除 <span class="badge badge-branch">支店</span> <span class="badge badge-admin">管理者</span></div>
+  <div class="step"><div class="step-num">1</div><div>新しい無線機は右上の<strong>無線機登録</strong>、既存の無線機は一覧右側の✏ボタン</div></div>
+  <div class="step"><div class="step-num">2</div><div>無線番号・端末機種・開通日・使用先・使用業者/担当・状態・通話可・備考を入力して<strong>保存</strong>（削除は同じ画面の<strong>削除</strong>）</div></div>
+  <div class="step"><div class="step-num">3</div><div>複数台をまとめて変更する場合は、一覧でチェックを入れ、上に表示される一括修正行で使用先・状態・通話可否・使用業者を選んで<strong>一括適用</strong></div></div>
+  <div class="warn-box">⚠ 支店アカウントは<strong>自支店の無線機のみ</strong>登録・修正・削除できます。他支店への移管は本社（管理者）に依頼してください。</div>
+  <p><strong>Excelダウンロード</strong>ボタンで無線機管理台帳（支店アカウントは自支店、管理者は全支店）をダウンロードできます。</p>
+
+  <div class="sub-title">適正数量分析</div>
+  <p>分析期間内の日付ごとに<strong>最も忙しい時間帯に同時に処理する便数</strong>を求め、下記の式で使用先別の必要台数を計算します。便数は日によって異なるため、<strong>期間中で最も多く必要な日</strong>を基準に判定します。</p>
+  <div class="tip-box">💡 <strong>必要台数 = 固定項目の合計 + Σ（同時1便あたりの項目数量 × その時刻の同時処理便数）</strong>（+ 予備率）。使用先が指定された<strong>正常・予備</strong>の無線機のみを保有としてカウントします。</div>
+  <table>
+    <tr><th>判定</th><th>意味</th></tr>
+    <tr><td><span class="badge badge-empty">不足</span></td><td>保有 &lt; 必要（不足台数を表示）</td></tr>
+    <tr><td><span class="badge badge-ok">適正</span></td><td>保有が必要以上で、余裕基準以内</td></tr>
+    <tr><td><span class="badge" style="background:#DBEAFE;color:#1D4ED8">余裕</span></td><td>必要台数より「余裕基準」の台数を超えて保有</td></tr>
+  </table>
+  <p>分析表の支店行を押すと、計算根拠、日別内訳、最も忙しい日の出発便（ピーク時刻に処理中の便を強調表示）が展開されます。</p>
+
+  <div class="sub-title">基準設定（支店別） <span class="badge badge-branch">支店</span> <span class="badge badge-admin">管理者</span></div>
+  <p>分析タブ下部の<strong>基準設定</strong>で、支店ごとに必要な無線機の基準を設定します。支店アカウントは自支店の基準のみ修正できます。</p>
+  <ul>
+    <li><strong>項目の種類</strong>：<strong>固定</strong>（数量 × 1）/ <strong>同時1便あたり</strong>（数量 × 同時処理便数）。旅客は<strong>カウンター同時1便あたり</strong>と<strong>ゲート同時1便あたり</strong>に分かれます</li>
+    <li>項目ごとに ✏ <strong>修正</strong>（種類・名前・備考の変更）と 🗑 <strong>削除</strong>、数量欄で数量を変更</li>
+    <li><strong>項目追加</strong>：区分（総括/旅客/ランプ）・種類・内容（必須）・備考・数量を入力して<strong>追加</strong>。差し引く需要は数量をマイナス（-1）に</li>
+    <li><strong>処理時間</strong>6種類：旅客カウンター / 旅客ゲート / ランプゲート × 国内線・国際線の出発前の分数。この時間中はその便を「処理中」とみなします（国内線のない支店は0分）</li>
+    <li><strong>予備率</strong>（%）と<strong>余裕基準</strong>（必要より何台多ければ「余裕」とするか）</li>
+    <li>変更後は<strong>[支店] 基準保存</strong>を押すと反映されます。<strong>初期値に戻す</strong>は基準全体を初期値（大邱TRS配布（案））に戻します</li>
+  </ul>
+  <div class="info-box">ℹ 基準を保存または初期化すると、誰が何を変更したかが<strong>変更履歴</strong>タブに「[支店] 基準」として記録されます。</div>
+
+  <div class="sub-title">運航スケジュール反映 <span class="badge badge-admin">管理者</span></div>
+  <div class="step"><div class="step-num">1</div><div>使用中の運航時刻表Excel（.xlsx、.csv）を形式そのままで選択 — 国内線・国際線の時刻表どちらも読み込みます</div></div>
+  <div class="step"><div class="step-num">2</div><div>分析する<strong>期間</strong>（最大93日）を指定して<strong>アップロード・反映</strong></div></div>
+  <div class="info-box">ℹ 列名ではなく内容から便名・運航区間・運航期間・運航曜日・出発時刻を判別し、期間内の日付ごとに実際に運航する国内支店発の便のみを反映します。国内線と国際線は別々に置き換わるため、国内線の時刻表だけをアップロードしても国際線のスケジュールは維持されます。日別の合計を正確にするため、2つの時刻表は同じ期間でアップロードしてください。</div>
+</div>
+
+<hr>
+
+<!-- ⑫ 管理者機能 -->
+<div class="section" id="s12">
+  <div class="section-title">12. 管理者機能 <span class="badge badge-admin">管理者専用</span></div>
 
   <div class="sub-title">ユーザー管理</div>
   <ul>
-    <li>アカウントの作成・編集・削除</li>
-    <li>役割設定：管理者 / 支店</li>
-    <li>支店割り当て、パスワードリセット</li>
+    <li>ユーザーアカウントの作成・削除（新規アカウントは初期パスワード<kbd>$eastar12</kbd>で作成）</li>
+    <li>権限設定：管理者 / スタッフ、所属支店の割り当て</li>
+    <li>パスワードリセット（初期パスワードに変更し、次回ログイン時に変更を案内）</li>
   </ul>
 
-  <div class="sub-title">様式申請管理</div>
-  <p>支店からの様式備品申請を確認し、承認/却下します。</p>
+  <div class="sub-title">書類申請管理</div>
+  <p>支店から提出された運送書類の申請を確認して処理します。未処理の件数はメニュー横のバッジで表示されます。</p>
+  <ul>
+    <li><strong>承認</strong> / <strong>却下</strong>（却下理由を入力）</li>
+    <li><strong>一部承認</strong>：品目ごとに承認/却下を設定し（全て承認・全て却下ボタンあり）、却下した品目に理由を、支店へのメッセージを残すことができます</li>
+    <li><strong>全支店申請状況</strong>（マトリクス）：帳票 × 支店の表で申請数量を一覧し、Excelでダウンロード。支店は金浦空港 / 都心空港 / 仁川空港の3グループにまとめて表示</li>
+  </ul>
+
+  <div class="sub-title">輸送アイテム申請管理</div>
+  <p>輸送アイテム → <strong>申請履歴</strong>で、支店からの申請を<strong>承認 / 却下 / 一部承認 / 保留</strong>で処理します。一部承認では、アイテム別の承認・却下と却下理由、伝達事項を入力します。<strong>全支店マトリクス</strong>で、アイテム × 支店の申請状況を確認できます。</p>
+
+  <div class="sub-title">輸送アイテムカタログ管理</div>
+  <ul>
+    <li>カタログ画面でアイテムの追加・編集・削除（画像、アイテム名、カテゴリ（<strong>その他</strong>を含む）、説明、並び順）</li>
+    <li><strong>申請時に表示する項目</strong>：アイテムごとに依頼言語・試案画像・依頼文言を申請ポップアップに表示するかを選択（数量・要請理由は常に表示）</li>
+    <li><strong>カスタム依頼項目</strong>：<strong>項目追加</strong>で、申請時に追加で入力してもらう項目を作成できます。チェックボックス形式（選択肢追加）または記入式</li>
+    <li>管理者も<strong>申請モード</strong>で申請対象支店を選び、代わりにカートに入れることができます</li>
+  </ul>
 
   <div class="sub-title">申請期間設定</div>
-  <p>申請期間設定メニューには2つのタブがあります：</p>
+  <p>申請期間設定メニューには<strong>運送様式</strong> / <strong>輸送アイテム</strong>の2つのタブがあります。各タブで期間名、開始日、終了日、有効化の有無を設定し、過去の設定履歴を確認・修正・削除できます。</p>
   <ul>
-    <li><strong>輸送様式タブ</strong>：様式備品申請期間の設定</li>
-    <li><strong>輸送アイテムタブ</strong>：カタログ申請期間の設定</li>
+    <li><strong>申請可能支店</strong>：<strong>全支店</strong>をオンにするとすべての支店が申請でき、オフにするとチェックした支店のみ今回の期間に申請できます。履歴表の<strong>申請対象</strong>欄に「全体」または「N支店」と表示されます</li>
+    <li><strong>様式管理</strong>（運送様式タブ）：帳票ごとに案内メモを登録すると、申請画面で帳票の横に表示されます。帳票を<strong>削除</strong>すると<strong>申請で非表示</strong>となり、申請画面にのみ表示されなくなり（入庫・出庫・マトリクスにはそのまま表示）、<strong>復元</strong>で元に戻せます</li>
   </ul>
 
-  <div class="sub-title">支店メール設定</div>
-  <p>移動承認・却下等の通知メールを受け取る支店別担当者メールを設定します。</p>
+  <div class="sub-title">TRS無線機（管理者）</div>
+  <p>全支店の無線機を管理し、無線機を他支店へ移管し、運航スケジュールをアップロードします。詳しくは<a href="#s11">11. TRS無線機管理</a>を参照してください。</p>
+
+  <div class="sub-title">支店メール管理</div>
+  <p>移転申請・承認・却下などの重要な通知メールを受け取る、支店別の担当者メールアドレスを設定します。</p>
 
   <div class="sub-title">アクセスログ</div>
   <p>全ユーザーのログイン・ログアウト履歴を確認します。</p>
@@ -326,20 +494,22 @@
 
 <hr>
 
-<div class="section" id="s12">
-  <div class="section-title">12. 通知・メニュー案内</div>
+<!-- ⑬ 通知・メニュー案内 -->
+<div class="section" id="s13">
+  <div class="section-title">13. 通知・メニュー案内</div>
 
   <div class="sub-title">通知バッジ</div>
   <table>
     <tr><th>メニュー</th><th>バッジの意味</th></tr>
-    <tr><td>支店間移動</td><td>承認待ちの移動申請件数</td></tr>
-    <tr><td>様式申請管理 <span class="badge badge-admin">管理者</span></td><td>未処理の様式申請件数</td></tr>
-    <tr><td>申請履歴（カタログ）<span class="badge badge-admin">管理者</span></td><td>未処理のカタログ申請件数</td></tr>
+    <tr><td>支店間移転</td><td>承認待ちの移転申請件数</td></tr>
+    <tr><td>書類申請管理 <span class="badge badge-admin">管理者</span></td><td>未処理の運送書類申請件数</td></tr>
+    <tr><td>申請履歴（輸送アイテム） <span class="badge badge-admin">管理者</span></td><td>未処理の輸送アイテム申請件数</td></tr>
   </table>
 
   <div class="sub-title">通知センター</div>
-  <p>右上の🔔アイコンをクリックすると在庫不足・枯渇アラートや移動待ち通知を確認できます。</p>
+  <p>右上の🔔アイコンをクリックすると、在庫不足・在庫なしの通知、移転待ちの通知、申請の通知を確認できます。<strong>全て既読</strong>ボタンでまとめて既読にできます。</p>
 
+  <div class="sub-title">メニュー構成</div>
   <div class="menu-tree">
     <div class="section-name">メニュー</div>
     <div class="item">📊 ダッシュボード</div>
@@ -347,35 +517,36 @@
     <div class="section-name">処理</div>
     <div class="item">📥 入庫</div>
     <div class="item">📤 出庫</div>
-    <div class="item">🚚 支店間移動</div>
-    <div class="item">🕐 私の移動申請</div>
+    <div class="item">🚚 支店間移転</div>
+    <div class="item">🕐 自分の申請（支店アカウント）</div>
     <div class="section-name">分析</div>
-    <div class="item">🧾 取引履歴</div>
+    <div class="item">🧾 入出庫履歴</div>
     <div class="item">📈 レポート</div>
-    <div class="item">🔢 需要予測</div>
-    <div class="item">✈ 運航スケジュール</div>
-    <div class="section-name">カタログ</div>
-    <div class="item">📦 カタログ</div>
-    <div class="item">🛒 申請カート</div>
+    <div class="item">🔢 四半期発注予測</div>
+    <div class="item">✈ 運航便数管理</div>
+    <div class="section-name">輸送アイテム</div>
+    <div class="item">🗂 輸送アイテムカタログ</div>
     <div class="item">🕐 申請履歴</div>
-    <div class="section-name">様式備品申請</div>
-    <div class="item">📄 様式申請</div>
-    <div class="item">🕐 私の申請履歴</div>
+    <div class="section-name">運送書類申請</div>
+    <div class="item">📄 書類申請（運送書類、支店アカウント）</div>
+    <div class="item">🕐 自分の申請状況（支店アカウント）</div>
+    <div class="section-name">機器</div>
+    <div class="item">📻 TRS無線機（無線機登録支店・管理者）</div>
     <div class="section-name">管理者</div>
     <div class="item admin-only">👥 ユーザー管理</div>
-    <div class="item admin-only">📋 様式申請管理</div>
+    <div class="item admin-only">📋 書類申請管理</div>
     <div class="item admin-only">📅 申請期間設定</div>
-    <div class="item admin-only">📧 支店メール設定</div>
+    <div class="item admin-only">📧 支店メール管理</div>
     <div class="item admin-only">🛡 アクセスログ</div>
-    <div class="section-name">案内</div>
+    <div class="section-name">ガイド</div>
     <div class="item">📖 マニュアル</div>
   </div>
 
-  <div style="margin-top:28px;padding:16px;background:#FDF2F8;border-radius:8px;font-size:.82rem;color:#9B1B60;text-align:center">
-    お問い合わせは空港サービスチームまで。 &nbsp;|&nbsp; hdqapo@eastarjet.com
+  <div style="margin-top:28px;padding:16px;background:#FFF1F2;border-radius:8px;font-size:.82rem;color:#92400E;text-align:center">
+    お問い合わせは空港サービスチームまでご連絡ください。 &nbsp;|&nbsp; hdqapo@eastarjet.com
   </div>
 </div>
 
-</div>
+</div><!-- /body -->
 </body>
 </html>
