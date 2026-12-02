@@ -437,11 +437,19 @@ def _get_T():
     return make_T(session.get('lang', 'ko'))
 
 
-def validate_password(pw, T=None):
+def pw_shares_id(pw, username, n=4):
+    """비밀번호에 아이디의 연속 n글자 이상이 그대로 들어 있으면 True (대소문자 무시)."""
+    pw, uid = (pw or '').lower(), (username or '').lower()
+    return any(uid[i:i + n] in pw for i in range(len(uid) - n + 1))
+
+
+def validate_password(pw, T=None, username=None):
     if T is None:
         T = make_T(session.get('lang', 'ko') if session else 'ko')
     if len(pw) < 8:
         return T('pw.validate_length')
+    if username and pw_shares_id(pw, username):
+        return T('pw.validate_same_id')
     kinds = sum([
         bool(re.search(r'[A-Z]', pw)),
         bool(re.search(r'[a-z]', pw)),
@@ -6421,7 +6429,7 @@ def change_password():
             flash(T('flash.current_pw_wrong'), 'danger')
             conn.close()
             return redirect(url_for('change_password'))
-        pw_err = validate_password(new_pw, _get_T())
+        pw_err = validate_password(new_pw, _get_T(), username=user['username'])
         if pw_err:
             flash(pw_err, 'danger')
             conn.close()

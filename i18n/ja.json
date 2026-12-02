@@ -1475,5 +1475,7 @@
   "catreqdet.col_item_reject_reason": "却下理由",
   "catreqdet.item_status_approved": "承認",
   "catreqdet.item_status_rejected": "却下",
-  "catreqdet.item_status_pending": "審査中"
+  "catreqdet.item_status_pending": "審査中",
+  "pw.validate_same_id": "IDと4文字以上連続して同じパスワードは使用できません。",
+  "chpw.rules": "8文字以上、英大文字・小文字・数字・記号のうち3種類以上。IDと4文字以上連続して重なるものは使用できません。"
 }
