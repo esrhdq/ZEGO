@@ -185,7 +185,7 @@
                     <th class="text-center" style="width:100px">{{ T('fsadmin.col_unit') }}</th>
                     <th class="text-center" style="width:120px">{{ T('fsadmin.col_unit_detail') }}</th>
                     <th class="text-center" style="width:80px">{{ T('fsadmin.col_qty') }}</th>
-                    <th class="text-center" style="width:100px">{{ T('common.current_stock') }}</th>
+                    <th class="text-center" style="width:120px">{{ T('common.current_stock') }}<div class="fw-normal text-muted" style="font-size:.68rem">{{ T('common.updated_at') }}</div></th>
                     <th class="text-center" style="width:90px">{{ T('fsadmin_req.col_item_status') }}</th>
                     <th style="width:180px">{{ T('fsadmin_req.col_item_reject_reason') }}</th>
                   </tr>
@@ -207,6 +207,7 @@
                       {% else %}
                         <span class="stock-badge stock-ok"><i class="fa-solid fa-box"></i>{{ sq }}</span>
                       {% endif %}
+                      <div class="text-muted" style="font-size:.68rem;white-space:nowrap" title="{{ T('common.updated_at') }}">{{ it.stock_updated|dt('%Y-%m-%d %H:%M') if it.get('stock_updated') else '—' }}</div>
                     </td>
                     <td class="text-center">
                       {% set ist = it.get('item_status', 'pending') %}
