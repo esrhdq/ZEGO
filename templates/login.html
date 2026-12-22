@@ -214,21 +214,97 @@
     @media (max-width: 480px) {
       .login-card { padding: 28px 22px 24px; }
     }
+
+    /* ── 크리스마스 시즌 배경 (12/1 ~ 1/6 자동 적용) ── */
+    .xmas-bg {
+      position: fixed; inset: 0; z-index: 0; overflow: hidden;
+      background:
+        radial-gradient(ellipse 60% 45% at 50% 38%, rgba(255,214,140,.16) 0%, rgba(255,214,140,0) 70%),
+        radial-gradient(ellipse 90% 60% at 15% 0%, rgba(46,92,160,.45) 0%, rgba(46,92,160,0) 70%),
+        linear-gradient(180deg, #071226 0%, #0B1F3A 45%, #12304F 78%, #1B3D5C 100%);
+    }
+    .xmas-stars { position: absolute; inset: 0; background-image:
+        radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 27% 8%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 43% 22%, #fff, transparent), radial-gradient(1px 1px at 61% 12%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 78% 26%, #fff, transparent), radial-gradient(1px 1px at 88% 9%, #fff, transparent),
+        radial-gradient(1px 1px at 7% 36%, #fff, transparent), radial-gradient(1px 1px at 93% 40%, #fff, transparent),
+        radial-gradient(1px 1px at 35% 34%, #fff, transparent), radial-gradient(1px 1px at 69% 37%, #fff, transparent);
+      opacity: .7; animation: twinkle 4s ease-in-out infinite alternate; }
+    @keyframes twinkle { from { opacity: .45; } to { opacity: .85; } }
+    .xmas-moon { position: absolute; top: 9%; right: 12%; width: 74px; height: 74px; border-radius: 50%;
+      background: radial-gradient(circle at 38% 38%, #FFFBEA 0%, #FCEFC4 60%, #F2DC9B 100%);
+      box-shadow: 0 0 40px 12px rgba(255,238,190,.28); }
+    .xmas-ground { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 34vh; min-height: 200px; }
+    .xmas-lights { position: absolute; top: 0; left: 0; width: 100%; height: 90px; }
+    .xmas-lights .bulb { animation: blink 1.6s ease-in-out infinite; }
+    .xmas-lights .bulb:nth-of-type(2n) { animation-delay: .4s; }
+    .xmas-lights .bulb:nth-of-type(3n) { animation-delay: .8s; }
+    .xmas-lights .bulb:nth-of-type(5n) { animation-delay: 1.2s; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+    #snow { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .santa-hat { position: absolute; top: -20px; right: -16px; width: 46px; transform: rotate(18deg); pointer-events: none; }
+    .xmas-greeting { text-align: center; color: #FCEFC4; font-size: .82rem; font-weight: 600; letter-spacing: .06em;
+      margin-top: 8px; text-shadow: 0 0 12px rgba(255,214,140,.45); }
+    @media (prefers-reduced-motion: reduce) {
+      .xmas-stars, .xmas-lights .bulb { animation: none; }
+    }
   </style>
 </head>
 <body>
 
+{% set xmas = (now_dt.month == 12) or (now_dt.month == 1 and now_dt.day <= 6) %}
+{% if xmas %}
+<div class="xmas-bg">
+  <div class="xmas-stars"></div>
+  <div class="xmas-moon"></div>
+  <!-- 전구 장식 -->
+  <svg class="xmas-lights" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 10 Q 100 70 200 18 Q 300 70 400 18 Q 500 70 600 18 Q 700 70 800 18 Q 900 70 1000 18 Q 1100 70 1200 10"
+          fill="none" stroke="#1F2A1F" stroke-width="2"/>
+    {% set bulbs = [(50,38,'#FF4D5E'),(100,46,'#FFD166'),(150,38,'#4ADE80'),(250,38,'#60A5FA'),(300,46,'#FF4D5E'),(350,38,'#FFD166'),
+                    (450,38,'#4ADE80'),(500,46,'#60A5FA'),(550,38,'#FF4D5E'),(650,38,'#FFD166'),(700,46,'#4ADE80'),(750,38,'#60A5FA'),
+                    (850,38,'#FF4D5E'),(900,46,'#FFD166'),(950,38,'#4ADE80'),(1050,38,'#60A5FA'),(1100,46,'#FF4D5E'),(1150,38,'#FFD166')] %}
+    {% for x, y, c in bulbs %}
+    <ellipse class="bulb" cx="{{ x }}" cy="{{ y + 9 }}" rx="5" ry="8" fill="{{ c }}" style="filter:drop-shadow(0 0 6px {{ c }})"/>
+    {% endfor %}
+  </svg>
+  <!-- 눈 덮인 언덕과 트리 -->
+  <svg class="xmas-ground" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 170 Q 300 110 600 160 T 1200 140 V300 H0Z" fill="#2B4A6B" opacity=".55"/>
+    {% for x, h in [(90,120),(170,90),(1010,130),(1100,95),(1160,70),(40,70)] %}
+    <g transform="translate({{ x }}, {{ 230 - h }})">
+      <polygon points="0,0 {{ h*0.32 }},{{ h*0.45 }} {{ -h*0.32 }},{{ h*0.45 }}" fill="#0F3B2E"/>
+      <polygon points="0,{{ h*0.25 }} {{ h*0.42 }},{{ h*0.75 }} {{ -h*0.42 }},{{ h*0.75 }}" fill="#124535"/>
+      <polygon points="0,{{ h*0.5 }} {{ h*0.52 }},{{ h }} {{ -h*0.52 }},{{ h }}" fill="#145040"/>
+      <polygon points="0,0 {{ h*0.12 }},{{ h*0.17 }} {{ -h*0.12 }},{{ h*0.17 }}" fill="#EAF2FA"/>
+    </g>
+    {% endfor %}
+    <path d="M0 225 Q 250 195 520 222 T 1200 210 V300 H0Z" fill="#E6EEF7"/>
+    <path d="M0 255 Q 300 235 650 258 T 1200 248 V300 H0Z" fill="#F6FAFE"/>
+  </svg>
+</div>
+<canvas id="snow"></canvas>
+{% else %}
 <div class="bg-photo"></div>
+{% endif %}
 
 <div class="login-wrap">
 
   <!-- 브랜드 헤더 -->
   <div class="brand-header">
-    <div style="width:60px;height:60px;background:#CC1625;border-radius:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(204,22,37,.28);margin:0 auto 14px">
+    <div style="position:relative;width:60px;height:60px;background:#CC1625;border-radius:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(204,22,37,.28);margin:0 auto 14px">
       <i class="fa-solid fa-plane-departure" style="color:white;font-size:24px;"></i>
+      {% if xmas %}
+      <svg class="santa-hat" viewBox="0 0 60 50" aria-hidden="true">
+        <path d="M8 38 Q 22 4 46 10 Q 40 22 44 34 Z" fill="#E11D2E"/>
+        <circle cx="47" cy="11" r="6" fill="#fff"/>
+        <rect x="4" y="34" width="44" height="11" rx="5.5" fill="#fff"/>
+      </svg>
+      {% endif %}
     </div>
     <div class="brand-name">ZEGO</div>
     <div class="brand-tagline">{{ T('login.system_name') }}</div>
+    {% if xmas %}<div class="xmas-greeting">✦ Merry Christmas &amp; Happy New Year ✦</div>{% endif %}
   </div>
 
   <!-- 로그인 카드 -->
@@ -291,6 +367,33 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
+  // 눈 내리는 효과 (크리스마스 시즌에만 캔버스가 있음)
+  (function () {
+    const cv = document.getElementById('snow');
+    if (!cv || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = cv.getContext('2d');
+    let W, H, flakes = [];
+    function resize() {
+      W = cv.width = window.innerWidth; H = cv.height = window.innerHeight;
+      const n = Math.min(160, Math.round(W * H / 9000));
+      flakes = Array.from({length: n}, () => ({
+        x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.4 + .8,
+        s: Math.random() * .8 + .4, d: Math.random() * Math.PI * 2, o: Math.random() * .5 + .5}));
+    }
+    function tick() {
+      ctx.clearRect(0, 0, W, H);
+      for (const f of flakes) {
+        f.y += f.s; f.d += .01; f.x += Math.sin(f.d) * .5;
+        if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${f.o})`; ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    window.addEventListener('resize', resize);
+    resize(); tick();
+  })();
+
   const form = document.getElementById('loginForm');
   form.addEventListener('submit', () => {
     const btn  = document.getElementById('loginBtn');
