@@ -243,10 +243,20 @@
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
     #snow { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
     .santa-hat { position: absolute; top: -20px; right: -16px; width: 46px; transform: rotate(18deg); pointer-events: none; }
+    /* 밤하늘을 가로지르는 비행기 */
+    .xmas-plane { position: absolute; top: 19%; left: 0; width: 300px; animation: fly 34s linear infinite; }
+    .xmas-plane .nav-red, .xmas-plane .nav-white { animation: navblink 1.2s steps(1) infinite; }
+    .xmas-plane .nav-white { animation-delay: .6s; }
+    @keyframes navblink { 0% { opacity: 1; } 50% { opacity: .15; } }
+    @keyframes fly {
+      0%   { transform: translate(-260px, 30px) rotate(-4deg); }
+      100% { transform: translate(calc(100vw + 40px), -60px) rotate(-4deg); }
+    }
     .xmas-greeting { text-align: center; color: #FCEFC4; font-size: .82rem; font-weight: 600; letter-spacing: .06em;
       margin-top: 8px; text-shadow: 0 0 12px rgba(255,214,140,.45); }
     @media (prefers-reduced-motion: reduce) {
-      .xmas-stars, .xmas-lights .bulb { animation: none; }
+      .xmas-stars, .xmas-lights .bulb, .xmas-plane .nav-red, .xmas-plane .nav-white { animation: none; }
+      .xmas-plane { animation: none; transform: translate(8vw, 0) rotate(-4deg); }
     }
   </style>
 </head>
@@ -257,6 +267,29 @@
 <div class="xmas-bg">
   <div class="xmas-stars"></div>
   <div class="xmas-moon"></div>
+  <!-- 이스타항공 비행기 -->
+  <svg class="xmas-plane" viewBox="0 0 230 70" aria-hidden="true">
+    <defs>
+      <linearGradient id="trail" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+    </defs>
+    <rect x="0" y="37" width="58" height="3" rx="1.5" fill="url(#trail)"/>
+    <!-- 꼬리날개 -->
+    <path d="M60 36 L48 8 L64 8 L82 34 Z" fill="#CC1625"/>
+    <path d="M58 37 L46 46 L60 46 L72 38 Z" fill="#B01220"/>
+    <!-- 동체 -->
+    <path d="M56 34 Q 60 28 80 28 L196 28 Q 214 28 222 36 Q 214 44 196 44 L80 44 Q 62 44 56 38 Z" fill="#F8FAFC"/>
+    <path d="M70 40 L210 40 Q 205 44 196 44 L80 44 Q 72 44 70 40 Z" fill="#CC1625"/>
+    <!-- 창문 -->
+    {% for wx in range(96, 196, 9) %}<rect x="{{ wx }}" y="31.5" width="4" height="3.4" rx="1.2" fill="#1E3A5F"/>{% endfor %}
+    <path d="M208 30.5 Q 215 32 218 35 L209 35 Z" fill="#1E3A5F"/>
+    <text x="120" y="39" font-size="5.2" font-weight="800" fill="#CC1625" letter-spacing=".6" font-family="Pretendard, sans-serif">EASTAR JET</text>
+    <!-- 날개·엔진 -->
+    <path d="M118 40 L146 40 L120 62 L108 62 Z" fill="#D6DEE8"/>
+    <rect x="118" y="46" width="20" height="7" rx="3.5" fill="#CBD5E1"/>
+    <!-- 항법등 -->
+    <circle class="nav-red" cx="114" cy="61" r="2" fill="#FF3B3B" style="filter:drop-shadow(0 0 4px #FF3B3B)"/>
+    <circle class="nav-white" cx="49" cy="9" r="1.8" fill="#FFFFFF" style="filter:drop-shadow(0 0 4px #FFFFFF)"/>
+  </svg>
   <!-- 전구 장식 -->
   <svg class="xmas-lights" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 10 Q 100 70 200 18 Q 300 70 400 18 Q 500 70 600 18 Q 700 70 800 18 Q 900 70 1000 18 Q 1100 70 1200 10"
