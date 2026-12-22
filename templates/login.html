@@ -244,15 +244,22 @@
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
     #snow { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
     .santa-hat { position: absolute; top: -20px; right: -16px; width: 46px; transform: rotate(18deg); pointer-events: none; }
-    /* 배경 사진 속 비행기가 끌고 가는 현수막: Good Bye EASTARJET (위치는 스크립트가 사진 좌표로 맞춤) */
-    .tow-fixed { position: absolute; left: -9999px; top: 0; display: flex; align-items: center;
-      transform-origin: right center; transform: translate(-100%, -50%) rotate(-11deg); font-size: 14px; }
+    /* 사진에서 오려낸 이스타항공 비행기가 'Good Bye EASTARJET' 현수막을 끌고 하늘을 가로지름 */
+    .xmas-flight { position: absolute; left: 0; top: 0; width: clamp(240px, 22vw, 420px);
+      font-size: clamp(10px, .95vw, 16px); animation: fly 20s linear infinite; }
+    .xmas-flight > img { width: 100%; display: block; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
+    /* 현수막 오른쪽 끝을 꼬리(사진 기준 가로 8%, 세로 65%)에 붙임 */
+    .tow { position: absolute; left: 8%; top: 65%; display: flex; align-items: center;
+      transform-origin: right center; transform: translate(-100%, -50%) rotate(-11deg); }
+    @keyframes fly {
+      0%   { transform: translate(calc(-100% - 12em), 52vh); }
+      100% { transform: translate(calc(100vw + 2em), 22vh); }
+    }
     .tow-banner { flex: none; display: flex; flex-direction: column; align-items: center; gap: .15em; background: #fff;
       padding: .4em .7em .45em; border-radius: 4px 12px 12px 4px; line-height: 1.1;
       box-shadow: 0 6px 20px rgba(0,0,0,.35); transform-origin: right center; animation: flutter 1.5s ease-in-out infinite; }
     .tow-banner .gb { font-weight: 800; font-style: italic; color: #1E3A5F; white-space: nowrap; letter-spacing: .02em; }
     .tow-banner img { height: 1.45em; display: block; }
-    .tow-fixed.off { visibility: hidden; }
     .tow-rope { flex: none; width: 2em; height: 1.6em; }
     @keyframes flutter { 0%, 100% { transform: skewY(0deg); } 50% { transform: skewY(-2.5deg) scaleY(.96); } }
     .xmas-greeting { text-align: center; color: #FCEFC4; font-size: clamp(1.05rem, 2.2vw, 1.4rem); font-weight: 800; letter-spacing: .06em;
@@ -260,6 +267,7 @@
       width: max-content; max-width: 92vw; position: relative; left: 50%; transform: translateX(-50%); }
     @media (prefers-reduced-motion: reduce) {
       .tow-banner { animation: none; }
+      .xmas-flight { animation: none; transform: translate(14vw, 18vh); }
     }
   </style>
 </head>
@@ -268,9 +276,12 @@
 {% set xmas = (now_dt.month == 12) or (now_dt.month == 1 and now_dt.day <= 6) %}
 {% if xmas %}
 <div class="xmas-bg">
-  <div class="tow-fixed" id="towFixed" aria-hidden="true">
-    <div class="tow-banner"><span class="gb">Good Bye</span><img src="{{ url_for('static', filename='img/eastarjet-logo.png') }}" alt=""></div>
-    <svg class="tow-rope" viewBox="0 0 60 30" preserveAspectRatio="none"><path d="M0 15 Q 30 22 60 15" fill="none" stroke="#E2E8F0" stroke-width="1.5"/></svg>
+  <div class="xmas-flight" aria-hidden="true">
+    <img src="{{ url_for('static', filename='img/xmas-plane.png') }}" alt="">
+    <div class="tow">
+      <div class="tow-banner"><span class="gb">Good Bye</span><img src="{{ url_for('static', filename='img/eastarjet-logo.png') }}" alt=""></div>
+      <svg class="tow-rope" viewBox="0 0 60 30" preserveAspectRatio="none"><path d="M0 15 Q 30 22 60 15" fill="none" stroke="#E2E8F0" stroke-width="1.5"/></svg>
+    </div>
   </div>
 </div>
 <canvas id="snow"></canvas>
@@ -357,24 +368,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-  // 현수막을 배경 사진 속 비행기 꼬리에 붙임
-  (function () {
-    const el = document.getElementById('towFixed');
-    if (!el) return;
-    const IW = 1344, IH = 756, TX = 206, TY = 257;
-    function place() {
-      const W = window.innerWidth, H = window.innerHeight, sc = Math.max(W / IW, H / IH);
-      el.style.left = ((W - IW * sc) / 2 + TX * sc) + 'px';
-      el.style.top = ((H - IH * sc) / 2 + TY * sc) + 'px';
-      el.style.fontSize = Math.max(10, 12 * sc) + 'px';
-      // 화면 왼쪽 밖으로 잘리면(좁은 화면) 숨김
-      el.classList.remove('off');
-      el.classList.toggle('off', el.getBoundingClientRect().left < 4);
-    }
-    window.addEventListener('resize', place);
-    place();
-  })();
-
   // 눈 내리는 효과 (크리스마스 시즌에만 캔버스가 있음)
   (function () {
     const cv = document.getElementById('snow');
