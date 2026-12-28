@@ -1395,6 +1395,28 @@ def _trs_fix_freezone_name(conn):
 
 # ── DB 초기화 ─────────────────────────────────────────────────────────────────
 
+def _add_form_types_1229(conn, pg):
+    """운송양식 추가(26.12.29): Exit-Seat Sticker 를 Kor/Eng 로 구분(기존 항목은 신청 숨김, 재고·이력 보존),
+    Pet Cage(Box) 추가. 이미 있으면 건너뜀(여러 번 실행해도 안전)."""
+    t = 'TRUE' if pg else '1'
+    base = conn.execute("SELECT unit, unit_detail, unit_price, min_threshold, sort_order "
+                        "FROM form_types WHERE name=%s", ('Exit-Seat Sticker',)).fetchone()
+    if base:
+        conn.execute(f"UPDATE form_types SET request_hidden={t} WHERE name=%s", ('Exit-Seat Sticker',))
+        so = base['sort_order']
+        for i, nm in enumerate(('Exit-Seat Sticker(Kor)', 'Exit-Seat Sticker(Eng)'), 1):
+            if conn.execute("SELECT 1 FROM form_types WHERE name=%s", (nm,)).fetchone():
+                continue
+            conn.execute("UPDATE form_types SET sort_order = sort_order + 1 WHERE sort_order > %s", (so + i - 1,))
+            conn.execute(f"INSERT INTO form_types (name, unit, unit_detail, unit_price, min_threshold, sort_order, is_active) "
+                         f"VALUES (%s,%s,%s,%s,%s,%s,{t})",
+                         (nm, base['unit'], base['unit_detail'], base['unit_price'], base['min_threshold'], so + i))
+    if not conn.execute("SELECT 1 FROM form_types WHERE name=%s", ('Pet Cage(Box)',)).fetchone():
+        mx = conn.execute("SELECT MAX(sort_order) AS m FROM form_types").fetchone()['m'] or 0
+        conn.execute(f"INSERT INTO form_types (name, unit, unit_detail, unit_price, min_threshold, sort_order, is_active) "
+                     f"VALUES (%s,%s,%s,%s,%s,%s,{t})", ('Pet Cage(Box)', '묶음', '20개', 0, 1, mx + 1))
+
+
 def init_db():
     global _DB_INITIALIZED
     if _DB_INITIALIZED:
@@ -1491,6 +1513,17 @@ def init_db():
             _mig_reqhide = conn.execute(
                 "SELECT name FROM _migrations WHERE name=%s", ('add_form_types_request_hidden',)
             ).fetchone()
+            _mig_ft1229 = conn.execute(
+                "SELECT name FROM _migrations WHERE name=%s", ('add_form_types_1229',)
+            ).fetchone()
+            if not _mig_ft1229 and _mig_reqhide:
+                try:
+                    _add_form_types_1229(conn, pg=True)
+                    conn.execute("INSERT INTO _migrations (name) VALUES (%s)", ('add_form_types_1229',))
+                    conn.commit()
+                except Exception as _e:
+                    conn.rollback()
+                    print(f'[data_migration/form_types_1229] {_e}')
             if not _mig_reqhide:
                 try:
                     conn.execute(
