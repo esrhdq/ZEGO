@@ -7560,7 +7560,7 @@ def _catalog_matrix_data(conn):
     branches_gimpo, branches_city, branches_incheon = _matrix_branch_groups(conn)
 
     rows = conn.execute(
-        "SELECT ri.item_code, COALESCE(cd.name, ri.item_name) AS item_name, "
+        "SELECT ri.id AS item_id, r.id AS req_id, ri.item_code, COALESCE(cd.name, ri.item_name) AS item_name, "
         "r.branch_id, ri.quantity, r.created_at, r.status, ri.item_status "
         "FROM catalog_request_items ri "
         "JOIN catalog_requests r ON r.id = ri.request_id "
@@ -7782,6 +7782,14 @@ def catalog_matrix_export():
 
     ws.freeze_panes = 'B3'
 
+    # ── 두 번째 시트: 신청 상세 (요청사유·요청언어·요청 문구·추가 입력 항목·시안 이미지) ──
+    if period_param == 'ALL':
+        detail_pairs = resolved_rows
+    else:
+        detail_pairs = [(r, rt) for r, rt in resolved_rows if rt == period_param]
+    _write_catalog_detail_sheet(wb, [(dict(r), rt) for r, rt in detail_pairs],
+                                _fill, _font, _center, _left, border_thin, NAVY, WHITE)
+
     buf = BytesIO()
     wb.save(buf)
     buf.seek(0)
@@ -7792,6 +7800,69 @@ def catalog_matrix_export():
         as_attachment=True,
         download_name=f'운송아이템신청현황_{sheet_title}.xlsx'
     )
+
+
+def _write_catalog_detail_sheet(wb, pairs, _fill, _font, _center, _left, border, NAVY, WHITE):
+    """승인된 운송아이템 신청 항목을 한 줄씩: 신청 정보 + 커스텀 요청 내용 + 시안 이미지(셀에 삽입)."""
+    import base64, json
+    from openpyxl.utils import get_column_letter
+    ws = wb.create_sheet('신청 상세')
+    headers = [('기간', 16), ('신청번호', 9), ('지점코드', 9), ('지점명', 12), ('신청일', 12), ('아이템', 26),
+               ('구분', 12), ('수량', 7), ('요청사유', 30), ('요청언어', 16), ('요청 문구', 30),
+               ('추가 입력 항목', 30), ('전체 요청사항', 30), ('시안 이미지', 36)]
+    for c, (h, w) in enumerate(headers, 1):
+        cell = ws.cell(1, c, h)
+        cell.fill = _fill(NAVY); cell.font = _font(True, WHITE, 9); cell.alignment = _center(); cell.border = border
+        ws.column_dimensions[get_column_letter(c)].width = w
+    ws.row_dimensions[1].height = 20
+    ws.freeze_panes = 'A2'
+    if not pairs:
+        return
+    conn = get_db()
+    try:
+        ids = [r['item_id'] for r, _ in pairs]
+        ph = ','.join(['%s'] * len(ids))
+        det = {d['id']: dict(d) for d in conn.execute(
+            'SELECT ri.id, ri.item_cat, ri.request_reason, ri.request_lang, ri.custom_text, ri.custom_img_data, '
+            'r.notes, b.code AS branch_code, b.name AS branch_name, COALESCE(f.custom_fields_answer, \'\') AS answers '
+            'FROM catalog_request_items ri JOIN catalog_requests r ON r.id = ri.request_id '
+            'LEFT JOIN branches b ON b.id = r.branch_id '
+            f'LEFT JOIN catalog_request_item_fields f ON f.request_item_id = ri.id WHERE ri.id IN ({ph})',
+            tuple(ids)).fetchall()}
+    finally:
+        conn.close()
+    IMG_COL = len(headers)
+    for i, (r, period) in enumerate(pairs, 2):
+        d = det.get(r['item_id'], {})
+        try:
+            ans = json.loads(d.get('answers') or '{}')
+        except Exception:
+            ans = {}
+        ans_txt = '\n'.join(f'{k}: {v}' for k, v in ans.items() if str(v).strip())
+        vals = [period or '-', r['req_id'], d.get('branch_code', ''), d.get('branch_name', ''),
+                dt_filter(r['created_at'], '%Y-%m-%d'), r['item_name'], d.get('item_cat') or '', r['quantity'],
+                d.get('request_reason') or '', d.get('request_lang') or '', d.get('custom_text') or '',
+                ans_txt, d.get('notes') or '', '']
+        for c, v in enumerate(vals, 1):
+            cell = ws.cell(i, c, v)
+            cell.font = _font(size=9); cell.border = border
+            cell.alignment = _center() if c in (2, 3, 5, 8) else _left()
+        ws.row_dimensions[i].height = 30
+        img_data = d.get('custom_img_data') or ''
+        if img_data.startswith('data:image') and ',' in img_data:
+            try:
+                from PIL import Image as PILImage
+                from openpyxl.drawing.image import Image as XLImage
+                im = PILImage.open(BytesIO(base64.b64decode(img_data.split(',', 1)[1])))
+                im = im.convert('RGBA') if im.mode in ('P', 'LA') else im
+                im.thumbnail((240, 180))
+                out = BytesIO(); im.save(out, format='PNG'); out.seek(0)
+                xl = XLImage(out)
+                xl.anchor = f'{get_column_letter(IMG_COL)}{i}'
+                ws.add_image(xl)
+                ws.row_dimensions[i].height = max(30, im.size[1] * 0.75 + 6)
+            except Exception as e:
+                ws.cell(i, IMG_COL, f'(이미지 변환 실패: {type(e).__name__})')
 
 
 @app.route('/admin/form-type/<int:form_id>/memo', methods=['POST'])
