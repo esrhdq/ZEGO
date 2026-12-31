@@ -1417,6 +1417,73 @@ def _add_form_types_1229(conn, pg):
                      f"VALUES (%s,%s,%s,%s,%s,%s,{t})", ('Pet Cage(Box)', '묶음', '20개', 0, 1, mx + 1))
 
 
+def _ensure_catalog_prices(conn):
+    """운송아이템 단가 테이블 — catalog_defs 는 트래픽이 많아 ALTER 대신 별도 테이블."""
+    conn.execute('CREATE TABLE IF NOT EXISTS catalog_item_prices ('
+                 'item_code TEXT PRIMARY KEY, unit_price INTEGER NOT NULL DEFAULT 0)')
+
+
+def _seed_catalog_prices_0105(conn):
+    """운송아이템 단가 1차 입력(27.01.05, 공항서비스팀 요청). 이름·카테고리로 매칭, 이미 단가가 있으면 건너뜀.
+    반환: [(아이템명, 단가)] 적용 목록."""
+    import re as _re
+    norm = lambda v: _re.sub(r'\s+', '', (v or '')).lower()
+    rules = [  # (조건, 단가) — 위에서부터 처음 맞는 규칙 적용
+        (lambda n, c, d: '보드마카' in n, 100000),
+        (lambda n, c, d: '테스트유닛' in n, 840000),
+        (lambda n, c, d: '약관거치대' in n, 14000),
+        (lambda n, c, d: '구제접수처' in n and '카운터형' in n, 20000),
+        (lambda n, c, d: '마감' in n, 60000),
+        (lambda n, c, d: '카운터종합안내문' in n, 20000),
+        (lambda n, c, d: 'correction' in d or 'corr' in n, 20000),
+        (lambda n, c, d: c == '스탠션' and n.startswith('고정형'), 145000),
+        (lambda n, c, d: c == 'x-banner', 80000),
+    ]
+    priced = {r['item_code'] for r in conn.execute('SELECT item_code FROM catalog_item_prices').fetchall()}
+    applied = []
+    for it in conn.execute('SELECT code, name, cat, sub_desc FROM catalog_defs WHERE user_deleted IS NOT TRUE').fetchall():
+        if it['code'] in priced:
+            continue
+        n, c, d = norm(it['name']), norm(it['cat']), norm(it['sub_desc'])
+        for cond, price in rules:
+            if cond(n, c, d):
+                conn.execute('INSERT INTO catalog_item_prices (item_code, unit_price) VALUES (%s,%s)', (it['code'], price))
+                applied.append((it['name'], price))
+                break
+    return applied
+
+
+def _get_catalog_prices(conn):
+    try:
+        return {r['item_code']: r['unit_price'] for r in conn.execute(
+            'SELECT item_code, unit_price FROM catalog_item_prices').fetchall()}
+    except Exception:
+        try:
+            conn.rollback()
+        except Exception:
+            pass
+        return {}
+
+
+def _set_item_price(conn, item_code, raw):
+    """관리자 아이템 저장 시 단가 반영. 빈칸이면 0(미입력)."""
+    try:
+        price = max(0, int(str(raw or '0').replace(',', '').strip() or 0))
+    except ValueError:
+        price = 0
+    try:
+        _ensure_catalog_prices(conn)
+        conn.execute('DELETE FROM catalog_item_prices WHERE item_code=%s', (item_code,))
+        conn.execute('INSERT INTO catalog_item_prices (item_code, unit_price) VALUES (%s,%s)', (item_code, price))
+        conn.commit()
+    except Exception as _e:
+        try:
+            conn.rollback()
+        except Exception:
+            pass
+        print(f'[set_item_price] {_e}')
+
+
 def init_db():
     global _DB_INITIALIZED
     if _DB_INITIALIZED:
@@ -1513,6 +1580,19 @@ def init_db():
             _mig_reqhide = conn.execute(
                 "SELECT name FROM _migrations WHERE name=%s", ('add_form_types_request_hidden',)
             ).fetchone()
+            _mig_catprice = conn.execute(
+                "SELECT name FROM _migrations WHERE name=%s", ('add_catalog_prices_0105',)
+            ).fetchone()
+            if not _mig_catprice:
+                try:
+                    _ensure_catalog_prices(conn)
+                    _applied = _seed_catalog_prices_0105(conn)
+                    print(f'[data_migration/catalog_prices] {len(_applied)}: {_applied}')
+                    conn.execute("INSERT INTO _migrations (name) VALUES (%s)", ('add_catalog_prices_0105',))
+                    conn.commit()
+                except Exception as _e:
+                    conn.rollback()
+                    print(f'[data_migration/catalog_prices] {_e}')
             _mig_ft1229 = conn.execute(
                 "SELECT name FROM _migrations WHERE name=%s", ('add_form_types_1229',)
             ).fetchone()
@@ -2407,6 +2487,7 @@ def init_db():
             try:
                 _ensure_trs_tables(conn, pg=False)
                 _ensure_trs_plan_tables(conn, pg=False)
+                _ensure_catalog_prices(conn)
                 _trs_fold_common_settings(conn)
                 _trs_items_unify(conn, pg=False)
                 conn.commit()
@@ -4761,10 +4842,12 @@ def _get_catalog_items(conn):
             "SELECT cd.code, cd.img, cd.name, cd.cat, cd.sub_desc, cd.sort_order, "
             "COALESCE(cif.custom_fields, '') AS custom_fields, "
             "COALESCE(cio.options, '') AS req_options_raw, "
+            "COALESCE(cip.unit_price, 0) AS unit_price, "
             "CASE WHEN COALESCE(cd.img_data,'')!='' THEN 1 ELSE 0 END AS is_custom "
             'FROM catalog_defs cd '
             'LEFT JOIN catalog_item_fields cif ON cif.item_code = cd.code '
             'LEFT JOIN catalog_item_options cio ON cio.item_code = cd.code '
+            'LEFT JOIN catalog_item_prices cip ON cip.item_code = cd.code '
             'WHERE cd.user_deleted IS NOT TRUE'
         ).fetchall()
     except Exception:
@@ -6175,6 +6258,7 @@ def catalog_add():
         return _fail(f'저장 중 오류가 발생했습니다: {_e}')
     _set_item_custom_fields(conn, code, custom_fields)
     _set_item_req_options(conn, code, request.form.get('req_options'))
+    _set_item_price(conn, code, request.form.get('unit_price'))
     conn.close()
     _invalidate_catalog_cache()
     if is_ajax:
@@ -6289,6 +6373,7 @@ def catalog_update():
         return jsonify({'ok': False, 'msg': _get_T()('srv.save_error').format(e=_e)}), 500
     _set_item_custom_fields(conn, new_code, custom_fields)
     _set_item_req_options(conn, new_code, request.form.get('req_options'))
+    _set_item_price(conn, new_code, request.form.get('unit_price'))
     import json as _json
     req_opts = _json.dumps(_get_item_req_options(conn, new_code, cat))
     conn.close()
@@ -7570,11 +7655,13 @@ def _catalog_matrix_data(conn):
     ).fetchall()
 
     # 삭제되었거나 카탈로그에 없는(커스텀 신규 항목 등) 코드는 목록 끝에 추가
-    matrix_items = [dict(c) for c in catalog_items]
+    prices = _get_catalog_prices(conn)
+    matrix_items = [dict(c, unit_price=prices.get(c['code'], 0)) for c in catalog_items]
     for row in rows:
         if row['item_code'] not in known_codes:
             known_codes.add(row['item_code'])
-            matrix_items.append({'code': row['item_code'], 'name': row['item_name']})
+            matrix_items.append({'code': row['item_code'], 'name': row['item_name'],
+                                 'unit_price': prices.get(row['item_code'], 0)})
 
     # 신청 기간 이력 — catalog_requests엔 기간 제목 컬럼이 없어 신청일 기준으로 소급 추론
     settings_hist = conn.execute(
@@ -7721,8 +7808,17 @@ def catalog_matrix_export():
     # 열 너비
     total_data_cols = len(branches_gimpo) + 1 + len(branches_city) + 1 + len(branches_incheon) + 1
     ws.column_dimensions['A'].width = 30
-    for col_idx in range(2, 2 + total_data_cols):
+    ws.column_dimensions['B'].width = 11
+    for col_idx in range(3, 3 + total_data_cols):
         ws.column_dimensions[get_column_letter(col_idx)].width = 9
+    QTY_COL, AMT_COL = 3 + total_data_cols, 4 + total_data_cols
+    ws.column_dimensions[get_column_letter(QTY_COL)].width = 9
+    ws.column_dimensions[get_column_letter(AMT_COL)].width = 14
+    for col_, txt in ((2, '단가'), (QTY_COL, '합계'), (AMT_COL, '금액')):
+        ws.merge_cells(start_row=1, start_column=col_, end_row=2, end_column=col_)
+        c_ = ws.cell(1, col_, txt)
+        c_.fill = _fill(NAVY); c_.font = _font(True, WHITE, 9); c_.alignment = _center(); c_.border = border_thin
+        ws.cell(2, col_).border = border_thin
 
     # ── 행 1: 그룹 헤더 (아이템명 | 김포공항 | 도심공항 | 인천공항) ─────────────────
     ws.row_dimensions[1].height = 20
@@ -7736,14 +7832,16 @@ def catalog_matrix_export():
     cell.fill = _fill(NAVY); cell.border = border_thin
 
     total_data_cols, col_info = _write_matrix_excel_headers(
-        ws, groups, _fill, _font, _center, border_thin, GRAY2
+        ws, groups, _fill, _font, _center, border_thin, GRAY2, start_col=3
     )
+    WON = '#,##0'
 
     # ── 데이터 행 ────────────────────────────────────────────────
     cur_row = 3
 
     def write_data_rows(ws_ref, pv, start_row):
         r = start_row
+        grand = 0
         for it in matrix_items:
             ws_ref.row_dimensions[r].height = 15
             it_data = pv.get(it['code'], {})
@@ -7751,14 +7849,31 @@ def catalog_matrix_export():
                 ws_ref, r, it['name'], it_data, col_info,
                 _fill, _font, _center, _left, border_thin, GRAY
             )
+            price = it.get('unit_price') or 0
+            qty = sum(it_data.values())
+            amt = qty * price
+            grand += amt
+            for col_, v, bold in ((2, price or '', False), (QTY_COL, qty or '', True), (AMT_COL, amt or '', True)):
+                c_ = ws_ref.cell(r, col_, v)
+                c_.font = _font(bold, '1E293B', 9); c_.border = border_thin
+                c_.alignment = Alignment(horizontal='right', vertical='center')
+                if col_ != QTY_COL:
+                    c_.number_format = WON
             r += 1
-        return r
+        # 금액 합계 행
+        ws_ref.merge_cells(start_row=r, start_column=1, end_row=r, end_column=QTY_COL)
+        c_ = ws_ref.cell(r, 1, '금액 합계')
+        c_.fill = _fill(GRAY); c_.font = _font(True, '1E293B', 9); c_.alignment = Alignment(horizontal='right', vertical='center')
+        c_ = ws_ref.cell(r, AMT_COL, grand)
+        c_.fill = _fill(GRAY); c_.font = _font(True, 'B91C1C', 9); c_.number_format = WON; c_.border = border_thin
+        c_.alignment = Alignment(horizontal='right', vertical='center')
+        return r + 1
 
     if period_param == 'ALL' and export_periods:
         for t in export_periods:
             ws.row_dimensions[cur_row].height = 16
             ws.merge_cells(start_row=cur_row, start_column=1,
-                           end_row=cur_row,   end_column=1 + total_data_cols)
+                           end_row=cur_row,   end_column=AMT_COL)
             c = ws.cell(cur_row, 1, f'  {t}')
             c.fill = _fill(DIVBG); c.font = _font(True, WHITE, 9)
             c.alignment = _left(); c.border = border_thin
@@ -7773,14 +7888,14 @@ def catalog_matrix_export():
         if export_periods:
             ws.row_dimensions[cur_row].height = 16
             ws.merge_cells(start_row=cur_row, start_column=1,
-                           end_row=cur_row,   end_column=1 + total_data_cols)
+                           end_row=cur_row,   end_column=AMT_COL)
             c = ws.cell(cur_row, 1, f'  {export_periods[0]}')
             c.fill = _fill(DIVBG); c.font = _font(True, WHITE, 9)
             c.alignment = _left(); c.border = border_thin
             cur_row += 1
         cur_row = write_data_rows(ws, pivot, cur_row)
 
-    ws.freeze_panes = 'B3'
+    ws.freeze_panes = 'C3'
 
     # ── 두 번째 시트: 신청 상세 (요청사유·요청언어·요청 문구·추가 입력 항목·시안 이미지) ──
     if period_param == 'ALL':

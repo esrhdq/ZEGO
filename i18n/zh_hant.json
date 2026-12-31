@@ -1477,5 +1477,11 @@
   "catreqdet.item_status_rejected": "已拒絕",
   "catreqdet.item_status_pending": "待處理",
   "chpw.rules": "至少8位，包含大寫字母、小寫字母、數字、特殊字元中的3種以上。不能包含與目前密碼連續4個以上相同的字元。",
-  "pw.validate_same_old": "新密碼不能包含與目前密碼連續4個以上相同的字元。"
+  "pw.validate_same_old": "新密碼不能包含與目前密碼連續4個以上相同的字元。",
+  "catmatrix.unit_price": "單價",
+  "catmatrix.total_qty": "合計",
+  "catmatrix.amount": "金額",
+  "catmatrix.amount_total": "金額合計",
+  "cat.unit_price": "單價（韓元）",
+  "cat.unit_price_hint": "（用於矩陣金額計算，選填）"
 }

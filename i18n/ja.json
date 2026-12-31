@@ -1477,5 +1477,11 @@
   "catreqdet.item_status_rejected": "却下",
   "catreqdet.item_status_pending": "審査中",
   "chpw.rules": "8文字以上、英大文字・小文字・数字・記号のうち3種類以上。現在のパスワードと4文字以上連続して重なるものは使用できません。",
-  "pw.validate_same_old": "現在のパスワードと4文字以上連続して同じパスワードは使用できません。"
+  "pw.validate_same_old": "現在のパスワードと4文字以上連続して同じパスワードは使用できません。",
+  "catmatrix.unit_price": "単価",
+  "catmatrix.total_qty": "合計",
+  "catmatrix.amount": "金額",
+  "catmatrix.amount_total": "金額合計",
+  "cat.unit_price": "単価（ウォン）",
+  "cat.unit_price_hint": "（マトリックス金額計算用・任意）"
 }

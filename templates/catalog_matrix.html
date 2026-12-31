@@ -115,6 +115,10 @@
   /* 합계 열 */
   td.col-total { background: #f8fafc; font-weight: 700; color: #1e293b; }
   th.col-total { background: #334155 !important; }
+  .col-price { text-align: right !important; white-space: nowrap; padding-right: 8px !important; color: #475569; }
+  .col-amount { text-align: right !important; white-space: nowrap; padding-right: 8px !important; font-weight: 700; color: #1E293B; }
+  .row-amount-total td { background: #F1F5F9 !important; font-weight: 800; text-align: right; }
+  .row-amount-total .col-amount { color: #B91C1C; }
 </style>
 
 <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
@@ -160,14 +164,17 @@
 ] %}
 
 {# ── 컬럼 수 계산 (분기 구분 행 colspan용) ── #}
-{% set total_cols = (branches_gimpo|length) + (branches_city|length) + (branches_incheon|length) + 4 %}
+{% set total_cols = (branches_gimpo|length) + (branches_city|length) + (branches_incheon|length) + 7 %}
 
 {# ── 데이터 행 렌더 매크로 ── #}
 {% macro render_rows(pv) %}
+{% set grand = namespace(v=0) %}
 {% for it in matrix_items %}
 {% set it_pivot = pv.get(it.code, {}) %}
+{% set item_total = namespace(v=0) %}
 <tr>
   <td class="col-form">{{ it.name }}</td>
+  <td class="col-price">{{ '{:,}'.format(it.unit_price) if it.unit_price else '—' }}</td>
   {% for key, label, branches in branch_groups %}
   {% set group_total = namespace(v=0) %}
   {% for b in branches %}
@@ -182,9 +189,18 @@
     </td>
   {% endfor %}
   <td class="col-total">{% if group_total.v > 0 %}{{ group_total.v }}{% endif %}</td>
+  {% set item_total.v = item_total.v + group_total.v %}
   {% endfor %}
+  {% set amt = item_total.v * (it.unit_price or 0) %}
+  {% set grand.v = grand.v + amt %}
+  <td class="col-total">{% if item_total.v %}{{ item_total.v }}{% endif %}</td>
+  <td class="col-amount">{% if amt %}{{ '{:,}'.format(amt) }}{% endif %}</td>
 </tr>
 {% endfor %}
+<tr class="row-amount-total">
+  <td class="col-form" colspan="{{ total_cols - 1 }}">{{ T('catmatrix.amount_total') }}</td>
+  <td class="col-amount">{{ '{:,}'.format(grand.v) }}</td>
+</tr>
 {% endmacro %}
 
 <div class="matrix-wrap">
@@ -192,11 +208,14 @@
     <thead>
       <tr class="row-group">
         <th class="col-form hd-formname" rowspan="2">{{ T('catreq.col_name') }}</th>
+        <th class="hd-formname col-price" rowspan="2">{{ T('catmatrix.unit_price') }}</th>
         {% for key, label, branches in branch_groups %}
         {% if branches %}
         <th class="hd-{{ key }}" colspan="{{ branches|length + 1 }}">{{ label }}</th>
         {% endif %}
         {% endfor %}
+        <th class="hd-formname" rowspan="2">{{ T('catmatrix.total_qty') }}</th>
+        <th class="hd-formname col-amount" rowspan="2">{{ T('catmatrix.amount') }}</th>
       </tr>
       <tr class="row-branch">
         {% for key, label, branches in branch_groups %}

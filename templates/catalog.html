@@ -369,6 +369,10 @@
                  min="0" max="9999" style="width:120px" {% if mode == 'add' %}placeholder="{{ T('cat.auto') }}"{% endif %}>
         </div>
         <div class="mb-2">
+          <label class="adm-form-label d-block">{{ T('cat.unit_price') }} <span class="text-muted fw-normal">{{ T('cat.unit_price_hint') }}</span></label>
+          <input type="number" id="{{ p }}-price" class="form-control form-control-sm" min="0" step="100" style="width:160px" placeholder="0">
+        </div>
+        <div class="mb-2">
           {% if mode == 'edit' %}
           <label class="adm-form-label d-block">{{ T('catalog.label_image_replace') }} <span class="text-muted fw-normal">{{ T('catalog.label_image_replace_hint') }}</span></label>
           {% else %}
@@ -699,6 +703,7 @@
           data-sub="{{ item.sub_desc | e }}"
           data-img="{{ cat_img_url(item.img) }}"
           data-sort="{{ item.sort_order }}"
+          data-price="{{ item.unit_price or 0 }}"
           data-fields="{{ (item.custom_fields or '[]') | e }}"
           data-opts="{{ (item.req_options or '{}') | e }}"
           onclick="event.stopPropagation(); catOpenEdit(this)"
@@ -1404,6 +1409,7 @@ function catOpenEdit(btn) {
   document.getElementById('cem-cat').value     = btn.dataset.cat;
   document.getElementById('cem-subdesc').value = btn.dataset.sub;
   document.getElementById('cem-sort').value    = btn.dataset.sort || 0;
+  document.getElementById('cem-price').value   = (+btn.dataset.price) || '';
   document.getElementById('cem-thumb').src     = btn.dataset.img;
   document.getElementById('cem-image').value   = '';
   document.getElementById('cem-img-fname').textContent = '';
@@ -1449,6 +1455,7 @@ async function catSubmitEdit() {
   fd.append('code', code);        fd.append('new_code', newCode);
   fd.append('name', name);        fd.append('cat', cat);
   fd.append('sub_desc', subDesc); fd.append('sort_order', sortOrder);
+  fd.append('unit_price', document.getElementById('cem-price').value.trim());
   fd.append('custom_fields', JSON.stringify(cemFields));
   fd.append('req_options', JSON.stringify(admGetOpts('cem')));
   if (imgFile) fd.append('image', imgFile);
@@ -1488,6 +1495,7 @@ async function catSubmitEdit() {
           editBtn.dataset.cat  = cat;
           editBtn.dataset.sub  = subDesc;
           editBtn.dataset.sort = sortOrder;
+          editBtn.dataset.price = document.getElementById('cem-price').value.trim() || 0;
           editBtn.dataset.fields = json.custom_fields || '[]';
           if (json.req_options) editBtn.dataset.opts = json.req_options;
           if (json.img_url) editBtn.dataset.img = json.img_url;
@@ -1550,6 +1558,7 @@ function catOpenAdd(cat) {
   document.getElementById('cam-subdesc').value = '';
   document.getElementById('cam-newcode').value = '';
   document.getElementById('cam-sort').value    = '';
+  document.getElementById('cam-price').value   = '';
   document.getElementById('cam-thumb').src     = '';
   document.getElementById('cam-image').value   = '';
   document.getElementById('cam-img-fname').textContent = '';
@@ -1672,6 +1681,7 @@ async function catSubmitAdd() {
   fd.append('name', name);   fd.append('cat', cat);
   fd.append('sub_desc', subDesc); fd.append('code', code);
   fd.append('custom_fields', JSON.stringify(camFields));
+  fd.append('unit_price', document.getElementById('cam-price').value.trim());
   fd.append('req_options', JSON.stringify(admGetOpts('cam')));
   if (sortIn !== '') fd.append('sort_order', sortIn);
   fd.append('image', imgFile); fd.append('_ajax', '1');

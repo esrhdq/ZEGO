@@ -1477,5 +1477,11 @@
   "catreqdet.item_status_rejected": "已拒绝",
   "catreqdet.item_status_pending": "待处理",
   "chpw.rules": "至少8位，包含大写字母、小写字母、数字、特殊字符中的3种以上。不能包含与当前密码连续4个及以上相同的字符。",
-  "pw.validate_same_old": "新密码不能包含与当前密码连续4个及以上相同的字符。"
+  "pw.validate_same_old": "新密码不能包含与当前密码连续4个及以上相同的字符。",
+  "catmatrix.unit_price": "单价",
+  "catmatrix.total_qty": "合计",
+  "catmatrix.amount": "金额",
+  "catmatrix.amount_total": "金额合计",
+  "cat.unit_price": "单价（韩元）",
+  "cat.unit_price_hint": "（用于矩阵金额计算，选填）"
 }

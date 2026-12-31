@@ -1477,5 +1477,11 @@
   "catreqdet.item_status_rejected": "Rejected",
   "catreqdet.item_status_pending": "Pending",
   "chpw.rules": "At least 8 characters with 3 of: uppercase, lowercase, number, symbol. Must not contain 4 or more consecutive characters of your current password.",
-  "pw.validate_same_old": "The new password cannot contain 4 or more consecutive characters of your current password."
+  "pw.validate_same_old": "The new password cannot contain 4 or more consecutive characters of your current password.",
+  "catmatrix.unit_price": "Unit Price",
+  "catmatrix.total_qty": "Total",
+  "catmatrix.amount": "Amount",
+  "catmatrix.amount_total": "Total Amount",
+  "cat.unit_price": "Unit price (KRW)",
+  "cat.unit_price_hint": "(for matrix amounts, optional)"
 }
