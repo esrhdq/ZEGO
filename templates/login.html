@@ -217,7 +217,7 @@
 
     /* ── 새 브랜드 배경: 왼쪽 사진 / 오른쪽 빨강, 로그인은 빨간 영역 가운데 ── */
     .split-bg { position: fixed; inset: 0; z-index: 0; display: flex; }
-    .split-photo { flex: 1 1 50%; background: url("{{ url_for('static', filename='img/brand-bg.jpg') }}") left center / cover no-repeat; }
+    .split-photo { flex: 1 1 50%; background: url("{{ url_for('static', filename='img/brand-bg.jpg') }}") left top / cover no-repeat; }
     .split-red { flex: 1 1 50%; background: #F51900; }
     @media (min-width: 900px) {
       body { justify-content: flex-start; padding: 24px 0; }
