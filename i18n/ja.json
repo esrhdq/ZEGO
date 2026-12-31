@@ -1483,5 +1483,6 @@
   "catmatrix.amount": "金額",
   "catmatrix.amount_total": "金額合計",
   "cat.unit_price": "単価（ウォン）",
-  "cat.unit_price_hint": "（マトリックス金額計算用・任意）"
+  "cat.unit_price_hint": "（マトリックス金額計算用・任意）",
+  "matrix.no_period": "期間外の申請"
 }

@@ -1483,5 +1483,6 @@
   "catmatrix.amount": "금액",
   "catmatrix.amount_total": "금액 합계",
   "cat.unit_price": "단가 (원)",
-  "cat.unit_price_hint": "(매트릭스 금액 계산용, 선택)"
+  "cat.unit_price_hint": "(매트릭스 금액 계산용, 선택)",
+  "matrix.no_period": "기간 외 신청"
 }

@@ -1483,5 +1483,6 @@
   "catmatrix.amount": "金额",
   "catmatrix.amount_total": "金额合计",
   "cat.unit_price": "单价（韩元）",
-  "cat.unit_price_hint": "（用于矩阵金额计算，选填）"
+  "cat.unit_price_hint": "（用于矩阵金额计算，选填）",
+  "matrix.no_period": "期间外申请"
 }
