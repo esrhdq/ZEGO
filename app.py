@@ -7646,7 +7646,7 @@ def _catalog_matrix_data(conn):
 
     rows = conn.execute(
         "SELECT ri.id AS item_id, r.id AS req_id, ri.item_code, COALESCE(cd.name, ri.item_name) AS item_name, "
-        "r.branch_id, ri.quantity, r.created_at, r.status, ri.item_status "
+        "r.branch_id, ri.quantity, r.created_at, r.updated_at AS processed_at, r.status, ri.item_status "
         "FROM catalog_request_items ri "
         "JOIN catalog_requests r ON r.id = ri.request_id "
         "LEFT JOIN catalog_defs cd ON cd.code = ri.item_code "
@@ -7675,11 +7675,16 @@ def _catalog_matrix_data(conn):
         date_str = dt_filter(row['created_at'], '%Y-%m-%d') if row['created_at'] else ''
         if not date_str:
             return ''
-        for s in settings_list:
-            ps = str(s['period_start'])[:10]
-            pe = str(s['period_end'])[:10]
-            if ps <= date_str <= pe and s['title']:
-                return s['title']
+        # 신청일 → 안 맞으면 처리일(승인일) 순으로, 그 날짜가 들어가는 신청 기간에 넣음
+        proc_str = dt_filter(row['processed_at'], '%Y-%m-%d') if row['processed_at'] else ''
+        for d in (date_str, proc_str):
+            if not d:
+                continue
+            for s in settings_list:
+                ps = str(s['period_start'])[:10]
+                pe = str(s['period_end'])[:10]
+                if ps <= d <= pe and s['title']:
+                    return s['title']
         return _get_T()('matrix.no_period')   # 어느 신청 기간에도 안 맞는 건도 빠지지 않게
 
     seen_t: set = set()
@@ -8622,7 +8627,7 @@ def form_supply_matrix():
     branches_gimpo, branches_city, branches_incheon = _matrix_branch_groups(conn)
 
     rows = conn.execute(
-        "SELECT i.form_type_id, r.branch_id, i.quantity, r.created_at, r.status, r.period_title "
+        "SELECT i.form_type_id, r.branch_id, i.quantity, r.created_at, r.processed_at, r.status, r.period_title "
         "FROM form_supply_request_items i "
         "JOIN form_supply_requests r ON r.id = i.request_id "
         "WHERE (r.status = 'approved' OR (r.status = 'partial' AND i.item_status = 'approved')) "
@@ -8647,11 +8652,16 @@ def form_supply_matrix():
         date_str = dt_filter(row['created_at'], '%Y-%m-%d') if row['created_at'] else ''
         if not date_str:
             return ''
-        for s in settings_list:
-            ps = str(s['period_start'])[:10]
-            pe = str(s['period_end'])[:10]
-            if ps <= date_str <= pe and s['title']:
-                return s['title']
+        # 신청일 → 안 맞으면 처리일(승인일) 순으로, 그 날짜가 들어가는 신청 기간에 넣음
+        proc_str = dt_filter(row['processed_at'], '%Y-%m-%d') if row['processed_at'] else ''
+        for d in (date_str, proc_str):
+            if not d:
+                continue
+            for s in settings_list:
+                ps = str(s['period_start'])[:10]
+                pe = str(s['period_end'])[:10]
+                if ps <= d <= pe and s['title']:
+                    return s['title']
         return _get_T()('matrix.no_period')   # 어느 신청 기간에도 안 맞는 건도 빠지지 않게
 
     # 기간 제목 목록 (삽입 순서 유지, 중복 제거)
@@ -8718,7 +8728,7 @@ def form_supply_matrix_export():
     ).fetchall()
     branches_gimpo, branches_city, branches_incheon = _matrix_branch_groups(conn)
     rows = conn.execute(
-        "SELECT i.form_type_id, r.branch_id, i.quantity, r.created_at, r.status, r.period_title "
+        "SELECT i.form_type_id, r.branch_id, i.quantity, r.created_at, r.processed_at, r.status, r.period_title "
         "FROM form_supply_request_items i "
         "JOIN form_supply_requests r ON r.id = i.request_id "
         "WHERE (r.status = 'approved' OR (r.status = 'partial' AND i.item_status = 'approved')) "
@@ -8740,11 +8750,16 @@ def form_supply_matrix_export():
         date_str = dt_filter(row['created_at'], '%Y-%m-%d') if row['created_at'] else ''
         if not date_str:
             return ''
-        for s in settings_list:
-            ps = str(s['period_start'])[:10]
-            pe = str(s['period_end'])[:10]
-            if ps <= date_str <= pe and s['title']:
-                return s['title']
+        # 신청일 → 안 맞으면 처리일(승인일) 순으로, 그 날짜가 들어가는 신청 기간에 넣음
+        proc_str = dt_filter(row['processed_at'], '%Y-%m-%d') if row['processed_at'] else ''
+        for d in (date_str, proc_str):
+            if not d:
+                continue
+            for s in settings_list:
+                ps = str(s['period_start'])[:10]
+                pe = str(s['period_end'])[:10]
+                if ps <= d <= pe and s['title']:
+                    return s['title']
         return _get_T()('matrix.no_period')   # 어느 신청 기간에도 안 맞는 건도 빠지지 않게
 
     seen_t: set = set()
